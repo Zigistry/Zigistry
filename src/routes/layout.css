@@ -129,65 +129,6 @@ textarea:focus {
     padding-bottom: 20px !important;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes fadesideSidebar {
-    from {
-        transform: translateX(-291px);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-}
-
-@keyframes fadeside {
-    from {
-        transform: translateX(-50vw);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-}
-
-.card {
-    animation: fadeInUp 0.4s ease-out;
-}
-
-.searchArea {
-    animation: fadeside 0.4s ease-out;
-}
-
-.titles {
-    animation: fadeIn 0.4s ease-out;
-}
-
-@media (min-width: 768px) {
-    aside {
-        animation: fadesideSidebar 0.4s ease-out;
-    }
-}
 
 #tab-panel-s1 {
     padding: 0 !important;
@@ -226,4 +167,13 @@ html.dark ::-webkit-scrollbar-thumb {
 
 html.dark ::-webkit-scrollbar-thumb:hover {
     background: #57534e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
