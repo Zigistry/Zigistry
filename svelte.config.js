@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
@@ -31,6 +32,9 @@ const config = {
     preprocess: vitePreprocess(),
 
     kit: {
+        alias: {
+            '@': fileURLToPath(new URL('./src', import.meta.url))
+        },
         csp: {
             mode: 'hash',
             directives

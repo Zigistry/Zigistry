@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageData } from './$types';
-    import PackageProgramDisplay from '../../../../../components/PackageProgramDisplay.svelte';
+    import PackageProgramDisplay from '@/components/PackageProgramDisplay.svelte';
 
     let { data: data_from_api_csr_thingy }: { data: PageData } = $props();
 

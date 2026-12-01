@@ -1,11 +1,11 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import type { PageData } from './$types';
-    import LeftMiniTitle from '../../components/LeftMiniTitle.svelte';
-    import Card from '../../components/Card.svelte';
-    import Infinite_Scroll from '../../components/InfiniteScroll.svelte';
-    import ViewMoreBulge from '../../components/ViewMoreBulge.svelte';
-    import Badges from '../../components/Badges.svelte';
+    import LeftMiniTitle from '@/components/LeftMiniTitle.svelte';
+    import Card from '@/components/Card.svelte';
+    import Infinite_Scroll from '@/components/InfiniteScroll.svelte';
+    import ViewMoreBulge from '@/components/ViewMoreBulge.svelte';
+    import Badges from '@/components/Badges.svelte';
     import { Rocket, CircleFadingArrowUp, Star } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();

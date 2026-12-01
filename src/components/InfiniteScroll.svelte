@@ -1,7 +1,7 @@
 <script>
     import { onMount, onDestroy } from 'svelte';
-    import LeftMiniTitle from '../components/LeftMiniTitle.svelte';
-    import Card from '../components/Card.svelte';
+    import LeftMiniTitle from '@/components/LeftMiniTitle.svelte';
+    import Card from '@/components/Card.svelte';
     import { GalleryVertical } from '@lucide/svelte';
     let all_props = $props();
     let listElement;
