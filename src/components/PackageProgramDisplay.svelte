@@ -6,17 +6,11 @@
     import DependencyCard from './DependencyCard.svelte';
     import DOMPurify from 'dompurify';
     import { marked } from 'marked';
-    import { convert as asciidoctorConvert } from 'asciidoctor';
-    import { RstToHtmlCompiler } from 'rst-compiler';
-    import orgPkg from 'org';
-    import textile from 'textile-js';
     import { onMount } from 'svelte';
     import LeftMiniTitle from './LeftMiniTitle.svelte';
     import LoadingSpinner from './LoadingSpinner.svelte';
     import { Heading4Icon, InfoIcon, Folder, File } from '@lucide/svelte';
     import { parseDate } from '$lib/api';
-
-    const { Parser: OrgParser, ConverterHTML: OrgConverterHTML } = orgPkg;
 
     const data = $props();
     const provider_id = $derived(data.provider_id);
@@ -89,9 +83,6 @@
     /** @type {string | null} */
     let readme_error = $state(null);
 
-    const rstCompiler = new RstToHtmlCompiler();
-    const orgParser = new OrgParser();
-
     const README_EXTENSION_MAP = [
         ['.adoc', 'asciidoc'],
         ['.asciidoc', 'asciidoc'],
@@ -116,9 +107,18 @@
 
     async function renderReadme(content, format) {
         switch (format) {
-            case 'asciidoc':
-                return asciidoctorConvert(content);
+            case 'asciidoc': {
+                // Loaded on demand: most READMEs are Markdown, and the
+                // Asciidoctor browser build is ~1 MB, so keep it out of the
+                // initial package/program page chunk.
+                const { convert } = await import('asciidoctor');
+                return convert(content);
+            }
             case 'rst': {
+                // Rare format: keep rst-compiler (and its Shiki/Katex
+                // dependencies) out of the initial package page chunk.
+                const { RstToHtmlCompiler } = await import('rst-compiler');
+                const rstCompiler = new RstToHtmlCompiler();
                 const parseResult = rstCompiler.parse(content);
                 const result = rstCompiler.generate({
                     basePath: '/',
@@ -128,7 +128,9 @@
                 return result.body;
             }
             case 'org': {
-                const doc = orgParser.parse(content);
+                const { default: orgPkg } = await import('org');
+                const { Parser: OrgParser, ConverterHTML: OrgConverterHTML } = orgPkg;
+                const doc = new OrgParser().parse(content);
                 const htmlDoc = doc.convert(OrgConverterHTML, {
                     headerOffset: 1,
                     exportFromLineNumber: false,
@@ -137,8 +139,10 @@
                 });
                 return htmlDoc.toString();
             }
-            case 'textile':
+            case 'textile': {
+                const { default: textile } = await import('textile-js');
                 return textile(content);
+            }
             default:
                 return marked(content).toString();
         }
