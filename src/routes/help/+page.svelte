@@ -104,7 +104,7 @@
             <img
                 src="/zigister-finds-repos.svg"
                 alt="Zigister finds repos"
-                class="w-full rounded-xl border border-gray-300 shadow-md dark:border-gray-700"
+                class="w-full rounded-xl border border-gray-300  dark:border-gray-700"
                 loading="eager"
                 width="1200"
                 height="900"

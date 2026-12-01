@@ -5,7 +5,7 @@
 
 <a {href} class="view-more-bulge">
     <span class="view-more-text">{label}</span>
-    <ChevronsDown size={20} />
+    <ChevronsDown size={16} />
 </a>
 
 <style>
@@ -13,26 +13,43 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 0.375rem;
         width: 100%;
-        background: linear-gradient(180deg, #1e1e1e 0%, #242424 100%);
-        border-radius: 0 0 2rem 2rem;
-
-        /* I think I will change this to -1.5.*/
-        margin-top: -0.8rem;
-
-        padding: 2rem 0 1.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 9999px;
+        color: #78716c;
         text-decoration: none;
-        color: #9ca3af;
-        transition: all 0.3s ease;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease;
     }
 
     .view-more-bulge:hover {
-        background: linear-gradient(180deg, #1e1e1e 0%, #2a2a2a 100%);
-        color: #d1d5db;
+        color: #44403c;
+        background-color: #fafaf9;
     }
 
     .view-more-text {
-        font-weight: 600;
-        font-size: 0.875rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+
+    .view-more-bulge :global(svg) {
+        transition: transform 0.2s ease;
+        opacity: 0.8;
+    }
+
+    .view-more-bulge:hover :global(svg) {
+        transform: translateY(2px);
+    }
+
+    :global(html.dark) .view-more-bulge {
+        color: #a8a29e;
+    }
+
+    :global(html.dark) .view-more-bulge:hover {
+        color: #e7e5e4;
+        background-color: #292524;
     }
 </style>

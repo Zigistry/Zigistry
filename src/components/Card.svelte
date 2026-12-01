@@ -62,6 +62,21 @@
 
     const provider = $derived(is_codeberg ? 'codeberg' : 'github');
 
+    const PROFILE_PLACEHOLDER = '/profile-placeholder.png';
+
+    const avatar_src = $derived(
+        avatar_url ? avatar_url + (provider === 'github' ? '?size=40' : '') : PROFILE_PLACEHOLDER
+    );
+
+    function use_profile_placeholder(event) {
+        const img = event.currentTarget;
+
+        if (img.dataset.fallbackApplied) return;
+
+        img.dataset.fallbackApplied = 'true';
+        img.src = PROFILE_PLACEHOLDER;
+    }
+
     const detail_href = $derived.by(() => {
         if (props.type_of_card === 'packages-display') {
             return `/packages/${provider}/${clean_owner_name}/${props.repo_name}`;
@@ -98,9 +113,7 @@
 </script>
 
 {#if is_list_view}
-    <div
-        class="mb-2 rounded-xl border-gray-200 shadow-lg shadow-black hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800"
-    >
+    <div class="mb-2 rounded-xl border border-stone-100 hover:bg-gray-50 dark:hover:bg-gray-800">
         <div class="flex flex-col justify-between gap-4 px-4 py-5 sm:flex-row">
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -139,7 +152,7 @@
                             alt=""
                             width="16"
                             height="16"
-                            class="rounded-full"
+                            class="rounded-full border border-stone-100"
                         />
 
                         {#if props.primary_language !== 'Zig'}
@@ -148,7 +161,7 @@
                                 alt=""
                                 width="16"
                                 height="16"
-                                class="rounded-full"
+                                class="rounded-full border border-stone-100"
                             />
                         {/if}
                     </div>
@@ -223,17 +236,9 @@
     </div>
 {:else}
     <div
-        class="card z-0 my-2 flex w-72 transform-cpu flex-col rounded-lg border-0 border-gray-200 bg-white shadow-lg shadow-black transition-transform hover:z-10 hover:scale-110 dark:border-gray-700 dark:bg-[rgb(30,30,30)]"
+        class="card z-0 my-2 flex w-72 transform-cpu flex-col rounded-lg border border-stone-100 bg-white transition-transform hover:z-10 dark:bg-[rgb(30,30,30)]"
     >
         <div class="flex h-full flex-col justify-center gap-4 p-6">
-            <img
-                src={avatar_url + (provider === 'github' ? '?size=40' : '')}
-                alt="-"
-                width="40"
-                height="40"
-                class="w-10 rounded-full"
-            />
-
             <span class="truncate text-2xl font-bold text-gray-900 dark:text-white"
                 >{props.repo_name}</span
             >
@@ -275,7 +280,7 @@
                         alt={props.primary_language}
                         width="22"
                         height="22"
-                        class="min-h-5.5 min-w-5.5 rounded-full"
+                        class="min-h-5.5 min-w-5.5 rounded-full border border-stone-100"
                     />
 
                     {#if props.primary_language !== 'Zig'}
@@ -284,7 +289,7 @@
                             alt="zig"
                             width="22"
                             height="22"
-                            class="min-h-5.5 min-w-5.5 rounded-full"
+                            class="min-h-5.5 min-w-5.5 rounded-full border border-stone-100"
                         />
                     {/if}
                 </span>
@@ -327,92 +332,113 @@
                     </span>
                 {/if}
             </div>
-            <p class="font-normal text-gray-700 dark:text-gray-400">
+            <p class="line-clamp-3 font-normal text-gray-700 dark:text-gray-400">
                 {props.description}
             </p>
             <div
-                class="flex h-7 w-full items-center overflow-hidden rounded-full bg-gray-100 text-sm font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300"
+                class="grid grid-cols-4 gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200"
             >
-                <span
-                    class="flex h-full flex-1 items-center justify-center bg-amber-50 dark:bg-amber-950/30"
+                <div
+                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    title="Stars"
                 >
-                    <Star size={12} class="text-amber-500" fill="currentColor" stroke="none" />
-                </span>
-                <span class="flex-1 text-center">{props.stars.toLocaleString()}</span>
-                <span class="h-4 w-px bg-gray-300 dark:bg-gray-600"></span>
-                <span
-                    class="flex h-full flex-1 items-center justify-center bg-sky-50 dark:bg-sky-950/30"
+                    <Star
+                        size={13}
+                        class="shrink-0 text-amber-500"
+                        fill="currentColor"
+                        stroke="none"
+                    />
+                    <span class="truncate tabular-nums">{props.stars.toLocaleString()}</span>
+                </div>
+
+                <div
+                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    title="Watchers"
                 >
-                    <Eye size={12} class="text-sky-500" />
-                </span>
-                <span class="flex-1 text-center">{props.watchers}</span>
-                <span class="h-4 w-px bg-gray-300 dark:bg-gray-600"></span>
-                <span
-                    class="flex h-full flex-1 items-center justify-center bg-pink-50 dark:bg-pink-950/30"
+                    <Eye size={13} class="shrink-0 text-sky-500" />
+                    <span class="truncate tabular-nums">{props.watchers}</span>
+                </div>
+
+                <div
+                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    title="Forks"
                 >
-                    <GitFork size={12} class="text-pink-500" />
-                </span>
-                <span class="flex-1 text-center">{forks_count}</span>
-                <span class="h-4 w-px bg-gray-300 dark:bg-gray-600"></span>
-                <span
-                    class="flex h-full flex-1 items-center justify-center bg-green-50 dark:bg-green-950/30"
+                    <GitFork size={13} class="shrink-0 text-pink-500" />
+                    <span class="truncate tabular-nums">{forks_count}</span>
+                </div>
+
+                <div
+                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    title="Issues"
                 >
-                    <CircleDotDashed size={12} class="text-green-500" />
-                </span>
-                <span class="flex-1 text-center">{props.issues}</span>
+                    <CircleDotDashed size={13} class="shrink-0 text-green-500" />
+                    <span class="truncate tabular-nums">{props.issues}</span>
+                </div>
             </div>
-            <div class="flex"></div>
-            {#if props.type_of_card === 'packages-display'}
-                <a
-                    href={detail_href}
-                    type="button"
-                    class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
-                    ><span
-                        class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
-                        >View Package</span
-                    ></a
-                >
-            {:else if props.type_of_card === 'program-display'}
-                <a
-                    href={detail_href}
-                    type="button"
-                    class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
-                    ><span
-                        class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
-                        >View Program</span
-                    ></a
-                >
-            {:else if props.type_of_card === 'special-display'}
-                <div class="flex flex-col gap-2">
-                    <a
-                        href={detail_href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        type="button"
-                        class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
-                        ><span
-                            class="flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm transition-all duration-200"
-                            >View on {#if is_codeberg}
-                                Codeberg <MountainSnow size={20} />
-                            {:else}
-                                GitHub <Github size={20} />
-                            {/if}</span
-                        ></a
-                    >
-                    {#if is_package && documentation_url}
+            <div class="mt-auto flex items-center justify-between gap-3">
+                <img
+                    src={avatar_src}
+                    alt="-"
+                    width="40"
+                    height="40"
+                    class="w-10 shrink-0 rounded-full border border-stone-100"
+                    onerror={use_profile_placeholder}
+                />
+
+                <div class="flex min-w-0 flex-col items-end gap-2">
+                    {#if props.type_of_card === 'packages-display'}
                         <a
-                            href={documentation_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group relative flex items-center justify-center gap-2 rounded-full border border-yellow-500/80 bg-yellow-400/10 px-4 py-2 text-center text-sm font-semibold text-yellow-700 transition-[color,background-color,border-color] hover:bg-yellow-400 hover:text-black focus:ring-2 focus:ring-yellow-400/40 focus:outline-none dark:border-[#d4af37] dark:bg-[#d4af37]/20 dark:text-[#f5e7b2] dark:hover:bg-[#d4af37] dark:hover:text-black"
+                            href={detail_href}
+                            type="button"
+                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                            ><span
+                                class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
+                                >View Package</span
+                            ></a
                         >
-                            <BookOpen size={16} />
-                            <span>View Documentation</span>
-                            <ExternalLink size={14} />
-                        </a>
+                    {:else if props.type_of_card === 'program-display'}
+                        <a
+                            href={detail_href}
+                            type="button"
+                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                            ><span
+                                class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
+                                >View Program</span
+                            ></a
+                        >
+                    {:else if props.type_of_card === 'special-display'}
+                        <div class="flex flex-col gap-2">
+                            <a
+                                href={detail_href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                type="button"
+                                class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                                ><span
+                                    class="flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm transition-all duration-200"
+                                    >View on {#if is_codeberg}
+                                        Codeberg <MountainSnow size={20} />
+                                    {:else}
+                                        GitHub <Github size={20} />
+                                    {/if}</span
+                                ></a
+                            >
+                            {#if is_package && documentation_url}
+                                <a
+                                    href={documentation_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group relative flex items-center justify-center gap-2 rounded-full border border-yellow-500/80 bg-yellow-400/10 px-4 py-2 text-center text-sm font-semibold text-yellow-700 transition-[color,background-color,border-color] hover:bg-yellow-400 hover:text-black focus:ring-2 focus:ring-yellow-400/40 focus:outline-none dark:border-[#d4af37] dark:bg-[#d4af37]/20 dark:text-[#f5e7b2] dark:hover:bg-[#d4af37] dark:hover:text-black"
+                                >
+                                    <BookOpen size={16} />
+                                    <span>View Documentation</span>
+                                    <ExternalLink size={14} />
+                                </a>
+                            {/if}
+                        </div>
                     {/if}
                 </div>
-            {/if}
+            </div>
         </div>
     </div>
 {/if}

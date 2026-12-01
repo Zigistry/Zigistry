@@ -4,7 +4,7 @@
 </script>
 
 <div
-    class="titles my-5 ml-10 flex w-fit items-center rounded-2xl border-2 border-slate-400 px-4 pt-[18px] pb-4 text-left text-xl font-semibold shadow-lg shadow-black"
+    class="titles my-5 ml-10 flex w-fit items-center rounded-2xl border-2 border-slate-400 px-4 pt-[18px] pb-4 text-left text-xl font-semibold  "
 >
     <div class="flex translate-y-[-5px] items-center gap-3">
         <div class="relative flex w-8">

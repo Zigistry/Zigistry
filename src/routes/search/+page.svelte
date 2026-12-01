@@ -3,7 +3,7 @@
     import { goto } from '$app/navigation';
     import type { PageData } from './$types';
     import LeftMiniTitle from '../../components/+LeftMiniTitle.svelte';
-    import Card from '../../components/+card.svelte';
+    import Card from '../../components/Card.svelte';
     import SearchSortSidebar from '../../components/+SearchSortSidebar.svelte';
     import { Rocket } from '@lucide/svelte';
     import { P, PaginationNav } from 'flowbite-svelte';
@@ -220,7 +220,7 @@
             <p class="px-4 py-8 text-center text-sm text-gray-600 dark:text-gray-300">Loading...</p>
         {:else}
             <div class="flex flex-col items-center">
-                <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm:shadow-lg sm:shadow-black">
+                <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm: sm:">
                     <h1 class="my-5 text-center text-2xl font-semibold">
                         {#if search_type === 'all'}
                             Search Ziglang Packages & Programs
@@ -284,7 +284,7 @@
             <section
                 class={card_display_mode === 'list'
                     ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-                    : 'flex w-full flex-wrap justify-evenly'}
+                    : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
             >
                 {#each search_results as library}
                     <Card

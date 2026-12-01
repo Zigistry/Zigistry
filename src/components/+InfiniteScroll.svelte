@@ -1,7 +1,7 @@
 <script>
     import { onMount, onDestroy } from 'svelte';
     import LeftMiniTitle from '../components/+LeftMiniTitle.svelte';
-    import Card from '../components/+card.svelte';
+    import Card from '../components/Card.svelte';
     import { GalleryVertical } from '@lucide/svelte';
     let all_props = $props();
     let listElement;
@@ -51,7 +51,7 @@
 <section
     class={all_props.variant === 'list'
         ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-        : 'flex w-full flex-wrap justify-evenly'}
+        : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
 >
     {@html '<!--What!!!! package is a reserved keyword!!!!!!-->'}
     {#each items as library}

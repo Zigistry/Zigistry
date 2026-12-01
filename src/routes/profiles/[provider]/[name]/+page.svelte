@@ -2,7 +2,7 @@
     import { SquareArrowOutUpRight, Package, Code } from '@lucide/svelte';
     const { data } = $props();
     import LeftMiniTitle from '../../../../components/+LeftMiniTitle.svelte';
-    import Card from '../../../../components/+card.svelte';
+    import Card from '../../../../components/Card.svelte';
 
     const {
         owner_name,
@@ -31,7 +31,7 @@
 <div>
     {#if packages_from_owner.length > 0}
         <LeftMiniTitle icon={Package} name="Packages" />
-        <section class="flex w-full flex-wrap justify-evenly">
+        <section class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {#each packages_from_owner as library}
                 <Card
                     avatar_url={library.avatar_url}
@@ -53,7 +53,7 @@
     {/if}
     {#if programs_from_owner.length > 0}
         <LeftMiniTitle icon={Code} name="Programs"></LeftMiniTitle>
-        <section class="flex w-full flex-wrap justify-evenly">
+        <section class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {#each programs_from_owner as library}
                 <Card
                     avatar_url={library.avatar_url}

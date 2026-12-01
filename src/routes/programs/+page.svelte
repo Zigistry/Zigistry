@@ -2,7 +2,7 @@
     import { goto } from '$app/navigation';
     import type { PageData } from './$types';
     import LeftMiniTitle from '../../components/+LeftMiniTitle.svelte';
-    import Card from '../../components/+card.svelte';
+    import Card from '../../components/Card.svelte';
     import Infinite_Scroll from '../../components/+InfiniteScroll.svelte';
     import ViewMoreBulge from '../../components/+ViewMoreBulge.svelte';
     import Badges from '../../components/+Badges.svelte';
@@ -42,7 +42,7 @@
 </svelte:head>
 
 <div class="flex flex-col items-center">
-    <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm:shadow-lg sm:shadow-black">
+    <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm: sm:">
         <h1 class="my-5 text-center text-2xl font-semibold">Search Ziglang Programs</h1>
         <div class="flex">
             <div class="w-fit">
@@ -71,7 +71,7 @@
             </div>
         </div>
     </div>
-    <div class="mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 sm:shadow-md dark:bg-[#252525]">
+    <div class="mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 sm: dark:bg-[#252525]">
         <Badges type="programs" />
     </div>
 </div>
@@ -80,7 +80,7 @@
     <section
         class={show_card_like === 'list'
             ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'flex w-full flex-wrap justify-evenly'}
+            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
     >
         {@html '<!--What!!!! package is a reserved keyword!!!!!!-->'}
         {#each data.top_10_latest_repos as library}
@@ -109,7 +109,7 @@
     <section
         class={show_card_like === 'list'
             ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'flex w-full flex-wrap justify-evenly'}
+            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
     >
         {#each data.recently_updated as library}
             <Card
@@ -137,7 +137,7 @@
     <section
         class={show_card_like === 'list'
             ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'flex w-full flex-wrap justify-evenly'}
+            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
     >
         {#each data.most_used as library}
             <Card
