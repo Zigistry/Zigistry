@@ -132,19 +132,21 @@
 </script>
 
 {#if is_list_view}
-    <div class="mb-2 rounded-xl border border-stone-100 hover:bg-gray-50 dark:hover:bg-gray-800">
-        <div class="flex flex-col justify-between gap-4 px-4 py-5 sm:flex-row">
+    <div
+        class="rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zig-400/80 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zig-500/60"
+    >
+        <div class="flex flex-col justify-between gap-4 sm:flex-row">
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <a
                         href={detail_href}
-                        class="truncate text-2xl font-bold text-gray-900 hover:text-zig-600 dark:text-white dark:hover:text-zig-400"
+                        class="truncate text-lg font-semibold text-zinc-900 hover:text-zig-700 dark:text-zinc-100 dark:hover:text-zig-300"
                     >
                         {props.repo_name}
                     </a>
-                    <span class="text-sm text-gray-500">
+                    <span class="text-xs text-zinc-500 dark:text-zinc-400">
                         by <a
-                            class="text-gray-700 hover:text-zig-700 hover:underline dark:text-gray-300 dark:hover:text-zig-300"
+                            class="text-zinc-700 hover:text-zig-700 hover:underline dark:text-zinc-300 dark:hover:text-zig-300"
                             href={(is_codeberg ? '/profiles/codeberg/' : '/profiles/github/') +
                                 clean_owner_name}>{clean_owner_name}</a
                         >
@@ -152,7 +154,7 @@
                 </div>
 
                 <p
-                    class="mt-1.5 line-clamp-2 max-w-3xl text-sm font-normal text-gray-700 dark:text-gray-400"
+                    class="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
                 >
                     {props.description}
                 </p>
@@ -186,27 +188,27 @@
                     </div>
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
                         {props.minimum_zig_version}
                     </span>
 
                     {#if formatted_pushed_at}
                         <span
-                            class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                            class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                         >
                             {formatted_pushed_at}
                         </span>
                     {/if}
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
                         {props.spdx_id}
                     </span>
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
                         {#if is_codeberg}
                             <MountainSnow size={12} /> Codeberg
@@ -218,27 +220,29 @@
             </div>
 
             <div
-                class="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-zinc-100 pt-2 sm:flex-col sm:items-end sm:justify-center sm:gap-3 sm:border-0 sm:pt-0 dark:border-zinc-800"
+                class="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-zinc-100 pt-3 sm:flex-col sm:items-end sm:justify-center sm:gap-3 sm:border-0 sm:pt-0 dark:border-zinc-800"
             >
                 <div class="flex flex-col items-end gap-1.5">
                     <div
-                        class="flex items-center gap-1.5 font-bold text-gray-900 dark:text-gray-200"
+                        class="flex items-center gap-1.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
                     >
                         <Star class="text-zig-500" fill="currentColor" stroke="none" size={14} />
                         {format_count(stars)}
                     </div>
 
-                    <div class="flex items-center gap-3 text-xs font-medium text-gray-400">
+                    <div
+                        class="flex items-center gap-3 text-xs font-medium text-zinc-500 dark:text-zinc-400"
+                    >
                         <span class="flex items-center gap-1" title="Watchers">
-                            <Eye size={14} class="text-[skyblue]" />
+                            <Eye size={14} class="text-sky-500" />
                             {format_count(watchers)}
                         </span>
                         <span class="flex items-center gap-1" title="Forks">
-                            <GitFork size={14} class="text-[lightpink]" />
+                            <GitFork size={14} class="text-pink-500" />
                             {format_count(forks_count)}
                         </span>
                         <span class="flex items-center gap-1" title="Issues">
-                            <CircleDotDashed size={14} class="text-[lightgreen]" />
+                            <CircleDotDashed size={14} class="text-green-500" />
                             {format_count(issues)}
                         </span>
                     </div>
@@ -246,7 +250,7 @@
 
                 <a
                     href={detail_href}
-                    class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-900 transition-colors hover:bg-gray-50 hover:text-cyan-600 dark:border-zinc-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+                    class="inline-flex items-center rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
                 >
                     {detail_label}
                 </a>
@@ -255,21 +259,21 @@
     </div>
 {:else}
     <div
-        class="card z-0 my-2 flex w-72 transform-cpu flex-col rounded-lg border border-stone-100 bg-white transition-transform hover:z-10 dark:bg-[rgb(30,30,30)]"
+        class="flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zig-400/80 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zig-500/60"
     >
-        <div class="flex h-full flex-col justify-center gap-4 p-6">
-            <span class="truncate text-2xl font-bold text-gray-900 dark:text-white"
+        <div class="flex h-full flex-col gap-3">
+            <span class="truncate text-base font-semibold text-zinc-900 dark:text-zinc-100"
                 >{props.repo_name}</span
             >
 
             <p
-                class="flex w-fit max-w-full items-stretch rounded-2xl bg-zig-100 text-zig-900 dark:bg-slate-700 dark:text-zig-100"
+                class="flex w-fit max-w-full items-stretch rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
             >
                 <span
-                    class="flex max-w-35 min-w-0 items-center rounded-l-2xl bg-zig-200 p-2 text-zig-900 dark:bg-slate-800 dark:text-zig-100"
+                    class="flex max-w-35 min-w-0 items-center rounded-l-full bg-zinc-200 p-1.5 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200"
                 >
-                    <User size={22} width={22} class="min-h-5.5 min-w-5.5 shrink-0" />&nbsp;<a
-                        class="truncate hover:text-zig-700 hover:underline dark:hover:text-zig-300"
+                    <User size={16} class="min-h-4 min-w-4 shrink-0" />&nbsp;<a
+                        class="truncate text-xs hover:text-zig-700 hover:underline dark:hover:text-zinc-100"
                         href={(is_codeberg ? '/profiles/codeberg/' : '/profiles/github/') +
                             clean_owner_name}>{clean_owner_name}</a
                     >
@@ -279,13 +283,13 @@
                     title={is_codeberg ? 'Codeberg' : 'GitHub'}
                 >
                     {#if is_codeberg}
-                        <MountainSnow size={22} class="min-h-5.5 min-w-5.5 shrink-0" />
+                        <MountainSnow size={16} class="min-h-4 min-w-4 shrink-0" />
                     {:else}
-                        <Github size={22} class="min-h-5.5 min-w-5.5 shrink-0" />
+                        <Github size={16} class="min-h-4 min-w-4 shrink-0" />
                     {/if}
                 </span>
                 <span
-                    class="flex shrink-0 items-center justify-center gap-1 rounded-r-2xl bg-gray-900 px-2"
+                    class="flex shrink-0 items-center justify-center gap-1 rounded-r-full bg-zinc-900 px-2"
                 >
                     <img
                         src={props.primary_language === 'Zig'
@@ -297,68 +301,54 @@
                                   : 'undefined') +
                               '-logo.png'}
                         alt={props.primary_language}
-                        width="22"
-                        height="22"
-                        class="min-h-5.5 min-w-5.5 rounded-full border border-stone-100"
+                        width="16"
+                        height="16"
+                        class="min-h-4 min-w-4 rounded-full border border-stone-100"
                     />
 
                     {#if props.primary_language !== 'Zig'}
                         <img
                             src="/languages-logo/zig-logo.png"
                             alt="zig"
-                            width="22"
-                            height="22"
-                            class="min-h-5.5 min-w-5.5 rounded-full border border-stone-100"
+                            width="16"
+                            height="16"
+                            class="min-h-4 min-w-4 rounded-full border border-stone-100"
                         />
                     {/if}
                 </span>
             </p>
             <div class="flex flex-wrap gap-1.5">
-                <span class="flex h-5 items-center rounded-full bg-slate-100 dark:bg-slate-700">
-                    <span
-                        class="flex h-full items-center rounded-full bg-slate-200 px-1.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                    >
-                        <Package size={10} />
-                    </span>
-                    <span class="px-1.5 text-xs font-medium text-slate-700 dark:text-slate-300"
-                        >{props.minimum_zig_version}</span
-                    >
+                <span
+                    class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                >
+                    <Package size={12} class="text-zinc-400 dark:text-zinc-500" />
+                    {props.minimum_zig_version}
                 </span>
 
                 <span
-                    class="flex h-5 items-center rounded-full bg-emerald-100 dark:bg-emerald-900/40"
+                    class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
                 >
-                    <span
-                        class="flex h-full items-center rounded-full bg-emerald-200 px-1.5 text-emerald-700 dark:bg-emerald-800 dark:text-emerald-300"
-                    >
-                        <Scale size={10} />
-                    </span>
-                    <span class="px-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
-                        >{props.spdx_id}</span
-                    >
+                    <Scale size={12} class="text-zinc-400 dark:text-zinc-500" />
+                    {props.spdx_id}
                 </span>
 
                 {#if formatted_pushed_at}
-                    <span class="flex h-5 items-center rounded-full bg-sky-100 dark:bg-sky-900/40">
-                        <span
-                            class="flex h-full items-center rounded-full bg-sky-200 px-1.5 text-sky-700 dark:bg-sky-800 dark:text-sky-300"
-                        >
-                            <Clock size={10} />
-                        </span>
-                        <span class="px-1.5 text-xs font-medium text-sky-700 dark:text-sky-300"
-                            >{formatted_pushed_at}</span
-                        >
+                    <span
+                        class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                    >
+                        <Clock size={12} class="text-zinc-400 dark:text-zinc-500" />
+                        {formatted_pushed_at}
                     </span>
                 {/if}
             </div>
-            <p class="line-clamp-3 font-normal text-gray-700 dark:text-gray-400">
+            <p class="line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {props.description}
             </p>
             <div
-                class="grid grid-cols-4 gap-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200"
+                class="mt-auto grid grid-cols-4 gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400"
             >
                 <div
-                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    class="flex items-center justify-center gap-1 rounded-md bg-zinc-50 py-1.5 dark:bg-zinc-800/60"
                     title="Stars"
                 >
                     <Star
@@ -371,7 +361,7 @@
                 </div>
 
                 <div
-                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    class="flex items-center justify-center gap-1 rounded-md bg-zinc-50 py-1.5 dark:bg-zinc-800/60"
                     title="Watchers"
                 >
                     <Eye size={13} class="shrink-0 text-sky-500" />
@@ -379,7 +369,7 @@
                 </div>
 
                 <div
-                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    class="flex items-center justify-center gap-1 rounded-md bg-zinc-50 py-1.5 dark:bg-zinc-800/60"
                     title="Forks"
                 >
                     <GitFork size={13} class="shrink-0 text-pink-500" />
@@ -387,20 +377,22 @@
                 </div>
 
                 <div
-                    class="flex items-center justify-center gap-1 rounded-lg bg-stone-50 py-1.5 dark:bg-stone-800/50"
+                    class="flex items-center justify-center gap-1 rounded-md bg-zinc-50 py-1.5 dark:bg-zinc-800/60"
                     title="Issues"
                 >
                     <CircleDotDashed size={13} class="shrink-0 text-green-500" />
                     <span class="truncate tabular-nums">{format_count(issues)}</span>
                 </div>
             </div>
-            <div class="mt-auto flex items-center justify-between gap-3">
+            <div
+                class="flex items-center justify-between gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800"
+            >
                 <img
                     src={avatar_src}
-                    alt="-"
-                    width="40"
-                    height="40"
-                    class="w-10 shrink-0 rounded-full border border-stone-100"
+                    alt=""
+                    width="32"
+                    height="32"
+                    class="size-8 shrink-0 rounded-lg border border-zinc-200 object-cover dark:border-zinc-700"
                     onerror={use_profile_placeholder}
                 />
 
@@ -408,22 +400,14 @@
                     {#if props.type_of_card === 'packages-display'}
                         <a
                             href={detail_href}
-                            type="button"
-                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-zinc-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-zinc-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
-                            ><span
-                                class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
-                                >View Package</span
-                            ></a
+                            class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zig-700 transition-colors hover:bg-zig-50 hover:text-zig-800 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zig-500/10 dark:hover:text-zig-200"
+                            >View Package</a
                         >
                     {:else if props.type_of_card === 'program-display'}
                         <a
                             href={detail_href}
-                            type="button"
-                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-zinc-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-zinc-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
-                            ><span
-                                class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
-                                >View Program</span
-                            ></a
+                            class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zig-700 transition-colors hover:bg-zig-50 hover:text-zig-800 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zig-500/10 dark:hover:text-zig-200"
+                            >View Program</a
                         >
                     {:else if props.type_of_card === 'special-display'}
                         <div class="flex flex-col gap-2">

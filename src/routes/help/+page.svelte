@@ -56,9 +56,11 @@
     ></div>
     <div class="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
         <div
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 py-1 pr-3 pl-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
         >
-            <CircleQuestionMark size={14} />
+            <span class="rounded-full bg-zig-500 p-1">
+                <LifeBuoy class="text-white" stroke-width={1.8} size={18} />
+            </span>
             Help center
         </div>
         <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
