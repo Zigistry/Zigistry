@@ -1,33 +1,55 @@
 <script>
-    import Card from './Card.svelte';
     import TimeAgo from 'javascript-time-ago';
     import en from 'javascript-time-ago/locale/en';
-    import { Badge, Tabs, TabItem } from 'flowbite-svelte';
     import DependencyCard from './DependencyCard.svelte';
     import DOMPurify from 'dompurify';
     import { marked } from 'marked';
     import { onMount } from 'svelte';
-    import LeftMiniTitle from './LeftMiniTitle.svelte';
     import LoadingSpinner from './LoadingSpinner.svelte';
-    import { Heading4Icon, InfoIcon, Folder, File } from '@lucide/svelte';
-    import { parseDate } from '$lib/api';
+    import Github from './Github.svelte';
+    import { get_the_actual_avatar_url, parseDate } from '$lib/api';
+    import {
+        BookOpen,
+        CalendarDays,
+        Check,
+        CircleDotDashed,
+        Clock,
+        Copy,
+        ExternalLink,
+        Eye,
+        File,
+        Folder,
+        GitFork,
+        Layers,
+        Package,
+        Scale,
+        Star
+    } from '@lucide/svelte';
+
+    TimeAgo.addLocale(en);
+    const timeAgo = new TimeAgo('en-US');
 
     const data = $props();
     const provider_id = $derived(data.provider_id);
     const route_thingy = $derived(data.route_thingy === 'programs' ? 'programs' : 'packages');
+    const is_package = $derived(route_thingy === 'packages');
 
     const DEFAULT_BRANCH_VERSION = '__ZIGISTRY__DEFAULT__BRANCH__';
-    const LATEST_UNSTABLE_OPTION = '__ZIGISTRY__LATEST__UNSTABLE__'; // this is just for the ui, not an actual value from db.
+    const LATEST_UNSTABLE_OPTION = '__ZIGISTRY__LATEST__UNSTABLE__';
 
     const library_r = $derived(Array.isArray(data.releases) ? data.releases : []);
     const dependencies_list = $derived(Array.isArray(data.dependencies) ? data.dependencies : []);
     const dependents_list = $derived(Array.isArray(data.dependents) ? data.dependents : []);
 
-    const formatted_publish_date = $derived.by(() => {
-        const raw = data.publish_date || data.published_date;
-        const d = parseDate(raw);
-        return d ? timeAgo.format(d) : 'Recently';
-    });
+    const parsed_publish_date = $derived(
+        parseDate(data.publish_date || data.published_date)
+    );
+    const formatted_publish_date = $derived(
+        parsed_publish_date ? timeAgo.format(parsed_publish_date) : 'recently'
+    );
+    const absolute_publish_date = $derived(
+        parsed_publish_date ? parsed_publish_date.toLocaleDateString('en-US') : 'Unknown'
+    );
 
     const project_structure = $derived.by(() => {
         const raw = data.directory_files;
@@ -37,15 +59,39 @@
         const files = parts[1] ? parts[1].split('\n').filter(Boolean) : [];
         return { directories, files };
     });
+    const project_entry_count = $derived(
+        project_structure.directories.length + project_structure.files.length
+    );
+
     const versions_to_show = $derived(
         Array.from(
             new Set(library_r.filter((release_name) => release_name !== DEFAULT_BRANCH_VERSION))
         )
     );
+
+    const clean_owner_name = $derived(
+        typeof data.owner_name === 'string' && data.owner_name.includes('/')
+            ? data.owner_name.split('/')[1]
+            : data.owner_name || ''
+    );
+
+    const provider_href_base = $derived(
+        provider_id === 'gh' ? 'https://github.com' : 'https://codeberg.org'
+    );
     const repository_web_url = $derived(
-        `https://${provider_id === 'gh' ? 'github.com' : 'codeberg.org'}/${data.owner_name}/${data.repo_name}`
+        `${provider_href_base}/${clean_owner_name}/${data.repo_name}`
     );
     const repository_git_url = $derived(`${repository_web_url}.git`);
+    const documentation_url = $derived(
+        clean_owner_name && data.repo_name
+            ? `https://zigref.dev/${provider_id === 'gh' ? 'gh' : 'cb'}/${clean_owner_name}/${data.repo_name}`
+            : ''
+    );
+    const profile_href = $derived(
+        `/profiles/${provider_id === 'gh' ? 'github' : 'codeberg'}/${clean_owner_name}`
+    );
+    const provider_label = $derived(provider_id === 'gh' ? 'GitHub' : 'Codeberg');
+
     const tree_ref = $derived(data.current_version_tag || data.default_branch_name || 'main');
     const dir_url_prefix = $derived(
         provider_id === 'gh'
@@ -57,8 +103,9 @@
             ? `${repository_web_url}/blob/${tree_ref}`
             : `${repository_web_url}/src/branch/${tree_ref}`
     );
+
     const default_selected_release = $derived(
-        route_thingy === 'packages'
+        is_package
             ? typeof data.current_version_tag === 'string' &&
               versions_to_show.includes(data.current_version_tag)
                 ? data.current_version_tag
@@ -71,17 +118,51 @@
             ? `zig fetch --save git+${repository_git_url}#${selected_release}`
             : `zig fetch --save git+${repository_git_url}`
     );
+    const clone_command = $derived(`git clone ${repository_git_url}`);
+    const command_to_copy = $derived(is_package ? install_command : clone_command);
+
+    const current_version_label = $derived(
+        is_package
+            ? selected_release !== LATEST_UNSTABLE_OPTION
+                ? selected_release
+                : 'latest'
+            : data.default_branch_name || 'main'
+    );
+
+    const avatar_src = $derived(
+        get_the_actual_avatar_url(provider_id, data.avatar_id) || '/profile-placeholder.png'
+    );
+
+    /** @param {unknown} value */
+    function to_count(value) {
+        return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    }
+
+    /** @param {number | null} value */
+    function format_count(value) {
+        return value === null ? '—' : value.toLocaleString('en-US');
+    }
+
+    const stars = $derived(to_count(data.stars_count));
+    const watchers = $derived(to_count(data.watchers_count));
+    const forks = $derived(to_count(data.forks_count));
+    const issues = $derived(to_count(data.issues_count));
 
     $effect(() => {
         selected_release = default_selected_release;
     });
 
-    TimeAgo.addLocale(en);
     let readme_text_html_content = $state('');
     /** @type {'loading' | 'success' | 'error'} */
     let readme_status = $state('loading');
     /** @type {string | null} */
     let readme_error = $state(null);
+
+    /** @type {'readme' | 'dependencies' | 'dependents' | 'structure' | 'versions'} */
+    let active_tab = $state('readme');
+    let copied = $state(false);
+    /** @type {ReturnType<typeof setTimeout> | undefined} */
+    let copied_timeout;
 
     const README_EXTENSION_MAP = [
         ['.adoc', 'asciidoc'],
@@ -174,50 +255,152 @@
         }
     }
 
-    const timeAgo = new TimeAgo('en-US');
+    async function copy_command() {
+        try {
+            await navigator.clipboard.writeText(command_to_copy);
+            copied = true;
+            clearTimeout(copied_timeout);
+            copied_timeout = setTimeout(() => (copied = false), 2000);
+        } catch (error) {
+            console.error('Could not copy command:', error);
+        }
+    }
 
     onMount(() => {
         get_readme_contents();
     });
 </script>
 
-<LeftMiniTitle name={data.version_name + ' details'} icon={InfoIcon} />
+<!-- Header -->
+<section class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-[#181818]">
+    <div class="site-container py-6 sm:py-8">
+        <nav class="mb-4 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <a
+                href="/{route_thingy}"
+                class="hover:text-zig-700 hover:underline dark:hover:text-zig-400"
+                >{is_package ? 'Packages' : 'Programs'}</a
+            >
+            <span aria-hidden="true">/</span>
+            <a
+                href={profile_href}
+                class="hover:text-zig-700 hover:underline dark:hover:text-zig-400"
+                >{clean_owner_name}</a
+            >
+            <span aria-hidden="true">/</span>
+            <span class="text-zinc-700 dark:text-zinc-300">{data.repo_name}</span>
+        </nav>
 
-<Badge rounded color="blue" class="mt-2 mr-0 mb-0 ml-10 text-xl"
-    >Last updated: {formatted_publish_date}</Badge
->
+        <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div class="flex min-w-0 items-start gap-4">
+                <img
+                    src={avatar_src}
+                    alt=""
+                    width="64"
+                    height="64"
+                    class="size-14 shrink-0 rounded-xl border border-zinc-200 bg-white object-cover sm:size-16 dark:border-zinc-700 dark:bg-zinc-800"
+                />
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h1
+                            class="min-w-0 text-2xl font-semibold break-all text-zinc-900 sm:text-3xl dark:text-zinc-50"
+                        >
+                            {data.repo_name}
+                        </h1>
+                        <span
+                            class="inline-flex shrink-0 items-center rounded-full border border-zinc-300 bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                        >
+                            {current_version_label}
+                        </span>
+                    </div>
 
-<div class="mt-3 min-h-screen p-2 sm:px-4 sm:pb-4 md:px-6 md:pb-6 lg:px-8 lg:pb-8">
-    <Card
-        avatar_url={data.avatar_id}
-        owner_name={data.owner_name}
-        repo_name={data.repo_name}
-        stars={data.stars_count}
-        description={data.description}
-        watchers={data.watchers_count}
-        forks={data.forks_count}
-        issues={data.issues_count}
-        provider={data.provider_id}
-        spdx_id={data.license}
-        minimum_zig_version={data.minimum_zig_version}
-        primary_language={data.primary_language}
-        type_of_card="special-display"
-        is_package={route_thingy === 'packages'}
-    />
+                    <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                        by <a
+                            href={profile_href}
+                            class="font-medium text-zinc-700 hover:text-zig-700 hover:underline dark:text-zinc-300 dark:hover:text-zig-400"
+                            >{clean_owner_name}</a
+                        >
+                    </p>
 
-    <div class="mb-10"></div>
+                    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+                        {data.description || 'No description provided.'}
+                    </p>
 
-    {#if route_thingy === 'packages'}
-        <div class="mb-6 rounded-2xl border border-zig-500 bg-[#1e1e1e] p-3 sm:p-4">
-            <div class="flex flex-col gap-3">
-                {#if versions_to_show.length > 0}
-                    <label class="sr-only" for="version-selection-dropdown"
-                        >Repository version</label
+                    <div
+                        class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-500 dark:text-zinc-400"
                     >
+                        <span class="inline-flex items-center gap-1.5">
+                            {#if provider_id === 'gh'}
+                                <Github size={14} />
+                            {:else}
+                                <Layers size={14} aria-hidden="true" />
+                            {/if}
+                            {provider_label}
+                        </span>
+                        {#if data.license}
+                            <span class="inline-flex items-center gap-1.5" title="License">
+                                <Scale size={14} aria-hidden="true" />
+                                {data.license}
+                            </span>
+                        {/if}
+                        {#if data.minimum_zig_version}
+                            <span class="inline-flex items-center gap-1.5" title="Minimum Zig version">
+                                <Package size={14} aria-hidden="true" />
+                                Zig {data.minimum_zig_version}
+                            </span>
+                        {/if}
+                        <span class="inline-flex items-center gap-1.5" title={absolute_publish_date}>
+                            <Clock size={14} aria-hidden="true" />
+                            Updated {formatted_publish_date}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex shrink-0 flex-wrap items-center gap-2">
+                <a
+                    href={repository_web_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-400 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/60 dark:hover:text-zig-300"
+                >
+                    {#if provider_id === 'gh'}
+                        <Github size={16} />
+                    {:else}
+                        <Layers size={16} aria-hidden="true" />
+                    {/if}
+                    Repository
+                </a>
+                {#if is_package && documentation_url}
+                    <a
+                        href={documentation_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 rounded-lg bg-zig-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none"
+                    >
+                        <BookOpen size={16} aria-hidden="true" />
+                        Documentation
+                        <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                {/if}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Install / clone strip -->
+<section class="border-b border-zinc-800 bg-[#1e1e1e] text-zinc-100">
+    <div class="site-container grid gap-5 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div class="min-w-0">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                    {is_package ? 'Install' : 'Clone'}
+                </span>
+                {#if is_package && versions_to_show.length > 0}
+                    <label class="sr-only" for="version-selection-dropdown">Repository version</label>
                     <select
                         id="version-selection-dropdown"
                         bind:value={selected_release}
-                        class="w-full rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-zig-200 transition outline-none focus:border-zig-400 sm:max-w-sm"
+                        class="rounded-md border border-zinc-700 bg-[#2a2a2a] px-2 py-1 font-mono text-xs text-zinc-200 outline-none focus:border-zig-400"
                     >
                         {#each versions_to_show as release_name}
                             <option value={release_name}>{release_name}</option>
@@ -225,147 +408,166 @@
                         <option value={LATEST_UNSTABLE_OPTION}>latest (unstable)</option>
                     </select>
                 {/if}
-                <div
-                    class="flex overflow-x-auto rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3"
+            </div>
+            <div
+                class="flex min-w-0 items-center gap-2 rounded-lg border border-zinc-700 bg-[#2a2a2a] px-3 py-2"
+            >
+                <code class="min-w-0 flex-1 overflow-x-auto font-mono text-xs text-zig-200 sm:text-sm"
+                    >{command_to_copy}</code
                 >
-                    <code
-                        class="my-auto mr-5 block min-w-max cursor-pointer font-mono text-sm text-zig-200
-                        sm:text-base">{install_command}</code
-                    >
-                    <button
-                        class="rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-zig-200 transition outline-none focus:border-zig-400"
-                        onclick={(e) => {
-                            const btn = e.currentTarget;
-                            navigator.clipboard.writeText(install_command);
-                            btn.innerText = 'Copied!';
-                            setTimeout(() => {
-                                btn.innerText = 'Copy';
-                            }, 2000);
-                        }}
-                    >
-                        Copy
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-zinc-600 bg-[#333] px-2.5 py-1.5 text-xs font-medium text-zinc-100 transition-colors hover:border-zig-500 hover:text-zig-300 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none"
+                    onclick={copy_command}
+                >
+                    {#if copied}
+                        <Check size={14} aria-hidden="true" />
+                        <span aria-live="polite">Copied</span>
+                    {:else}
+                        <Copy size={14} aria-hidden="true" />
+                        <span>Copy</span>
+                    {/if}
+                </button>
             </div>
         </div>
-    {/if}
 
-    <Tabs
-        tabStyle="full"
-        class="mt-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-1 max-sm:space-x-0 dark:bg-[#1e1e1e]"
-    >
-        <TabItem open title="Readme" class="w-full">
-            <div class="rounded-lg bg-white p-3 sm:rounded-lg sm:p-6 dark:bg-[#1e1e1e]">
-                <h2
-                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
-                >
-                    Readme
-                </h2>
-                {#if readme_status === 'loading'}
-                    <div
-                        class="flex min-h-40 items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-300"
-                    >
-                        <LoadingSpinner size={18} label="Loading readme…" />
-                        <span aria-hidden="true">Loading readme…</span>
-                    </div>
-                {:else if readme_status === 'error'}
-                    <div
-                        role="alert"
-                        class="flex flex-col items-start gap-3 py-8 text-sm text-gray-600 dark:text-gray-300"
-                    >
-                        <p>{readme_error}</p>
-                        <button
-                            type="button"
-                            class="rounded-lg border border-zig-500 px-4 py-2 font-medium text-zig-700 transition-colors hover:bg-zig-50 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zinc-800"
-                            onclick={get_readme_contents}
-                        >
-                            Try again
-                        </button>
-                    </div>
-                {:else}
-                    <div class="readmeDiv">
-                        {@html readme_text_html_content}
-                    </div>
+        <dl
+            class="grid grid-cols-2 gap-x-8 gap-y-3 text-xs sm:grid-cols-4 md:border-l md:border-zinc-700 md:pl-8"
+        >
+            <div>
+                <dt class="text-zinc-400">Version</dt>
+                <dd class="mt-0.5 font-mono text-zinc-100">{current_version_label}</dd>
+            </div>
+            <div>
+                <dt class="text-zinc-400">License</dt>
+                <dd class="mt-0.5 text-zinc-100">{data.license || '—'}</dd>
+            </div>
+            <div>
+                <dt class="text-zinc-400">Zig</dt>
+                <dd class="mt-0.5 text-zinc-100">
+                    {data.minimum_zig_version ? data.minimum_zig_version : '—'}
+                </dd>
+            </div>
+            <div>
+                <dt class="text-zinc-400">Updated</dt>
+                <dd class="mt-0.5 text-zinc-100" title={absolute_publish_date}>
+                    {formatted_publish_date}
+                </dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+<!-- Content -->
+<div class="site-container py-8">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <main class="min-w-0">
+            <div
+                class="mb-6 flex gap-6 overflow-x-auto border-b border-zinc-200 text-sm dark:border-zinc-800"
+                role="tablist"
+                aria-label="Package sections"
+            >
+                {@render tab_button('readme', 'Readme')}
+                {@render tab_button('dependencies', `Dependencies (${dependencies_list.length})`)}
+                {#if data.show_dependents}
+                    {@render tab_button('dependents', `Dependents (${dependents_list.length})`)}
                 {/if}
+                {#if data.directory_files}
+                    {@render tab_button('structure', `Code (${project_entry_count})`)}
+                {/if}
+                {@render tab_button('versions', `Versions (${versions_to_show.length})`)}
             </div>
-        </TabItem>
-        <TabItem title={'Dependencies: ' + dependencies_list.length} class="w-full">
-            <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
-                <h2
-                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
-                >
-                    Dependencies
-                </h2>
-                <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {#if dependencies_list.length === 0}
-                        This package has no dependencies.
+
+            {#if active_tab === 'readme'}
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                    {#if readme_status === 'loading'}
+                        <div
+                            class="flex min-h-40 items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+                        >
+                            <LoadingSpinner size={18} label="Loading readme…" />
+                            <span aria-hidden="true">Loading readme…</span>
+                        </div>
+                    {:else if readme_status === 'error'}
+                        <div
+                            role="alert"
+                            class="flex flex-col items-start gap-3 py-8 text-sm text-zinc-600 dark:text-zinc-300"
+                        >
+                            <p>{readme_error}</p>
+                            <button
+                                type="button"
+                                class="rounded-lg border border-zig-500 px-4 py-2 font-medium text-zig-700 transition-colors hover:bg-zig-50 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zinc-800"
+                                onclick={get_readme_contents}
+                            >
+                                Try again
+                            </button>
+                        </div>
                     {:else}
-                        {#each dependencies_list as dependency}
-                            <DependencyCard
-                                name={dependency.name}
-                                url={dependency.url}
-                                hash={dependency.hash}
-                            />
-                        {/each}
+                        <div
+                            class="readmeDiv prose prose-zinc max-w-none dark:prose-invert"
+                        >
+                            {@html readme_text_html_content}
+                        </div>
                     {/if}
-                </div>
-            </div>
-        </TabItem>
-        {#if data.show_dependents}
-            <TabItem title={'Dependents: ' + dependents_list.length} class="w-full">
-                <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
-                    <h2
-                        class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
-                    >
-                        Dependents
-                    </h2>
-                    <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-                        {#if dependents_list.length === 0}
+                </section>
+            {:else if active_tab === 'dependencies'}
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                    {#if dependencies_list.length === 0}
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">
+                            This package has no dependencies.
+                        </p>
+                    {:else}
+                        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                            {#each dependencies_list as dependency}
+                                <DependencyCard
+                                    name={dependency.name}
+                                    url={dependency.url}
+                                    hash={dependency.hash}
+                                />
+                            {/each}
+                        </div>
+                    {/if}
+                </section>
+            {:else if active_tab === 'dependents'}
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                    {#if dependents_list.length === 0}
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             This package has no dependents.
-                        {:else}
+                        </p>
+                    {:else}
+                        <ul class="divide-y divide-zinc-100 dark:divide-zinc-800">
                             {#each dependents_list as dependent}
                                 {@const dependent_iter = dependent.split('/')}
-                                <!-- a package or a program can be a dependent. 
-                                but a program can never be a dependency, as of
-                                what I had implementeed for zigistry's architecture.
-                                because, a package or a program can have
-                                dependencies, but only a package be a dependency.
-                                the real difference between package and a program.
-                                -->
                                 {@const url = `/packages/${dependent_iter[0] === 'gh' ? 'github' : 'codeberg'}/${dependent_iter[1]}/${dependent_iter[2]}`}
-                                <div
-                                    class="transform rounded-lg bg-gray-100 p-3 transition-all duration-300 hover:scale-102 hover:bg-gray-200 sm:p-4 dark:bg-[#2e2e2e] dark:hover:bg-slate-600"
-                                >
-                                    <a href={url}>{url}</a>
-                                </div>
+                                <li>
+                                    <a
+                                        href={url}
+                                        class="flex items-center gap-2 py-2.5 font-mono text-sm text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                                    >
+                                        <Package
+                                            size={14}
+                                            aria-hidden="true"
+                                            class="shrink-0 text-zinc-400"
+                                        />
+                                        <span class="truncate">{dependent_iter[1]}/{dependent_iter[2]}</span>
+                                    </a>
+                                </li>
                             {/each}
-                        {/if}
-                    </div>
-                </div>
-            </TabItem>
-        {/if}
-        {#if data.directory_files}
-            <TabItem
-                title={'Project Structure: ' +
-                    (project_structure.directories.length + project_structure.files.length)}
-                class="w-full"
-            >
-                <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
-                    <h2
-                        class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
-                    >
-                        Project Structure
-                    </h2>
-                    <ul class="space-y-1 font-mono text-sm text-black dark:text-gray-400">
+                        </ul>
+                    {/if}
+                </section>
+            {:else if active_tab === 'structure'}
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                    <ul class="space-y-0.5 font-mono text-sm">
                         {#if project_structure.directories.length > 0}
                             {#each project_structure.directories as dir}
                                 <li class="flex items-center gap-2">
-                                    <Folder class="text-blue-500" size={16} />
+                                    <Folder size={15} aria-hidden="true" class="shrink-0 text-blue-500" />
                                     <a
                                         href="{dir_url_prefix}/{dir}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="hover:underline">{dir}/</a
+                                        class="text-zinc-700 hover:text-zig-700 hover:underline dark:text-zinc-300 dark:hover:text-zig-400"
+                                        >{dir}/</a
                                     >
                                 </li>
                             {/each}
@@ -373,93 +575,271 @@
                         {#if project_structure.files.length > 0}
                             {#each project_structure.files as file}
                                 <li class="flex items-center gap-2">
-                                    <File class="text-zig-500" size={16} />
+                                    <File size={15} aria-hidden="true" class="shrink-0 text-zig-500" />
                                     <a
                                         href="{file_url_prefix}/{file}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="hover:underline">{file}</a
+                                        class="text-zinc-700 hover:text-zig-700 hover:underline dark:text-zinc-300 dark:hover:text-zig-400"
+                                        >{file}</a
                                     >
                                 </li>
                             {/each}
                         {/if}
                     </ul>
-                </div>
-            </TabItem>
-        {/if}
-        <TabItem
-            title={'Versions: ' + (versions_to_show.length ? versions_to_show.length : 0)}
-            class="tabItemClass w-full"
-        >
-            <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
-                <h2
-                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
-                >
-                    Versions
-                </h2>
-                <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+                </section>
+            {:else if active_tab === 'versions'}
+                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
                     {#if library_r.length === 0}
-                        This package has no version.
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">
+                            This package has no versions.
+                        </p>
                     {:else}
-                        <div
-                            class="transform rounded-lg bg-gray-100 p-3 transition-all duration-300 hover:scale-102 hover:bg-gray-200 sm:p-4 dark:bg-[#2e2e2e] dark:hover:bg-slate-600"
-                        >
-                            <div class="space-y-1">
-                                <div
-                                    class="flex text-sm font-medium text-emerald-600 sm:text-base dark:text-emerald-400"
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead
+                                    class="border-b border-zinc-200 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"
                                 >
-                                    <span>Click to see version: </span> &nbsp;
-                                    <a
-                                        href="/{route_thingy}/{provider_id === 'gh'
-                                            ? 'github'
-                                            : 'codeberg'}/{data.owner_name}/{data.repo_name}"
-                                        target="_blank"
-                                        class="break-all text-black underline hover:text-purple-500 dark:text-white dark:hover:text-purple-300"
-                                        >Head Branch</a
-                                    >
-                                </div>
-                                <div
-                                    class="flex text-sm font-medium text-sky-600 sm:text-base dark:text-sky-400"
-                                >
-                                    <span>Is the default branch </span> &nbsp;
-                                    <span class="break-all text-black dark:text-white">true</span>
-                                </div>
-                                <div
-                                    class="flex text-sm font-medium text-purple-600 sm:text-base dark:text-purple-400"
-                                >
-                                    <span>Minimum Zig Version: </span> &nbsp;
-                                    <span class="break-all text-black dark:text-white"
-                                        >{data.minimum_zig_version
-                                            ? data.minimum_zig_version
-                                            : '0.0.0'}</span
-                                    >
-                                </div>
-                            </div>
+                                    <tr>
+                                        <th class="py-2 pr-4 font-medium">Version</th>
+                                        <th class="py-2 font-medium">Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                                    <tr>
+                                        <td class="py-2.5 pr-4">
+                                            <a
+                                                href="/{route_thingy}/{provider_id === 'gh'
+                                                    ? 'github'
+                                                    : 'codeberg'}/{data.owner_name}/{data.repo_name}"
+                                                class="font-mono font-medium text-zig-700 hover:underline dark:text-zig-400"
+                                                >{data.default_branch_name || 'main'}</a
+                                            >
+                                        </td>
+                                        <td class="py-2.5 text-zinc-500 dark:text-zinc-400">
+                                            default branch
+                                        </td>
+                                    </tr>
+                                    {#each versions_to_show as release_name}
+                                        <tr>
+                                            <td class="py-2.5 pr-4">
+                                                <a
+                                                    href="/{route_thingy}/{provider_id === 'gh'
+                                                        ? 'github'
+                                                        : 'codeberg'}/{data.owner_name}/{data.repo_name}/versions/{release_name}"
+                                                    class="font-mono font-medium text-zig-700 hover:underline dark:text-zig-400"
+                                                    >{release_name}</a
+                                                >
+                                            </td>
+                                            <td class="py-2.5 text-zinc-500 dark:text-zinc-400">tag</td>
+                                        </tr>
+                                    {/each}
+                                </tbody>
+                            </table>
                         </div>
-                        {#each versions_to_show as release_name}
-                            <div
-                                class="transform rounded-lg bg-gray-100 p-3 transition-all duration-300 hover:scale-102 hover:bg-gray-200 sm:p-4 dark:bg-[#2e2e2e] dark:hover:bg-slate-600"
-                            >
-                                <div class="space-y-1">
-                                    <div
-                                        class="flex text-sm font-medium text-emerald-600 sm:text-base dark:text-emerald-400"
-                                    >
-                                        <span>Click to see version: </span> &nbsp;
-                                        <a
-                                            href="/{route_thingy}/{provider_id === 'gh'
-                                                ? 'github'
-                                                : 'codeberg'}/{data.owner_name}/{data.repo_name}/versions/{release_name}"
-                                            target="_blank"
-                                            class="break-all text-black underline hover:text-purple-500 dark:text-white dark:hover:text-purple-300"
-                                            >{release_name}</a
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-                        {/each}
                     {/if}
+                </section>
+            {/if}
+        </main>
+
+        <aside class="space-y-5">
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                    Stats
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900/60">
+                        <div class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                            <Star size={14} aria-hidden="true" class="text-zig-500" fill="currentColor" stroke="none" />
+                            <span class="text-xs">Stars</span>
+                        </div>
+                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                            {format_count(stars)}
+                        </div>
+                    </div>
+                    <div class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900/60">
+                        <div class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                            <Eye size={14} aria-hidden="true" />
+                            <span class="text-xs">Watchers</span>
+                        </div>
+                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                            {format_count(watchers)}
+                        </div>
+                    </div>
+                    <div class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900/60">
+                        <div class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                            <GitFork size={14} aria-hidden="true" />
+                            <span class="text-xs">Forks</span>
+                        </div>
+                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                            {format_count(forks)}
+                        </div>
+                    </div>
+                    <div class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900/60">
+                        <div class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                            <CircleDotDashed size={14} aria-hidden="true" />
+                            <span class="text-xs">Issues</span>
+                        </div>
+                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                            {format_count(issues)}
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </TabItem>
-    </Tabs>
+            </section>
+
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                    Details
+                </h2>
+                <dl class="space-y-2.5 text-sm">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <dt class="text-zinc-500 dark:text-zinc-400">Version</dt>
+                        <dd class="font-mono text-zinc-800 dark:text-zinc-200">{current_version_label}</dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <dt class="text-zinc-500 dark:text-zinc-400">License</dt>
+                        <dd class="text-zinc-800 dark:text-zinc-200">{data.license || '—'}</dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <dt class="text-zinc-500 dark:text-zinc-400">Min. Zig</dt>
+                        <dd class="text-zinc-800 dark:text-zinc-200">
+                            {data.minimum_zig_version || '—'}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <dt class="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                            <CalendarDays size={14} aria-hidden="true" />
+                            Updated
+                        </dt>
+                        <dd class="text-right text-zinc-800 dark:text-zinc-200" title={absolute_publish_date}>
+                            {formatted_publish_date}
+                        </dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <dt class="text-zinc-500 dark:text-zinc-400">Source</dt>
+                        <dd class="text-zinc-800 dark:text-zinc-200">{provider_label}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                    Ecosystem
+                </h2>
+                <ul class="space-y-1 text-sm">
+                    <li>
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between gap-3 rounded-md px-1 py-1.5 text-left text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                            onclick={() => (active_tab = 'dependencies')}
+                        >
+                            <span class="inline-flex items-center gap-2">
+                                <Package size={14} aria-hidden="true" class="text-zinc-400" />
+                                Dependencies
+                            </span>
+                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                {dependencies_list.length}
+                            </span>
+                        </button>
+                    </li>
+                    {#if data.show_dependents}
+                        <li>
+                            <button
+                                type="button"
+                                class="flex w-full items-center justify-between gap-3 rounded-md px-1 py-1.5 text-left text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                                onclick={() => (active_tab = 'dependents')}
+                            >
+                                <span class="inline-flex items-center gap-2">
+                                    <Layers size={14} aria-hidden="true" class="text-zinc-400" />
+                                    Dependents
+                                </span>
+                                <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                    {dependents_list.length}
+                                </span>
+                            </button>
+                        </li>
+                    {/if}
+                    {#if data.directory_files}
+                        <li>
+                            <button
+                                type="button"
+                                class="flex w-full items-center justify-between gap-3 rounded-md px-1 py-1.5 text-left text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                                onclick={() => (active_tab = 'structure')}
+                            >
+                                <span class="inline-flex items-center gap-2">
+                                    <Folder size={14} aria-hidden="true" class="text-zinc-400" />
+                                    Project files
+                                </span>
+                                <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                    {project_entry_count}
+                                </span>
+                            </button>
+                        </li>
+                    {/if}
+                    <li>
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between gap-3 rounded-md px-1 py-1.5 text-left text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                            onclick={() => (active_tab = 'versions')}
+                        >
+                            <span class="inline-flex items-center gap-2">
+                                <Clock size={14} aria-hidden="true" class="text-zinc-400" />
+                                Versions
+                            </span>
+                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                {versions_to_show.length}
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                    Links
+                </h2>
+                <ul class="space-y-1 text-sm">
+                    <li>
+                        <a
+                            href={repository_web_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-2 rounded-md px-1 py-1.5 text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                        >
+                            <ExternalLink size={14} aria-hidden="true" class="text-zinc-400" />
+                            Repository
+                        </a>
+                    </li>
+                    {#if is_package && documentation_url}
+                        <li>
+                            <a
+                                href={documentation_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-2 rounded-md px-1 py-1.5 text-zinc-700 hover:text-zig-700 dark:text-zinc-300 dark:hover:text-zig-400"
+                            >
+                                <BookOpen size={14} aria-hidden="true" class="text-zinc-400" />
+                                Documentation
+                            </a>
+                        </li>
+                    {/if}
+                </ul>
+            </section>
+        </aside>
+    </div>
 </div>
+
+{#snippet tab_button(id, label)}
+    <button
+        type="button"
+        role="tab"
+        aria-selected={active_tab === id}
+        class="-mb-px shrink-0 cursor-pointer border-b-2 pb-2.5 font-medium whitespace-nowrap transition-colors {active_tab ===
+        id
+            ? 'border-zig-500 text-zinc-900 dark:text-zinc-100'
+            : 'border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'}"
+        onclick={() => (active_tab = id)}
+    >
+        {label}
+    </button>
+{/snippet}
