@@ -49,7 +49,9 @@ html,
 body {
     min-height: 100vh !important;
     width: 100% !important;
-    overflow-x: hidden !important;
+    /* `clip` contains horizontal overflow without turning the body into a
+       scroll container, which would break `position: sticky` on the header. */
+    overflow-x: clip !important;
 }
 
 html.dark .readmeDiv a {
