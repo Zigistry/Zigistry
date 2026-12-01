@@ -19,13 +19,13 @@
     const { Parser: OrgParser, ConverterHTML: OrgConverterHTML } = orgPkg;
 
     const data = $props();
-    const provider_id = data.provider_id;
-    const route_thingy = data.route_thingy === 'programs' ? 'programs' : 'packages';
+    const provider_id = $derived(data.provider_id);
+    const route_thingy = $derived(data.route_thingy === 'programs' ? 'programs' : 'packages');
 
     const DEFAULT_BRANCH_VERSION = '__ZIGISTRY__DEFAULT__BRANCH__';
     const LATEST_UNSTABLE_OPTION = '__ZIGISTRY__LATEST__UNSTABLE__'; // this is just for the ui, not an actual value from db.
 
-    const library_r = Array.isArray(data.releases) ? data.releases : [];
+    const library_r = $derived(Array.isArray(data.releases) ? data.releases : []);
     const dependencies_list = $derived(Array.isArray(data.dependencies) ? data.dependencies : []);
     const dependents_list = $derived(Array.isArray(data.dependents) ? data.dependents : []);
 
@@ -43,11 +43,15 @@
         const files = parts[1] ? parts[1].split('\n').filter(Boolean) : [];
         return { directories, files };
     });
-    const versions_to_show = Array.from(
-        new Set(library_r.filter((release_name) => release_name !== DEFAULT_BRANCH_VERSION))
+    const versions_to_show = $derived(
+        Array.from(
+            new Set(library_r.filter((release_name) => release_name !== DEFAULT_BRANCH_VERSION))
+        )
     );
-    const repository_web_url = `https://${provider_id === 'gh' ? 'github.com' : 'codeberg.org'}/${data.owner_name}/${data.repo_name}`;
-    const repository_git_url = `${repository_web_url}.git`;
+    const repository_web_url = $derived(
+        `https://${provider_id === 'gh' ? 'github.com' : 'codeberg.org'}/${data.owner_name}/${data.repo_name}`
+    );
+    const repository_git_url = $derived(`${repository_web_url}.git`);
     const tree_ref = $derived(data.current_version_tag || data.default_branch_name || 'main');
     const dir_url_prefix = $derived(
         provider_id === 'gh'

@@ -1,6 +1,5 @@
 <script>
-    let props = $props();
-    const Icon = props.icon;
+    let { icon: Icon, name } = $props();
 </script>
 
 <div
@@ -11,5 +10,5 @@
             <Icon class="absolute left-0 z-10 -translate-y-1.5" viewBox="0 0 25 25" />
         </div>
     </div>
-    <h1>&nbsp;{props.name}</h1>
+    <h1>&nbsp;{name}</h1>
 </div>

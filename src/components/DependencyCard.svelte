@@ -1,15 +1,15 @@
 <script>
-    const data = $props();
-    const name = data.name;
-    const hash = data.hash;
-    const url = data.url;
-    const updated_at = data.updated_at;
+    let { name, hash, url } = $props();
 
     // only get the repository url from this using regex
     // using : https?://([a-zA-Z0-9.-]*/[^/]+/[^/]+)(?:/archive/|$)
 
-    const repoUrlMatch = url.match(/https?:\/\/([a-zA-Z0-9.-]*\/[^/]+\/[^/]+)(?:\/archive\/|$)/);
-    const repo_link = repoUrlMatch ? `https://${repoUrlMatch[1]}` : data.url;
+    const repo_link = $derived.by(() => {
+        const repoUrlMatch = url.match(
+            /https?:\/\/([a-zA-Z0-9.-]*\/[^/]+\/[^/]+)(?:\/archive\/|$)/
+        );
+        return repoUrlMatch ? `https://${repoUrlMatch[1]}` : url;
+    });
 </script>
 
 <div
