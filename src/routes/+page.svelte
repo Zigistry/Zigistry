@@ -86,7 +86,7 @@
 
         <div class="mt-8 w-full max-w-2xl">
             <div
-                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-2 shadow-lg shadow-slate-200/60 backdrop-blur-sm sm:flex-row sm:items-center dark:border-slate-700 dark:bg-[#242424]/90 dark:shadow-black/20"
+                class="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white/80 p-2 shadow-lg shadow-slate-200/60 backdrop-blur-sm sm:flex-row sm:items-center dark:border-zinc-700 dark:bg-[#242424]/90 dark:shadow-black/20"
             >
                 <div class="relative flex-1">
                     <Search
@@ -107,7 +107,7 @@
                 <div class="flex items-center gap-2 px-1 pb-1 sm:px-0 sm:pr-1 sm:pb-0">
                     <label for="dropDownID" class="sr-only">Display mode</label>
                     <div
-                        class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-[#1d1d1d]"
+                        class="inline-flex rounded-xl border border-zinc-200 bg-slate-50 p-1 dark:border-zinc-700 dark:bg-[#1d1d1d]"
                     >
                         <button
                             type="button"
@@ -145,7 +145,7 @@
             </div>
             <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
                 Press <kbd
-                    class="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] dark:border-slate-600 dark:bg-slate-800"
+                    class="rounded border border-zinc-300 bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] dark:border-zinc-600 dark:bg-slate-800"
                     >Enter</kbd
                 > to search
             </p>

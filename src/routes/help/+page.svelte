@@ -49,7 +49,7 @@
     />
 </svelte:head>
 
-<div class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
+<div class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_80%_at_50%_-20%,var(--color-zig-400),transparent_70%)] opacity-[0.18] dark:opacity-[0.12]"
@@ -80,7 +80,7 @@
             </a>
             <a
                 href="#faq"
-                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
             >
                 Browse the FAQ
             </a>
@@ -120,7 +120,7 @@
             <div class="grid gap-4 sm:grid-cols-2">
                 <a
                     href="#add-library"
-                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-zig-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-zig-500/50"
+                    class="group rounded-2xl border border-zinc-200 bg-white p-5 transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#242424] dark:hover:border-zinc-600"
                 >
                     <div class="flex items-center justify-between">
                         <span
@@ -147,7 +147,7 @@
                 </a>
                 <a
                     href="#add-program"
-                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-zig-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-zig-500/50"
+                    class="group rounded-2xl border border-zinc-200 bg-white p-5 transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-[#242424] dark:hover:border-zinc-600"
                 >
                     <div class="flex items-center justify-between">
                         <span
@@ -177,7 +177,7 @@
 
         <section
             id="add-library"
-            class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#242424]"
+            class="scroll-mt-24 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-[#242424]"
         >
             <div class="flex items-start gap-3">
                 <span
@@ -252,7 +252,7 @@
                             >
                             in the text field, press
                             <kbd
-                                class="rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] dark:border-slate-600 dark:bg-slate-800"
+                                class="rounded border border-zinc-300 bg-slate-50 px-1.5 py-0.5 font-sans text-[11px] dark:border-zinc-600 dark:bg-slate-800"
                                 >Enter</kbd
                             >, then click save changes.
                         </p>
@@ -287,7 +287,7 @@
 
         <section
             id="add-program"
-            class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#242424]"
+            class="scroll-mt-24 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-[#242424]"
         >
             <div class="flex items-start gap-3">
                 <span
@@ -305,7 +305,7 @@
                 </div>
             </div>
             <div
-                class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-[#1d1d1d]"
+                class="mt-7 rounded-xl border border-zinc-200 bg-slate-50 p-5 dark:border-zinc-700 dark:bg-[#1d1d1d]"
             >
                 <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     Follow the four steps above, but add the
@@ -346,7 +346,7 @@
             </div>
             <div class="grid gap-5 md:grid-cols-2">
                 <figure
-                    class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#242424]"
+                    class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#242424]"
                 >
                     <div class="aspect-video w-full bg-black">
                         <iframe
@@ -372,7 +372,7 @@
                     </figcaption>
                 </figure>
                 <figure
-                    class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#242424]"
+                    class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#242424]"
                 >
                     <div class="aspect-video w-full bg-black">
                         <iframe
@@ -402,7 +402,7 @@
 
         <section
             id="how-it-works"
-            class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-[#242424]"
+            class="scroll-mt-24 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-[#242424]"
         >
             <div class="mb-5 flex items-center gap-3">
                 <span
@@ -423,7 +423,7 @@
                 <img
                     src="/zigister-finds-repos.png"
                     alt="Zigistry finds repositories tagged with Zig topics"
-                    class="w-full rounded-xl border border-slate-200 dark:border-slate-700"
+                    class="w-full rounded-xl border border-zinc-200 dark:border-zinc-700"
                     width="1200"
                     height="900"
                     loading="lazy"
@@ -452,7 +452,7 @@
                 </div>
             </div>
             <div
-                class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#242424]"
+                class="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#242424]"
             >
                 <details class="group p-5">
                     <summary
@@ -564,7 +564,7 @@
         <div class="sticky top-24 space-y-5">
             <nav
                 aria-label="On this page"
-                class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#242424]"
+                class="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#242424]"
             >
                 <h2
                     class="text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500"

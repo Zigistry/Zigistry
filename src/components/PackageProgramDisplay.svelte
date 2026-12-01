@@ -236,7 +236,7 @@
         <TabItem open title="Readme" class="w-full">
             <div class="rounded-lg bg-white p-3 sm:rounded-lg sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
+                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Readme
                 </h2>
@@ -248,7 +248,7 @@
         <TabItem title={'Dependencies: ' + dependencies_list.length} class="w-full">
             <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
+                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Dependencies
                 </h2>
@@ -271,7 +271,7 @@
             <TabItem title={'Dependents: ' + dependents_list.length} class="w-full">
                 <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
-                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
+                        class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                     >
                         Dependents
                     </h2>
@@ -308,7 +308,7 @@
             >
                 <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
-                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
+                        class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                     >
                         Project Structure
                     </h2>
@@ -349,7 +349,7 @@
         >
             <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
+                    class="mb-3 border-b border-zinc-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Versions
                 </h2>

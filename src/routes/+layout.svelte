@@ -96,7 +96,7 @@
                     >
                 </li>
                 <div
-                    class="z-10 hidden w-44 divide-y divide-gray-100 rounded-lg bg-white font-normal shadow dark:divide-gray-600 dark:bg-gray-700"
+                    class="z-10 hidden w-44 divide-y divide-zinc-100 rounded-lg bg-white font-normal shadow dark:divide-zinc-600 dark:bg-gray-700"
                     id="dropdownNavbar"
                 >
                     <ul
@@ -139,7 +139,7 @@
                 <li class="mt">
                     <a
                         href="https://github.com/zigistry/zigistry"
-                        class="flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+                        class="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
                         aria-label="Star Zigistry on GitHub"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -159,7 +159,7 @@
                                 clip-rule="evenodd"
                             ></path></svg
                         ><span class="pr-1.5"> Star</span><span
-                            class="border-l border-gray-300 pl-3 tabular-nums dark:border-gray-600"
+                            class="border-l border-zinc-300 pl-3 tabular-nums dark:border-zinc-600"
                             >{stargazerCount}</span
                         ></a
                     >
@@ -168,7 +168,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex items-center rounded-lg cursor-pointer border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+                        class="flex items-center rounded-lg cursor-pointer border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
                         onclick={toggleTheme}
                     >
                         <svg

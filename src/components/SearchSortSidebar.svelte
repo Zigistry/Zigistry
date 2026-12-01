@@ -85,13 +85,13 @@
                 Programs
             </button>
         </div>
-        <div class="my-4 border-t border-gray-200 dark:border-gray-700"></div>
+        <div class="my-4 border-t border-zinc-200 dark:border-zinc-700"></div>
         <div class="mb-4 flex items-center justify-between">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Sort By</h2>
             {#if activeSort !== 'intelligent'}
                 <button
                     type="button"
-                    class="flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
+                    class="flex items-center gap-1 rounded-lg border border-zinc-200 px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 dark:border-zinc-600 dark:text-gray-300 dark:hover:bg-gray-700"
                     onclick={() => onDirection(currentDirection === 'desc' ? 'asc' : 'desc')}
                     aria-label="Toggle sort direction"
                 >
@@ -237,7 +237,7 @@
                 </svg>
                 Newly Added
             </button>
-            <div class="my-2 border-t border-gray-200 dark:border-gray-700"></div>
+            <div class="my-2 border-t border-zinc-200 dark:border-zinc-700"></div>
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'name'

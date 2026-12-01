@@ -168,27 +168,27 @@
                     </div>
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold dark:border-none dark:bg-slate-600"
                     >
                         {props.minimum_zig_version}
                     </span>
 
                     {#if formatted_pushed_at}
                         <span
-                            class="flex h-fit w-fit items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                            class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
                         >
                             {formatted_pushed_at}
                         </span>
                     {/if}
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
                     >
                         {props.spdx_id}
                     </span>
 
                     <span
-                        class="flex h-fit w-fit items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
+                        class="flex h-fit w-fit items-center gap-1 rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-semibold dark:border-none dark:bg-slate-600"
                     >
                         {#if is_codeberg}
                             <MountainSnow size={12} /> Codeberg
@@ -200,7 +200,7 @@
             </div>
 
             <div
-                class="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-gray-100 pt-2 sm:flex-col sm:items-end sm:justify-center sm:gap-3 sm:border-0 sm:pt-0 dark:border-gray-800"
+                class="flex shrink-0 flex-row items-center justify-between gap-4 border-t border-zinc-100 pt-2 sm:flex-col sm:items-end sm:justify-center sm:gap-3 sm:border-0 sm:pt-0 dark:border-zinc-800"
             >
                 <div class="flex flex-col items-end gap-1.5">
                     <div
@@ -228,7 +228,7 @@
 
                 <a
                     href={detail_href}
-                    class="inline-flex items-center rounded-full border border-gray-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-900 transition-colors hover:bg-gray-50 hover:text-cyan-600 dark:border-gray-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+                    class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-900 transition-colors hover:bg-gray-50 hover:text-cyan-600 dark:border-zinc-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
                 >
                     {detail_label}
                 </a>
@@ -391,7 +391,7 @@
                         <a
                             href={detail_href}
                             type="button"
-                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-zinc-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-zinc-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
                             ><span
                                 class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
                                 >View Package</span
@@ -401,7 +401,7 @@
                         <a
                             href={detail_href}
                             type="button"
-                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                            class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-zinc-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-zinc-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
                             ><span
                                 class="flex items-stretch rounded-md px-4 py-2 text-sm transition-all duration-200"
                                 >View Program</span
@@ -414,7 +414,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 type="button"
-                                class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-gray-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-gray-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
+                                class=":ring-cyan-700 group relative flex items-stretch justify-center rounded-full border border-zinc-200 bg-white p-0.5 text-center font-medium text-gray-900 transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:text-cyan-700 focus:ring-4 focus:outline-none enabled:hover:bg-gray-100 enabled:hover:text-cyan-700 dark:border-zinc-600 dark:bg-transparent dark:text-gray-400 dark:enabled:hover:bg-gray-700 dark:enabled:hover:text-white"
                                 ><span
                                     class="flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm transition-all duration-200"
                                     >View on {#if is_codeberg}
