@@ -176,7 +176,7 @@
                                 clip-rule="evenodd"
                             ></path></svg
                         ><span class="pr-1.5"> Star</span><span
-                            class="border-l border-zinc-300 pl-3 tabular-nums dark:border-zinc-600"
+                            class="border-l border-zinc-300 pl-1.5 tabular-nums dark:border-zinc-600"
                             ><RemoteValue
                                 status={stars.status}
                                 value={stars.value}
