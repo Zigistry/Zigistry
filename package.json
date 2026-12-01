@@ -16,9 +16,10 @@
         "test:watch": "vitest"
     },
     "dependencies": {
+        "@asciidoctor/core": "4.1.0",
         "@lucide/svelte": "^1.49.0",
         "@sveltejs/adapter-static": "^3.0.10",
-        "asciidoctor": "^4.1.0",
+        "asciidoctor": "4.1.0",
         "axios": "^1.20.0",
         "dompurify": "^3.4.16",
         "flowbite": "^4.0.2",
