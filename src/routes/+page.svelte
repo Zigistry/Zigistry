@@ -111,64 +111,66 @@
             class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.16] dark:opacity-[0.11]"
         ></div>
 
-        <section
-            class="mx-auto flex max-w-4xl flex-col items-center px-4 pt-14 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-16"
-            aria-labelledby="hero-title"
-        >
-            <p
-                class="inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
+        <div class="site-container">
+            <section
+                class="mx-auto flex max-w-4xl flex-col items-center pt-14 pb-12 text-center sm:pt-20 sm:pb-16"
+                aria-labelledby="hero-title"
             >
-                <span aria-hidden="true" class="size-1.5 rounded-full bg-zig-500"></span>
-                The Zig package registry
-            </p>
+                <p
+                    class="inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
+                >
+                    <span aria-hidden="true" class="size-1.5 rounded-full bg-zig-500"></span>
+                    The Zig package registry
+                </p>
 
-            <h1
-                id="hero-title"
-                class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white"
-            >
-                Find the right <span class="text-zig-600 dark:text-zig-400">Zig</span> package
-            </h1>
+                <h1
+                    id="hero-title"
+                    class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white"
+                >
+                    Find the right <span class="text-zig-600 dark:text-zig-400">Zig</span> package
+                </h1>
 
-            <p
-                class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300"
-            >
-                Search packages and programs from across the Zig ecosystem. Compare releases, recent
-                activity, and popularity before you add a dependency.
-            </p>
+                <p
+                    class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300"
+                >
+                    Search packages and programs from across the Zig ecosystem. Compare releases,
+                    recent activity, and popularity before you add a dependency.
+                </p>
 
-            <HeroSearch apiBaseUrl={data.apiBaseUrl} />
+                <HeroSearch apiBaseUrl={data.apiBaseUrl} />
 
-            <nav aria-label="Browse popular categories" class="mt-5">
-                <ul class="flex flex-wrap items-center justify-center gap-2">
-                    <li>
-                        <a
-                            href={searchHref('', { sort: 'stars' })}
-                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
-                        >
-                            <Layers3 size={13} aria-hidden="true" />
-                            All packages
-                        </a>
-                    </li>
-                    {#each categories as category (category.title)}
-                        {@const CategoryIcon = category.icon}
+                <nav aria-label="Browse popular categories" class="mt-5">
+                    <ul class="flex flex-wrap items-center justify-center gap-2">
                         <li>
                             <a
-                                href={category.href}
+                                href={searchHref('', { sort: 'stars' })}
                                 class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
                             >
-                                <CategoryIcon size={13} aria-hidden="true" />
-                                {category.title}
+                                <Layers3 size={13} aria-hidden="true" />
+                                All packages
                             </a>
                         </li>
-                    {/each}
-                </ul>
-            </nav>
+                        {#each categories as category (category.title)}
+                            {@const CategoryIcon = category.icon}
+                            <li>
+                                <a
+                                    href={category.href}
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                                >
+                                    <CategoryIcon size={13} aria-hidden="true" />
+                                    {category.title}
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </nav>
 
-            <EcosystemStats items={stats} />
-        </section>
+                <EcosystemStats items={stats} />
+            </section>
+        </div>
     </div>
 
-    <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:px-8">
+    <div class="site-container pt-10 pb-16">
         <div class="space-y-14">
             {#each sections as section (section.id)}
                 <section aria-labelledby={`${section.id}-heading`}>

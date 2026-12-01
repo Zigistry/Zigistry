@@ -20,14 +20,35 @@
     --color-zig-950: #441404;
 }
 
+/*
+ * Single horizontal grid for the site: the header, main content, and footer
+ * all wrap their inner content in `.site-container`, so their left and right
+ * edges always line up. Narrower content (for example the hero) should stay
+ * inside a `.site-container` and cap itself with its own max-width.
+ *
+ * box-sizing: border-box comes from Tailwind Preflight; it is repeated on the
+ * container so the class is safe to reuse in any context.
+ */
+@layer components {
+    .site-container {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: var(--site-container-max-width);
+        margin-inline: auto;
+        padding-inline: var(--site-gutter);
+    }
+}
+
 :root {
+    --site-container-max-width: 80rem;
+    --site-gutter: clamp(1rem, 4vw, 2rem);
     min-height: 100vh !important;
 }
 
 html,
 body {
     min-height: 100vh !important;
-    width: 100vw !important;
+    width: 100% !important;
     overflow-x: hidden !important;
 }
 
@@ -129,12 +150,12 @@ textarea:focus {
     padding-bottom: 20px !important;
 }
 
-
 #tab-panel-s1 {
     padding: 0 !important;
     background-color: transparent !important;
 }
 html {
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: #d6d3d1 transparent;
 }
@@ -170,10 +191,12 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
 }

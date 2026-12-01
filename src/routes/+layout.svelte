@@ -40,7 +40,7 @@
 </script>
 
 <nav class="sticky top-0 z-60 border-b-2 border-b-zig-400 bg-white dark:bg-[#1e1e1e]">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between p-3">
+    <div class="site-container flex flex-wrap items-center justify-between py-3">
         <a href="/" class="flex items-center">
             <img src="/lightmode-logo.svg" alt="Zigistry" class="h-9 w-auto dark:hidden" />
             <img src="/darkmode-logo.svg" alt="Zigistry" class="hidden h-9 w-auto dark:block" />
@@ -202,33 +202,32 @@
     </div>
 </nav>
 {@render children()}
-<footer
-    data-testid="flowbite-footer"
-    class="w-full rounded-none bg-white p-6 shadow md:flex md:items-center md:justify-between dark:bg-[rgb(30,30,30)]"
->
-    <div
-        data-testid="flowbite-footer-copyright"
-        class="text-sm text-gray-500 sm:text-center dark:text-gray-400"
-    >
-        © 2024<a href="/" class="ml-1 inline-flex min-h-6 items-center hover:underline"
-            >Rohan Vashisht</a
+<footer data-testid="flowbite-footer" class="w-full bg-white py-6 shadow dark:bg-[rgb(30,30,30)]">
+    <div class="site-container flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div
+            data-testid="flowbite-footer-copyright"
+            class="text-sm text-gray-500 sm:text-center dark:text-gray-400"
         >
-    </div>
-    <ul
-        data-testid="footer-groupLink"
-        class="flex flex-wrap items-center text-sm text-gray-500 dark:text-white"
-    >
-        <li class="me-4 last:mr-0 md:mr-6">
-            <a href="/about" class="inline-flex min-h-6 items-center hover:underline">About</a>
-        </li>
-        <li class="me-4 last:mr-0 md:mr-6">
-            <a href="/help" class="inline-flex min-h-6 items-center hover:underline">Help</a>
-        </li>
-        <li class="me-4 last:mr-0 md:mr-6">
-            <a
-                href="https://github.com/zigistry/zigistry"
-                class="inline-flex min-h-6 items-center hover:underline">GitHub</a
+            © 2024<a href="/" class="ml-1 inline-flex min-h-6 items-center hover:underline"
+                >Rohan Vashisht</a
             >
-        </li>
-    </ul>
+        </div>
+        <ul
+            data-testid="footer-groupLink"
+            class="flex flex-wrap items-center text-sm text-gray-500 dark:text-white"
+        >
+            <li class="me-4 last:mr-0 md:mr-6">
+                <a href="/about" class="inline-flex min-h-6 items-center hover:underline">About</a>
+            </li>
+            <li class="me-4 last:mr-0 md:mr-6">
+                <a href="/help" class="inline-flex min-h-6 items-center hover:underline">Help</a>
+            </li>
+            <li class="me-4 last:mr-0 md:mr-6">
+                <a
+                    href="https://github.com/zigistry/zigistry"
+                    class="inline-flex min-h-6 items-center hover:underline">GitHub</a
+                >
+            </li>
+        </ul>
+    </div>
 </footer>
