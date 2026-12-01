@@ -179,20 +179,37 @@ textarea:focus {
     padding: 0 !important;
     background-color: transparent !important;
 }
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #d6d3d1 transparent;
+}
+
+html.dark {
+    scrollbar-color: #44403c transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #171717;
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4e4e4e;
-  border-radius: 4px;
+    background: #d6d3d1;
+    border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6a6a6a;
+    background: #a8a29e;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #44403c;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #57534e;
 }
