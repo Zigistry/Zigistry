@@ -102,7 +102,7 @@
         </div>
         <div class="hidden lg:block">
             <img
-                src="/zigister-finds-repos.svg"
+                src="/zigister-finds-repos.png"
                 alt="Zigister finds repos"
                 class="w-full rounded-xl border border-gray-300  dark:border-gray-700"
                 loading="eager"
