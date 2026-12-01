@@ -1,344 +1,260 @@
 <script lang="ts">
-    import { goto } from '$app/navigation';
     import type { PageData } from './$types';
-    import LeftMiniTitle from '@/components/LeftMiniTitle.svelte';
-    import Card from '@/components/Card.svelte';
-    import Infinite_Scroll from '@/components/InfiniteScroll.svelte';
-    import ViewMoreBulge from '@/components/ViewMoreBulge.svelte';
-    import Badges from '@/components/Badges.svelte';
-    import {
-        Rocket,
-        CircleFadingArrowUp,
-        Gamepad2,
-        Star,
-        Globe,
-        AppWindow,
-        Search
-    } from '@lucide/svelte';
+    import HeroSearch from '@/components/home/HeroSearch.svelte';
+    import PackageCard from '@/components/home/PackageCard.svelte';
+    import SectionHeader from '@/components/home/SectionHeader.svelte';
+    import EmptyState from '@/components/home/EmptyState.svelte';
+    import EcosystemStats from '@/components/home/EcosystemStats.svelte';
+    import CategoryCard from '@/components/home/CategoryCard.svelte';
+    import { searchHref } from '$lib/home';
+    import { AppWindow, Clock3, Gamepad2, Globe, Layers3, Rocket, Star } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();
-    let search_query = $state('');
-    let card_display_mode = $state('grid');
 
-    function handle_search(e: any) {
-        const value = e.target.value.trim();
-        if (e.key === 'Enter' && value !== '') {
-            const hash = `#search=${encodeURIComponent(value)}&sort=intelligent&type=packages`;
-            goto(`/search${hash}`);
+    const sections = $derived([
+        {
+            id: 'recently-released',
+            title: 'Recently Released',
+            description: 'The newest packages added to Zigistry.',
+            href: searchHref('', { sort: 'newly_added' }),
+            linkLabel: 'View all releases',
+            icon: Rocket,
+            packages: data.sections.recentlyReleased
+        },
+        {
+            id: 'recently-updated',
+            title: 'Recently Updated',
+            description: 'Packages with the most recent activity.',
+            href: searchHref('', { sort: 'recently_updated' }),
+            linkLabel: 'View recently updated',
+            icon: Clock3,
+            packages: data.sections.recentlyUpdated
+        },
+        {
+            id: 'most-used',
+            title: 'Most Used',
+            description: 'Popular packages the Zig community relies on.',
+            href: searchHref('', { sort: 'stars' }),
+            linkLabel: 'View most used',
+            icon: Star,
+            packages: data.sections.mostUsed
         }
-    }
+    ]);
+
+    const categories = $derived([
+        {
+            title: 'Web',
+            description: 'HTTP servers, clients, frameworks, and networking.',
+            href: searchHref('', { sort: 'stars', topic: 'web' }),
+            icon: Globe,
+            tone: 'sky' as const,
+            packages: data.categories.web
+        },
+        {
+            title: 'GUI',
+            description: 'Toolkits and bindings for desktop interfaces.',
+            href: searchHref('', { sort: 'stars', topic: 'gui' }),
+            icon: AppWindow,
+            tone: 'violet' as const,
+            packages: data.categories.gui
+        },
+        {
+            title: 'Games',
+            description: 'Engines, graphics libraries, and game tooling.',
+            href: searchHref('', { sort: 'stars', topic: 'game' }),
+            icon: Gamepad2,
+            tone: 'emerald' as const,
+            packages: data.categories.games
+        }
+    ]);
+
+    const stats = $derived([
+        { label: 'packages', value: data.stats.packages },
+        { label: 'programs', value: data.stats.programs },
+        { label: 'curated categories', value: '3' }
+    ]);
 </script>
 
 <svelte:head>
-    <title>Zigistry: A Packages and Programs registry for Zig programming language</title>
+    <title>Zigistry — Zig packages, libraries and programs</title>
     <meta
         name="description"
-        content="A packages and programs registry for the Zig programming language. Browse packages and programs."
+        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
     />
     <link rel="canonical" href="https://zigistry.dev/" />
-    <meta
-        property="og:title"
-        content="Zigistry: A Packages and Programs registry for Zig programming language"
-    />
+
+    <meta property="og:title" content="Zigistry — Zig packages, libraries and programs" />
     <meta
         property="og:description"
-        content="A packages and programs registry for the Zig programming language. Browse packages and programs."
+        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
     />
     <meta property="og:url" content="https://zigistry.dev/" />
-    <meta
-        name="twitter:title"
-        content="Zigistry: A Packages and Programs registry for Zig programming language"
-    />
+
+    <meta name="twitter:title" content="Zigistry — Zig packages, libraries and programs" />
     <meta
         name="twitter:description"
-        content="A packages and programs registry for the Zig programming language. Browse packages and programs."
+        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
     />
 </svelte:head>
-<div class="relative overflow-hidden px-4 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16">
-    <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.18] dark:opacity-[0.12]"
-    ></div>
-    <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-white to-transparent dark:from-[#1a1a1a]"
-    ></div>
 
-    <div class="searchArea mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+<a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zig-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950 focus:outline-none"
+>
+    Skip to content
+</a>
+
+<main id="main-content" tabindex="-1">
+    <div class="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800">
         <div
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
-        >
-            <span class="h-1.5 w-1.5 rounded-full bg-zig-500"></span>
-            The Zig package registry
-        </div>
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.16] dark:opacity-[0.11]"
+        ></div>
 
-        <h1
-            class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+        <section
+            class="mx-auto flex max-w-4xl flex-col items-center px-4 pt-14 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-16"
+            aria-labelledby="hero-title"
         >
-            Discover <span class="text-zig-500 dark:text-zig-400">Zig</span> packages
-        </h1>
-        <p
-            class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300"
-        >
-            Search, explore, and evaluate libraries from across the Zig ecosystem — all in one
-            place.
-        </p>
-
-        <div class="mt-8 w-full max-w-2xl">
-            <div
-                class="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white/80 p-2 shadow-lg shadow-slate-200/60 backdrop-blur-sm sm:flex-row sm:items-center dark:border-zinc-700 dark:bg-[#242424]/90 dark:shadow-black/20"
+            <p
+                class="inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
             >
-                <div class="relative flex-1">
-                    <Search
-                        size={18}
-                        class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
-                    />
-                    <label for="hero-search" class="sr-only">Search Zig packages</label>
-                    <input
-                        id="hero-search"
-                        class="block w-full rounded-xl border-0 bg-transparent py-3 pr-4 pl-10 text-sm text-slate-900 placeholder-slate-400 ring-0 outline-none focus:ring-0 dark:text-white dark:placeholder-slate-500"
-                        type="text"
-                        placeholder="Search 500+ Zig libraries..."
-                        bind:value={search_query}
-                        onkeyup={handle_search}
-                    />
-                </div>
-
-                <div class="flex items-center gap-2 px-1 pb-1 sm:px-0 sm:pr-1 sm:pb-0">
-                    <label for="dropDownID" class="sr-only">Display mode</label>
-                    <div
-                        class="inline-flex rounded-xl border border-zinc-200 bg-slate-50 p-1 dark:border-zinc-700 dark:bg-[#1d1d1d]"
-                    >
-                        <button
-                            type="button"
-                            aria-pressed={card_display_mode === 'grid'}
-                            onclick={() => (card_display_mode = 'grid')}
-                            class="rounded-lg px-3 py-2 text-sm font-medium transition-colors {card_display_mode ===
-                            'grid'
-                                ? 'bg-white text-slate-900 shadow-sm dark:bg-[#2e2e2e] dark:text-white'
-                                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}"
-                        >
-                            Grid
-                        </button>
-                        <button
-                            type="button"
-                            aria-pressed={card_display_mode === 'list'}
-                            onclick={() => (card_display_mode = 'list')}
-                            class="rounded-lg px-3 py-2 text-sm font-medium transition-colors {card_display_mode ===
-                            'list'
-                                ? 'bg-white text-slate-900 shadow-sm dark:bg-[#2e2e2e] dark:text-white'
-                                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}"
-                        >
-                            List
-                        </button>
-                    </div>
-                    <select
-                        id="dropDownID"
-                        class="sr-only"
-                        value={card_display_mode}
-                        onchange={(e) => (card_display_mode = e.currentTarget.value)}
-                    >
-                        <option value="grid">Grid</option>
-                        <option value="list">List</option>
-                    </select>
-                </div>
-            </div>
-            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                Press <kbd
-                    class="rounded border border-zinc-300 bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] dark:border-zinc-600 dark:bg-slate-800"
-                    >Enter</kbd
-                > to search
+                <span aria-hidden="true" class="size-1.5 rounded-full bg-zig-500"></span>
+                The Zig package registry
             </p>
-        </div>
 
-        <div class="mt-6">
-            <Badges type="packages" />
+            <h1
+                id="hero-title"
+                class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white"
+            >
+                Find the right <span class="text-zig-600 dark:text-zig-400">Zig</span> package
+            </h1>
+
+            <p
+                class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300"
+            >
+                Search packages and programs from across the Zig ecosystem. Compare releases, recent
+                activity, and popularity before you add a dependency.
+            </p>
+
+            <HeroSearch apiBaseUrl={data.apiBaseUrl} />
+
+            <nav aria-label="Browse popular categories" class="mt-5">
+                <ul class="flex flex-wrap items-center justify-center gap-2">
+                    <li>
+                        <a
+                            href={searchHref('', { sort: 'stars' })}
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                        >
+                            <Layers3 size={13} aria-hidden="true" />
+                            All packages
+                        </a>
+                    </li>
+                    {#each categories as category (category.title)}
+                        {@const CategoryIcon = category.icon}
+                        <li>
+                            <a
+                                href={category.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                            >
+                                <CategoryIcon size={13} aria-hidden="true" />
+                                {category.title}
+                            </a>
+                        </li>
+                    {/each}
+                </ul>
+            </nav>
+
+            <EcosystemStats items={stats} />
+        </section>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:px-8">
+        <div class="space-y-14">
+            {#each sections as section (section.id)}
+                <section aria-labelledby={`${section.id}-heading`}>
+                    <SectionHeader
+                        id={`${section.id}-heading`}
+                        title={section.title}
+                        description={section.description}
+                        href={section.href}
+                        linkLabel={section.linkLabel}
+                        icon={section.icon}
+                    />
+
+                    {#if section.packages.length > 0}
+                        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {#each section.packages as pkg (pkg.id)}
+                                <li class="h-full">
+                                    <PackageCard {pkg} />
+                                </li>
+                            {/each}
+                        </ul>
+                    {:else}
+                        <EmptyState
+                            title={`No ${section.title.toLowerCase()} yet`}
+                            message="The registry did not return any packages for this section. Browse the full index while we catch up."
+                            actionHref={section.href}
+                            actionLabel="Browse all packages"
+                        />
+                    {/if}
+                </section>
+            {/each}
+
+            <section aria-labelledby="categories-heading">
+                <SectionHeader
+                    id="categories-heading"
+                    title="Browse by category"
+                    description="Jump into the areas where Zig developers are building the most."
+                    icon={Layers3}
+                />
+
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                    {#each categories as category (category.title)}
+                        <CategoryCard
+                            title={category.title}
+                            description={category.description}
+                            href={category.href}
+                            icon={category.icon}
+                            tone={category.tone}
+                            packages={category.packages}
+                        />
+                    {/each}
+                </div>
+            </section>
+
+            <section
+                aria-labelledby="browse-all-heading"
+                class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2
+                            id="browse-all-heading"
+                            class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+                        >
+                            Can’t find what you’re looking for?
+                        </h2>
+                        <p class="mt-1 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
+                            Browse the full package index, or explore programs built with Zig.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a
+                            href={searchHref('', { sort: 'stars' })}
+                            class="inline-flex items-center rounded-lg bg-zig-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-[#1e1e1e]"
+                        >
+                            Browse packages
+                        </a>
+                        <a
+                            href="/programs"
+                            class="inline-flex items-center rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                        >
+                            Browse programs
+                        </a>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
-</div>
-<div>
-    <LeftMiniTitle icon={Rocket} name="Recently Released" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {@html '<!--What!!!! package is a reserved keyword!!!!!!-->'}
-        {#each data.top_10_latest_repos as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge
-        href="/search#search=&sort=newly_added&type=packages"
-        label="View More Recently Released"
-    />
-
-    <LeftMiniTitle icon={CircleFadingArrowUp} name="Recently Updated" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.recently_updated as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge
-        href="/search#search=&sort=recently_updated&type=packages"
-        label="View More Recently Updated"
-    />
-
-    <LeftMiniTitle icon={Star} name="Most Used" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.most_used as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge href="/search#search=&sort=stars&type=packages" label="View More Most Used" />
-
-    <LeftMiniTitle icon={Gamepad2} name="Famous Game libs" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.games.slice(0, 10) as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge
-        href="/search#search=&sort=stars&type=packages&topic=game"
-        label="View More Game Libs"
-    />
-
-    <LeftMiniTitle icon={Globe} name="Famous Web libs" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.web.slice(0, 10) as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge
-        href="/search#search=&sort=stars&type=packages&topic=web"
-        label="View More Web Libs"
-    />
-
-    <LeftMiniTitle icon={AppWindow} name="Famous GUI libs" />
-    <section
-        class={card_display_mode === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.gui.slice(0, 10) as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="packages-display"
-                variant={card_display_mode}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge
-        href="/search#search=&sort=stars&type=packages&topic=gui"
-        label="View More GUI Libs"
-    />
-    <Infinite_Scroll thingy="packages" variant={card_display_mode} />
-</div>
+</main>
