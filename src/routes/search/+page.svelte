@@ -440,15 +440,6 @@
                             </button>
                         </div>
                     </div>
-
-                    <p class="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-                        Press
-                        <kbd
-                            class="rounded border border-zinc-300 bg-zinc-50 px-1.5 py-0.5 font-sans text-[11px] font-medium text-zinc-700 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                            >Enter</kbd
-                        >
-                        to search
-                    </p>
                 </form>
             </section>
         </div>
