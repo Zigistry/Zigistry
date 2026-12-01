@@ -3,7 +3,7 @@
     import TimeAgo from 'javascript-time-ago';
     import en from 'javascript-time-ago/locale/en';
     import { Badge, Tabs, TabItem } from 'flowbite-svelte';
-    import DependencyCard from './+dependencyCard.svelte';
+    import DependencyCard from './DependencyCard.svelte';
     import DOMPurify from 'dompurify';
     import { marked } from 'marked';
     import { convert as asciidoctorConvert } from 'asciidoctor';
@@ -11,7 +11,7 @@
     import orgPkg from 'org';
     import textile from 'textile-js';
     import { onMount } from 'svelte';
-    import LeftMiniTitle from './+LeftMiniTitle.svelte';
+    import LeftMiniTitle from './LeftMiniTitle.svelte';
     import { Heading4Icon, InfoIcon, Folder, File } from '@lucide/svelte';
     import { parseDate } from '$lib/api';
 

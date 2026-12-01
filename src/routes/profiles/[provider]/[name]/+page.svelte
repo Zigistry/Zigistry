@@ -1,7 +1,7 @@
 <script>
     import { SquareArrowOutUpRight, Package, Code } from '@lucide/svelte';
     const { data } = $props();
-    import LeftMiniTitle from '../../../../components/+LeftMiniTitle.svelte';
+    import LeftMiniTitle from '../../../../components/LeftMiniTitle.svelte';
     import Card from '../../../../components/Card.svelte';
 
     const {

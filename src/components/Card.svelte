@@ -16,7 +16,7 @@
     import en from 'javascript-time-ago/locale/en';
 
     import { get_the_actual_avatar_url, parseDate } from '$lib/api';
-    import Github from './+Github.svelte';
+    import Github from './Github.svelte';
 
     let props = $props();
 

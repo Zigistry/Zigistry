@@ -2,9 +2,9 @@
     import { onMount } from 'svelte';
     import { goto } from '$app/navigation';
     import type { PageData } from './$types';
-    import LeftMiniTitle from '../../components/+LeftMiniTitle.svelte';
+    import LeftMiniTitle from '../../components/LeftMiniTitle.svelte';
     import Card from '../../components/Card.svelte';
-    import SearchSortSidebar from '../../components/+SearchSortSidebar.svelte';
+    import SearchSortSidebar from '../../components/SearchSortSidebar.svelte';
     import { Rocket } from '@lucide/svelte';
     import { P, PaginationNav } from 'flowbite-svelte';
     import { get_search_parameters_from_url } from '$lib/search-share';
