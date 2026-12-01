@@ -6,6 +6,20 @@
 @source '../../node_modules/flowbite-svelte-icons/dist';
 @plugin '@tailwindcss/typography';
 
+@theme {
+    --color-zig-50: #fff9eb;
+    --color-zig-100: #fdedc8;
+    --color-zig-200: #fbda8c;
+    --color-zig-300: #f9c050;
+    --color-zig-400: #f7a41d;
+    --color-zig-500: #f1860f;
+    --color-zig-600: #d5620a;
+    --color-zig-700: #b1430c;
+    --color-zig-800: #903310;
+    --color-zig-900: #762b11;
+    --color-zig-950: #441404;
+}
+
 :root {
     min-height: 100vh !important;
 }
