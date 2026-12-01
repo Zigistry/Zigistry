@@ -66,7 +66,7 @@
             ></button
         >
         <div
-            class="w-full md:flex md:w-auto items-center gap-5"
+            class="w-full items-center gap-5 md:flex md:w-auto"
             class:hidden={!isNavbarOpen}
             class:block={isNavbarOpen}
             id="navbar-default"
@@ -168,7 +168,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex items-center rounded-lg cursor-pointer border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+                        class="flex cursor-pointer items-center rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
                         onclick={toggleTheme}
                     >
                         <svg
@@ -210,13 +210,25 @@
         data-testid="flowbite-footer-copyright"
         class="text-sm text-gray-500 sm:text-center dark:text-gray-400"
     >
-        © 2024<a href="/" class="ml-1 hover:underline">Rohan Vashisht</a>
+        © 2024<a href="/" class="ml-1 inline-flex min-h-6 items-center hover:underline"
+            >Rohan Vashisht</a
+        >
     </div>
-    <ul data-testid="footer-groupLink" class="flex flex-wrap text-sm text-gray-500 dark:text-white">
-        <li class="me-4 last:mr-0 md:mr-6"><a href="/about" class="hover:underline">About</a></li>
-        <li class="me-4 last:mr-0 md:mr-6"><a href="/help" class="hover:underline">Help</a></li>
+    <ul
+        data-testid="footer-groupLink"
+        class="flex flex-wrap items-center text-sm text-gray-500 dark:text-white"
+    >
         <li class="me-4 last:mr-0 md:mr-6">
-            <a href="https://github.com/zigistry/zigistry" class="hover:underline">GitHub</a>
+            <a href="/about" class="inline-flex min-h-6 items-center hover:underline">About</a>
+        </li>
+        <li class="me-4 last:mr-0 md:mr-6">
+            <a href="/help" class="inline-flex min-h-6 items-center hover:underline">Help</a>
+        </li>
+        <li class="me-4 last:mr-0 md:mr-6">
+            <a
+                href="https://github.com/zigistry/zigistry"
+                class="inline-flex min-h-6 items-center hover:underline">GitHub</a
+            >
         </li>
     </ul>
 </footer>
