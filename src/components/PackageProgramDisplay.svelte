@@ -187,7 +187,7 @@
     <div class="mb-10"></div>
 
     {#if route_thingy === 'packages'}
-        <div class="mb-6 rounded-2xl border border-[#d4af37] bg-[#1e1e1e] p-3 sm:p-4">
+        <div class="mb-6 rounded-2xl border border-zig-500 bg-[#1e1e1e] p-3 sm:p-4">
             <div class="flex flex-col gap-3">
                 {#if versions_to_show.length > 0}
                     <label class="sr-only" for="version-selection-dropdown"
@@ -196,7 +196,7 @@
                     <select
                         id="version-selection-dropdown"
                         bind:value={selected_release}
-                        class="w-full rounded-xl border border-[#d4af37] bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-[#f5e7b2] transition outline-none focus:border-[#f2c94c] sm:max-w-sm"
+                        class="w-full rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-zig-200 transition outline-none focus:border-zig-400 sm:max-w-sm"
                     >
                         {#each versions_to_show as release_name}
                             <option value={release_name}>{release_name}</option>
@@ -205,14 +205,14 @@
                     </select>
                 {/if}
                 <div
-                    class="flex overflow-x-auto rounded-xl border border-[#d4af37] bg-[#2e2e2e] px-4 py-3"
+                    class="flex overflow-x-auto rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3"
                 >
                     <code
-                        class="my-auto mr-5 block min-w-max cursor-pointer font-mono text-sm text-[#f5e7b2]
+                        class="my-auto mr-5 block min-w-max cursor-pointer font-mono text-sm text-zig-200
                         sm:text-base">{install_command}</code
                     >
                     <button
-                        class="rounded-xl border border-[#d4af37] bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-[#f5e7b2] transition outline-none focus:border-[#f2c94c]"
+                        class="rounded-xl border border-zig-500 bg-[#2e2e2e] px-4 py-3 font-mono text-sm text-zig-200 transition outline-none focus:border-zig-400"
                         onclick={(e) => {
                             const btn = e.currentTarget;
                             navigator.clipboard.writeText(install_command);
@@ -236,7 +236,7 @@
         <TabItem open title="Readme" class="w-full">
             <div class="rounded-lg bg-white p-3 sm:rounded-lg sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
+                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Readme
                 </h2>
@@ -248,7 +248,7 @@
         <TabItem title={'Dependencies: ' + dependencies_list.length} class="w-full">
             <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
+                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Dependencies
                 </h2>
@@ -271,7 +271,7 @@
             <TabItem title={'Dependents: ' + dependents_list.length} class="w-full">
                 <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
-                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
+                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                     >
                         Dependents
                     </h2>
@@ -308,7 +308,7 @@
             >
                 <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
-                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
+                        class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                     >
                         Project Structure
                     </h2>
@@ -329,7 +329,7 @@
                         {#if project_structure.files.length > 0}
                             {#each project_structure.files as file}
                                 <li class="flex items-center gap-2">
-                                    <File class="text-yellow-500" size={16} />
+                                    <File class="text-zig-500" size={16} />
                                     <a
                                         href="{file_url_prefix}/{file}"
                                         target="_blank"
@@ -349,7 +349,7 @@
         >
             <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
-                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
+                    class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-zig-500 dark:text-white"
                 >
                     Versions
                 </h2>

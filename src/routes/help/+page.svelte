@@ -52,19 +52,17 @@
 <div class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
     <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_80%_at_50%_-20%,rgba(250,204,21,0.18),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_80%_at_50%_-20%,rgba(250,204,21,0.12),transparent_70%)]"
+        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_80%_at_50%_-20%,var(--color-zig-400),transparent_70%)] opacity-[0.18] dark:opacity-[0.12]"
     ></div>
     <div class="relative mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
         <div
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-medium tracking-wide text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300"
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
         >
             <CircleQuestionMark size={14} />
             Help center
         </div>
         <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-            Get your Zig project on <span class="text-yellow-500 dark:text-yellow-400"
-                >Zigistry</span
-            >
+            Get your Zig project on <span class="text-zig-600 dark:text-zig-300">Zigistry</span>
         </h1>
         <p
             class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300"
@@ -75,7 +73,7 @@
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
                 href="#get-started"
-                class="inline-flex items-center gap-2 rounded-xl bg-yellow-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-yellow-400 focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1e1e1e]"
+                class="inline-flex items-center gap-2 rounded-xl bg-zig-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1e1e1e]"
             >
                 Get started
                 <ArrowRight size={16} />
@@ -106,7 +104,7 @@
         <section id="get-started" class="scroll-mt-24">
             <div class="mb-5 flex items-center gap-3">
                 <span
-                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-yellow-100 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-300"
+                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-zig-100 text-zig-700 dark:bg-zig-500/10 dark:text-zig-300"
                 >
                     <BookOpen size={21} />
                 </span>
@@ -122,7 +120,7 @@
             <div class="grid gap-4 sm:grid-cols-2">
                 <a
                     href="#add-library"
-                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-yellow-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-yellow-500/50"
+                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-zig-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-zig-500/50"
                 >
                     <div class="flex items-center justify-between">
                         <span
@@ -141,7 +139,7 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                         Reusable Zig code should use the
                         <code
-                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                             >zig-package</code
                         >
                         topic.
@@ -149,7 +147,7 @@
                 </a>
                 <a
                     href="#add-program"
-                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-yellow-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-yellow-500/50"
+                    class="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-zig-400 hover:shadow-md dark:border-slate-800 dark:bg-[#242424] dark:hover:border-zig-500/50"
                 >
                     <div class="flex items-center justify-between">
                         <span
@@ -168,7 +166,7 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                         Applications and tools should use the
                         <code
-                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                             >zig</code
                         >
                         topic.
@@ -194,7 +192,7 @@
                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         Tag your repository with
                         <code
-                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                             >zig-package</code
                         >
                         so it appears under Packages.
@@ -204,7 +202,7 @@
             <ol class="mt-8 space-y-6">
                 <li class="flex gap-4">
                     <span
-                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-yellow-400 dark:text-slate-900"
+                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-zig-400 dark:text-slate-900"
                         >1</span
                     >
                     <div>
@@ -222,7 +220,7 @@
                 </li>
                 <li class="flex gap-4">
                     <span
-                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-yellow-400 dark:text-slate-900"
+                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-zig-400 dark:text-slate-900"
                         >2</span
                     >
                     <div>
@@ -239,7 +237,7 @@
                 </li>
                 <li class="flex gap-4">
                     <span
-                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-yellow-400 dark:text-slate-900"
+                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-zig-400 dark:text-slate-900"
                         >3</span
                     >
                     <div>
@@ -249,7 +247,7 @@
                         <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                             Type
                             <code
-                                class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                                class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                                 >zig-package</code
                             >
                             in the text field, press
@@ -262,7 +260,7 @@
                 </li>
                 <li class="flex gap-4">
                     <span
-                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-yellow-400 dark:text-slate-900"
+                        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-zig-400 dark:text-slate-900"
                         >4</span
                     >
                     <div>
@@ -277,9 +275,9 @@
                 </li>
             </ol>
             <div
-                class="mt-8 flex gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm text-yellow-900 dark:border-yellow-500/20 dark:bg-yellow-500/5 dark:text-yellow-100"
+                class="mt-8 flex gap-3 rounded-xl border border-zig-200 bg-zig-50 p-4 text-sm text-zig-900 dark:border-zig-500/20 dark:bg-zig-500/5 dark:text-zig-100"
             >
-                <Lightbulb size={18} class="mt-0.5 shrink-0 text-yellow-600 dark:text-yellow-400" />
+                <Lightbulb size={18} class="mt-0.5 shrink-0 text-zig-600 dark:text-zig-400" />
                 <p>
                     <strong>Tip:</strong> after saving the topic, create any commit and push it so the
                     change is picked up by the indexer.
@@ -312,12 +310,12 @@
                 <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     Follow the four steps above, but add the
                     <code
-                        class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                        class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                         >zig</code
                     >
                     topic instead of
                     <code
-                        class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                        class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                         >zig-package</code
                     >. Your program will then appear under Programs.
                 </p>
@@ -440,7 +438,7 @@
         <section id="faq" class="scroll-mt-24">
             <div class="mb-5 flex items-center gap-3">
                 <span
-                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300"
+                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-zig-50 text-zig-600 dark:bg-zig-500/10 dark:text-zig-300"
                 >
                     <CircleQuestionMark size={21} />
                 </span>
@@ -484,12 +482,12 @@
                     <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                         Use
                         <code
-                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                             >zig-package</code
                         >
                         for libraries and
                         <code
-                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                             >zig</code
                         >
                         for applications and programs.
@@ -536,7 +534,7 @@
             <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-4">
                     <span
-                        class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-yellow-300"
+                        class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-zig-300"
                     >
                         <LifeBuoy size={21} />
                     </span>
@@ -552,7 +550,7 @@
                     href="https://github.com/zigistry/zigistry/issues"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-yellow-300"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-zig-400 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-zig-300"
                 >
                     <MessageSquare size={16} />
                     Open an issue
@@ -587,10 +585,10 @@
                 </ul>
             </nav>
             <div
-                class="rounded-2xl border border-yellow-200 bg-yellow-50 p-5 dark:border-yellow-500/20 dark:bg-yellow-500/5"
+                class="rounded-2xl border border-zig-200 bg-zig-50 p-5 dark:border-zig-500/20 dark:bg-zig-500/5"
             >
                 <h2
-                    class="flex items-center gap-2 text-sm font-semibold text-yellow-900 dark:text-yellow-200"
+                    class="flex items-center gap-2 text-sm font-semibold text-zig-900 dark:text-zig-200"
                 >
                     <Tag size={16} />
                     Quick reference
@@ -600,7 +598,7 @@
                         <dt class="text-slate-600 dark:text-slate-400">Library</dt>
                         <dd>
                             <code
-                                class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                                class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                                 >zig-package</code
                             >
                         </dd>
@@ -609,7 +607,7 @@
                         <dt class="text-slate-600 dark:text-slate-400">Program</dt>
                         <dd>
                             <code
-                                class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-yellow-200"
+                                class="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-zig-200"
                                 >zig</code
                             >
                         </dd>

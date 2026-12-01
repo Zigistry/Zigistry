@@ -120,13 +120,13 @@
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <a
                         href={detail_href}
-                        class="truncate text-2xl font-bold text-gray-900 hover:text-yellow-600 dark:text-white dark:hover:text-yellow-400"
+                        class="truncate text-2xl font-bold text-gray-900 hover:text-zig-600 dark:text-white dark:hover:text-zig-400"
                     >
                         {props.repo_name}
                     </a>
                     <span class="text-sm text-gray-500">
                         by <a
-                            class="text-gray-700 hover:text-amber-700 hover:underline dark:text-gray-300 dark:hover:text-amber-300"
+                            class="text-gray-700 hover:text-zig-700 hover:underline dark:text-gray-300 dark:hover:text-zig-300"
                             href={(is_codeberg ? '/profiles/codeberg/' : '/profiles/github/') +
                                 clean_owner_name}>{clean_owner_name}</a
                         >
@@ -206,7 +206,7 @@
                     <div
                         class="flex items-center gap-1.5 font-bold text-gray-900 dark:text-gray-200"
                     >
-                        <Star class="text-[#cfbc0e]" fill="#cfbc0e" stroke="none" size={14} />
+                        <Star class="text-zig-500" fill="currentColor" stroke="none" size={14} />
                         {props.stars.toLocaleString()}
                     </div>
 
@@ -245,13 +245,13 @@
             >
 
             <p
-                class="flex w-fit max-w-full items-stretch rounded-2xl bg-amber-100 text-amber-900 dark:bg-slate-700 dark:text-amber-100"
+                class="flex w-fit max-w-full items-stretch rounded-2xl bg-zig-100 text-zig-900 dark:bg-slate-700 dark:text-zig-100"
             >
                 <span
-                    class="flex max-w-35 min-w-0 items-center rounded-l-2xl bg-amber-200 p-2 text-amber-900 dark:bg-slate-800 dark:text-amber-100"
+                    class="flex max-w-35 min-w-0 items-center rounded-l-2xl bg-zig-200 p-2 text-zig-900 dark:bg-slate-800 dark:text-zig-100"
                 >
                     <User size={22} width={22} class="min-h-5.5 min-w-5.5 shrink-0" />&nbsp;<a
-                        class="truncate hover:text-amber-700 hover:underline dark:hover:text-amber-300"
+                        class="truncate hover:text-zig-700 hover:underline dark:hover:text-zig-300"
                         href={(is_codeberg ? '/profiles/codeberg/' : '/profiles/github/') +
                             clean_owner_name}>{clean_owner_name}</a
                     >
@@ -345,7 +345,7 @@
                 >
                     <Star
                         size={13}
-                        class="shrink-0 text-amber-500"
+                        class="shrink-0 text-zig-500"
                         fill="currentColor"
                         stroke="none"
                     />
@@ -429,7 +429,7 @@
                                     href={documentation_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group relative flex items-center justify-center gap-2 rounded-full border border-yellow-500/80 bg-yellow-400/10 px-4 py-2 text-center text-sm font-semibold text-yellow-700 transition-[color,background-color,border-color] hover:bg-yellow-400 hover:text-black focus:ring-2 focus:ring-yellow-400/40 focus:outline-none dark:border-[#d4af37] dark:bg-[#d4af37]/20 dark:text-[#f5e7b2] dark:hover:bg-[#d4af37] dark:hover:text-black"
+                                    class="group relative flex items-center justify-center gap-2 rounded-full border border-zig-500/80 bg-zig-400/10 px-4 py-2 text-center text-sm font-semibold text-zig-700 transition-[color,background-color,border-color] hover:bg-zig-400 hover:text-black focus:ring-2 focus:ring-zig-400/40 focus:outline-none dark:border-zig-500 dark:bg-zig-500/20 dark:text-zig-200 dark:hover:bg-zig-500 dark:hover:text-black"
                                 >
                                     <BookOpen size={16} />
                                     <span>View Documentation</span>

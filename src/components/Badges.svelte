@@ -27,7 +27,7 @@
     </a>
     <a
         href="/search#sort=stars&type={type}"
-        class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 transition-all hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-300 dark:hover:bg-amber-900/50"
+        class="inline-flex items-center gap-1 rounded-full border border-zig-200 bg-zig-50 px-2.5 py-1 text-xs font-medium text-zig-700 transition-all hover:bg-zig-100 dark:border-zig-800 dark:bg-zig-900/30 dark:text-zig-300 dark:hover:bg-zig-900/50"
     >
         View more
         <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"

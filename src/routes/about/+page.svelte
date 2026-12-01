@@ -22,7 +22,7 @@
     <div>
         <span
             class="flex self-center text-5xl font-extrabold whitespace-nowrap italic dark:text-white"
-            ><span class="flex text-yellow-300"
+            ><span class="flex text-zig-600 dark:text-zig-300"
                 ><svg
                     stroke="currentColor"
                     fill="currentColor"

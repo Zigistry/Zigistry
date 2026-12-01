@@ -108,7 +108,7 @@ textarea:focus {
 .readmeDiv pre {
     padding: 20px !important;
     overflow-x: scroll;
-    color: yellow;
+    color: var(--color-zig-300);
     border-radius: 10px !important;
     border: solid rgb(40, 40, 40) 2px;
     background-color: rgb(40, 40, 40) !important;

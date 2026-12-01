@@ -235,7 +235,7 @@
                             <div class="ml-4 flex">
                                 <div class="relative w-max max-w-36 min-w-10">
                                     <label for="dropDownID" class="hidden">Display</label><select
-                                        class="block w-27 rounded-lg border border-yellow-500 bg-yellow-50 p-2.5 text-sm text-yellow-900 placeholder-yellow-700 focus:border-yellow-500 focus:ring-yellow-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-yellow-400 dark:bg-yellow-100 dark:focus:border-yellow-500 dark:focus:ring-yellow-500"
+                                        class="block w-27 rounded-lg border border-zig-500 bg-zig-50 p-2.5 text-sm text-zig-900 placeholder-zig-700 focus:border-zig-500 focus:ring-zig-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zig-400 dark:bg-zig-100 dark:focus:border-zig-500 dark:focus:ring-zig-500"
                                         id="dropDownID"
                                         onchange={(e) =>
                                             (card_display_mode = e.currentTarget.value)}

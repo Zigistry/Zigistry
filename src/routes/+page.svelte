@@ -57,7 +57,7 @@
 <div class="relative overflow-hidden px-4 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16">
     <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(250,204,21,0.18),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(250,204,21,0.12),transparent_70%)]"
+        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.18] dark:opacity-[0.12]"
     ></div>
     <div
         aria-hidden="true"
@@ -66,16 +66,16 @@
 
     <div class="searchArea mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         <div
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-medium tracking-wide text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300"
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
         >
-            <span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-zig-500"></span>
             The Zig package registry
         </div>
 
         <h1
             class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
         >
-            Discover <span class="text-yellow-500 dark:text-yellow-400">Zig</span> packages
+            Discover <span class="text-zig-500 dark:text-zig-400">Zig</span> packages
         </h1>
         <p
             class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300"

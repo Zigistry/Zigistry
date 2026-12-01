@@ -13,7 +13,7 @@
 
 {#if !isOpen}
     <button
-        class="fixed top-20 left-0 z-50 rounded-r-md bg-yellow-400 p-2 text-black hover:bg-yellow-500 focus:outline-none md:hidden"
+        class="fixed top-20 left-0 z-50 rounded-r-md bg-zig-400 p-2 text-black hover:bg-zig-500 focus:outline-none md:hidden"
         onclick={() => (isOpen = true)}
         aria-label="Open filters"
     >
@@ -35,20 +35,20 @@
     </button>
     <button
         type="button"
-        class="w-full cursor-pointer border-r-2 border-r-[#faca15] bg-gray-100 py-3 text-center text-lg font-semibold text-gray-900 hover:bg-gray-100 dark:bg-[#1e1e1e] dark:text-white dark:hover:bg-gray-700"
+        class="w-full cursor-pointer border-r-2 border-r-zig-400 bg-gray-100 py-3 text-center text-lg font-semibold text-gray-900 hover:bg-gray-100 dark:bg-[#1e1e1e] dark:text-white dark:hover:bg-gray-700"
         onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
         Go to top
     </button>
     <div
-        class="h-full overflow-y-auto border-r-2 border-r-[#faca15] bg-white px-3 py-4 dark:bg-[#1e1e1e]"
+        class="h-full overflow-y-auto border-r-2 border-r-zig-400 bg-white px-3 py-4 dark:bg-[#1e1e1e]"
     >
         <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Type</h2>
         <div class="flex flex-col space-y-2">
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeType === 'all'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onType('all');
@@ -61,7 +61,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeType === 'libraries'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onType('libraries');
@@ -74,7 +74,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeType === 'programs'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onType('programs');
@@ -109,7 +109,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'intelligent'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('intelligent');
@@ -134,7 +134,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'stars'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('stars');
@@ -159,7 +159,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'dependents'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('dependents');
@@ -186,7 +186,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'recently_updated'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('recently_updated');
@@ -213,7 +213,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'newly_added'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('newly_added');
@@ -241,7 +241,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'name'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('name');
@@ -266,7 +266,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'forks'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('forks');
@@ -293,7 +293,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'issues'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('issues');
@@ -320,7 +320,7 @@
             <button
                 type="button"
                 class="flex items-center rounded-lg px-3 py-2 {activeSort === 'zig_version'
-                    ? 'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/30 dark:text-yellow-200'
+                    ? 'bg-zig-100 text-zig-900 dark:bg-zig-900/30 dark:text-zig-200'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                 onclick={() => {
                     onSort('zig_version');
