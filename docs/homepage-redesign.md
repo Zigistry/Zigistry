@@ -183,6 +183,7 @@ The redesign is complete when:
 10. Lighthouse mobile: Performance, Accessibility, Best Practices, and SEO all ≥ 90.
 11. `npm run build` completes and the homepage is present in the generated static output.
 12. Empty API results render the `EmptyState` component instead of a broken section.
+13. Header, main content, and footer left/right edges share the same `.site-container` coordinates at every viewport width.
 
 ## 9. Verification commands
 
@@ -193,3 +194,100 @@ npx lighthouse http://127.0.0.1:4173/ --only-categories=performance,accessibilit
 ```
 
 Note: `npm run check` currently reports pre-existing strict-JS errors in `src/lib/api.js`, `search-share.js`, `InfiniteScroll.svelte`, and `PackageProgramDisplay.svelte`. None of the home redesign files appear in that report. These are unrelated to the homepage work.
+
+## 10. Horizontal alignment contract
+
+The header, main content, and footer share one horizontal grid. It is defined once in `src/routes/layout.css`:
+
+```css
+:root {
+    --site-container-max-width: 80rem;
+    --site-gutter: clamp(1rem, 4vw, 2rem);
+}
+
+@layer components {
+    .site-container {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: var(--site-container-max-width);
+        margin-inline: auto;
+        padding-inline: var(--site-gutter);
+    }
+}
+
+html {
+    /* Reserve the scrollbar track so short/long pages do not shift. */
+    scrollbar-gutter: stable;
+}
+```
+
+The class is named `.site-container` rather than `.container` on purpose: Tailwind ships a built-in `.container` utility with its own max-widths, and the two would silently fight.
+
+Required structure:
+
+```svelte
+<header class="site-header">
+    <div class="site-container header-inner">
+        <!-- header content -->
+    </div>
+</header>
+
+<main>
+    <div class="site-container">
+        <!-- main content -->
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="site-container footer-inner">
+        <!-- footer content -->
+    </div>
+</footer>
+```
+
+Rules:
+
+- The header, main, and footer may be full-bleed and own their background, border, and vertical padding.
+- Their direct children must not add horizontal padding, margin, or offsets. All horizontal spacing comes from `--site-gutter` inside `.site-container`.
+- Narrower regions (the hero, for example) stay inside `.site-container` and cap themselves with `max-w-*`; they do not introduce a second gutter.
+- Full-bleed sections inside `main` (such as the hero background band) must wrap their content in their own `.site-container`. The homepage uses this for the hero:
+
+    ```svelte
+    <div class="full-bleed-hero">
+        <div class="site-container">
+            <section class="mx-auto max-w-4xl ...">...</section>
+        </div>
+    </div>
+    ```
+
+- `box-sizing: border-box` is applied globally by Tailwind Preflight and repeated on `.site-container` so the max-width includes the gutters.
+
+Verified edges in the production build:
+
+| Viewport | Content left | Content right |
+| -------- | ------------ | ------------- |
+| 390px    | 16px         | 374px         |
+| 768px    | 30.72px      | 727.28px      |
+| 1024px   | 32px         | 982px         |
+| 1440px   | 107px        | 1323px        |
+| 1920px   | 347px        | 1563px        |
+
+At every width the header controls, section headings, package grid, and footer links report the same left and right coordinates (0px spread).
+
+### Quick test
+
+1. Open the page in DevTools at a desktop width.
+2. Inspect the header's inner container and draw a vertical ruler on the left edge of the logo (or right edge of the theme toggle).
+3. Scroll to the package cards and the footer — their edges must remain exactly on the ruler.
+4. Repeat at 390px: the logo, cards, and footer all start at 16px and end at 374px.
+
+Or check every container in the console:
+
+```js
+[...document.querySelectorAll('.site-container')].map((el) => {
+    const { left, right, width } = el.getBoundingClientRect();
+    return { left, right, width };
+});
+```
+
+Every entry must have identical `left` and `right`.
