@@ -12,7 +12,7 @@
         provider_id,
         avatar_url,
         owner_provider_link
-    } = data;
+    } = $derived(data);
 </script>
 
 <div class="px-40 py-20 sm:px-20 sm:py-10">

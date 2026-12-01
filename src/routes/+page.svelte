@@ -69,7 +69,6 @@
                         class="block w-full rounded-lg border border-slate-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-cyan-500 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-[#2e2e2e] dark:text-white dark:placeholder-gray-400 dark:focus:border-cyan-500 dark:focus:ring-cyan-500"
                         type="text"
                         placeholder="Search 500+ Zig libraries"
-                        autofocus={true}
                         bind:value={search_query}
                         onkeyup={handle_search}
                     />
