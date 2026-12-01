@@ -45,7 +45,7 @@
             <span class="text-sm font-medium text-amber-600 sm:text-base dark:text-amber-400"
                 >Commit</span
             ><code
-                class="relative truncate rounded bg-gray-200 px-2 py-1 font-mono text-xs text-gray-800 hover:absolute hover:z-10 hover:overflow-visible hover:whitespace-normal hover: sm:text-sm dark:bg-slate-800 dark:text-white"
+                class="hover: relative truncate rounded bg-gray-200 px-2 py-1 font-mono text-xs text-gray-800 hover:absolute hover:z-10 hover:overflow-visible hover:whitespace-normal sm:text-sm dark:bg-slate-800 dark:text-white"
                 >{hash}</code
             >
         </div>

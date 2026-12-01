@@ -13,7 +13,7 @@
 
 {#if !isOpen}
     <button
-        class="fixed top-20 left-0 z-50 rounded-r-md bg-yellow-400 p-2 text-black  hover:bg-yellow-500 focus:outline-none md:hidden"
+        class="fixed top-20 left-0 z-50 rounded-r-md bg-yellow-400 p-2 text-black hover:bg-yellow-500 focus:outline-none md:hidden"
         onclick={() => (isOpen = true)}
         aria-label="Open filters"
     >

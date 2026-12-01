@@ -42,7 +42,7 @@
 </svelte:head>
 
 <div class="flex flex-col items-center">
-    <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm: sm:">
+    <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
         <h1 class="my-5 text-center text-2xl font-semibold">Search Ziglang Programs</h1>
         <div class="flex">
             <div class="w-fit">
@@ -71,7 +71,7 @@
             </div>
         </div>
     </div>
-    <div class="mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 sm: dark:bg-[#252525]">
+    <div class="sm: mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 dark:bg-[#252525]">
         <Badges type="programs" />
     </div>
 </div>

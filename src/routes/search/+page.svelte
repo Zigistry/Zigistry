@@ -220,7 +220,7 @@
             <p class="px-4 py-8 text-center text-sm text-gray-600 dark:text-gray-300">Loading...</p>
         {:else}
             <div class="flex flex-col items-center">
-                <div class="searchArea rounded-lg sm:m-5 sm:p-5 sm: sm:">
+                <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
                     <h1 class="my-5 text-center text-2xl font-semibold">
                         {#if search_type === 'all'}
                             Search Ziglang Packages & Programs

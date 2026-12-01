@@ -187,9 +187,7 @@
     <div class="mb-10"></div>
 
     {#if route_thingy === 'packages'}
-        <div
-            class="mb-6 rounded-2xl border border-[#d4af37] bg-[#1e1e1e] p-3   sm:p-4"
-        >
+        <div class="mb-6 rounded-2xl border border-[#d4af37] bg-[#1e1e1e] p-3 sm:p-4">
             <div class="flex flex-col gap-3">
                 {#if versions_to_show.length > 0}
                     <label class="sr-only" for="version-selection-dropdown"
@@ -236,9 +234,7 @@
         class="mt-4 max-sm:grid max-sm:grid-cols-2 max-sm:gap-1 max-sm:space-x-0 dark:bg-[#1e1e1e]"
     >
         <TabItem open title="Readme" class="w-full">
-            <div
-                class="rounded-lg bg-white p-3   sm:rounded-lg sm:p-6 dark:bg-[#1e1e1e]"
-            >
+            <div class="rounded-lg bg-white p-3 sm:rounded-lg sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
                     class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
                 >
@@ -250,9 +246,7 @@
             </div>
         </TabItem>
         <TabItem title={'Dependencies: ' + dependencies_list.length} class="w-full">
-            <div
-                class="m-0 rounded-lg bg-white p-3   sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]"
-            >
+            <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
                     class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
                 >
@@ -275,9 +269,7 @@
         </TabItem>
         {#if data.show_dependents}
             <TabItem title={'Dependents: ' + dependents_list.length} class="w-full">
-                <div
-                    class="m-0 rounded-lg bg-white p-3   sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]"
-                >
+                <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
                         class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
                     >
@@ -314,9 +306,7 @@
                     (project_structure.directories.length + project_structure.files.length)}
                 class="w-full"
             >
-                <div
-                    class="m-0 rounded-lg bg-white p-3   sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]"
-                >
+                <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                     <h2
                         class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
                     >
@@ -357,9 +347,7 @@
             title={'Versions: ' + (versions_to_show.length ? versions_to_show.length : 0)}
             class="tabItemClass w-full"
         >
-            <div
-                class="m-0 rounded-lg bg-white p-3   sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]"
-            >
+            <div class="m-0 rounded-lg bg-white p-3 sm:rounded-xl sm:p-6 dark:bg-[#1e1e1e]">
                 <h2
                     class="mb-3 border-b border-gray-300 pb-2 text-xl font-bold text-black sm:mb-4 sm:text-2xl dark:border-yellow-500 dark:text-white"
                 >

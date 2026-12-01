@@ -12,8 +12,8 @@
 
 <svg
     xmlns="http://www.w3.org/2000/svg"
-    width={width}
-    height={height}
+    {width}
+    {height}
     viewBox="0 0 24 24"
     fill="none"
     stroke={color}
@@ -28,4 +28,3 @@
     />
     <path d="M9 18c-4.51 2-5-2-7-2" />
 </svg>
-
