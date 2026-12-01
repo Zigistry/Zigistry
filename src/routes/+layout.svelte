@@ -164,7 +164,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="rounded-lg p-1 text-sm text-gray-500 hover:bg-gray-100 focus:ring-4 focus:ring-gray-200 focus:outline-none dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
+                        class="flex items-center rounded-lg border-2 border-gray-600 bg-gray-700 px-3 py-1 text-center text-sm font-medium text-white hover:bg-gray-600 focus:ring-4 focus:ring-gray-500 focus:outline-none dark:border-gray-300 dark:bg-white dark:text-gray-900 dark:hover:border-gray-300 dark:hover:bg-gray-100 dark:focus:ring-gray-200"
                         onclick={toggleTheme}
                         ><svg
                             fill="currentColor"
