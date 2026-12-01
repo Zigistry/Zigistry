@@ -271,7 +271,7 @@
     async function restore_from_hash() {
         const hash = window.location.hash;
         if (!hash) {
-            search_type = 'all';
+            search_type = 'packages';
             active_sort_kind_of_filter = 'stars';
             sort_ascending_or_descending = 'desc';
             search_query = '*';
