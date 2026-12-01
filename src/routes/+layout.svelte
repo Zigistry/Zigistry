@@ -41,11 +41,9 @@
 
 <nav class="sticky top-0 z-60 border-b-2 border-b-zig-400 bg-white dark:bg-[#1e1e1e]">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between p-3">
-        <a href="/"
-            ><span class="self-center text-2xl font-extrabold whitespace-nowrap dark:text-white"
-                ><span class="text-zig-600 dark:text-zig-300">Zig</span>istry</span
-            ></a
-        ><button
+        <a href="/" class="flex items-center">
+            <img src="/logo.svg" alt="Zigistry" class="h-9 w-auto" />
+        </a><button
             type="button"
             class="inline-flex size-10 items-center justify-center rounded-lg p-2 text-sm text-gray-500 hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 focus:outline-none md:hidden dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
             aria-controls="navbar-default"
