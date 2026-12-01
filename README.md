@@ -45,6 +45,7 @@ Useful scripts:
 | `npm run check`   | Run Svelte/TypeScript type checking    |
 | `npm run lint`    | Check formatting and lint the codebase |
 | `npm run format`  | Format the codebase with Prettier      |
+| `npm test`        | Run the Vitest test suite              |
 
 Before opening a pull request, please make sure `npm run check` and
 `npm run lint` pass.

@@ -52,16 +52,19 @@ changing it.
 
 ### Scripts
 
-| Command           | Description                                         |
-| ----------------- | --------------------------------------------------- |
-| `npm run dev`     | Start the development server                        |
-| `npm run build`   | Build the static production bundle                  |
-| `npm run preview` | Preview the production build locally                |
-| `npm run check`   | Run Svelte and TypeScript type checking             |
-| `npm run lint`    | Check formatting with Prettier and lint with ESLint |
-| `npm run format`  | Format the codebase with Prettier                   |
+| Command              | Description                                         |
+| -------------------- | --------------------------------------------------- |
+| `npm run dev`        | Start the development server                        |
+| `npm run build`      | Build the static production bundle                  |
+| `npm run preview`    | Preview the production build locally                |
+| `npm run check`      | Run Svelte and TypeScript type checking             |
+| `npm run lint`       | Check formatting with Prettier and lint with ESLint |
+| `npm run format`     | Format the codebase with Prettier                   |
+| `npm test`           | Run the Vitest suite once                           |
+| `npm run test:watch` | Re-run tests on change                              |
 
-Before opening a pull request, `npm run check` and `npm run lint` must pass.
+Before opening a pull request, `npm run check`, `npm run lint`, and `npm test`
+must pass.
 Running `npm run build` is also a good sanity check when you touch data loading,
 since most pages are prerendered at build time.
 
@@ -177,8 +180,8 @@ docs: document local development setup
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change, keeping it focused on one problem.
-3. Run `npm run check` and `npm run lint`; run `npm run build` if you touched
-   data loading or routing.
+3. Run `npm run check`, `npm run lint`, and `npm test`; run `npm run build` if
+   you touched data loading or routing.
 4. Include a screenshot or short recording for visual changes, in both light and
    dark mode.
 5. Describe the motivation and the approach in the PR body, and link related

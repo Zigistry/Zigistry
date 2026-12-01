@@ -4,6 +4,8 @@
     import type { PageData } from './$types';
     import LeftMiniTitle from '@/components/LeftMiniTitle.svelte';
     import Card from '@/components/Card.svelte';
+    import LoadingSpinner from '@/components/LoadingSpinner.svelte';
+    import RemoteValue from '@/components/RemoteValue.svelte';
     import SearchSortSidebar from '@/components/SearchSortSidebar.svelte';
     import { Rocket } from '@lucide/svelte';
     import { P, PaginationNav } from 'flowbite-svelte';
@@ -24,6 +26,8 @@
     let search_topic = $state('');
     let card_display_mode = $state('grid');
     let has_loaded = $state(false);
+    let search_status = $state<'loading' | 'success' | 'error'>('loading');
+    let search_error = $state<string | null>(null);
     let _programmatic_hash_update = false;
 
     function keep_everything_in_sync() {
@@ -47,57 +51,93 @@
     }
 
     async function load_search_results(page: number, query_override?: string) {
-        let active_query = (query_override ?? search_query).trim().toLowerCase();
-        if (!active_query && !search_topic) {
-            active_query = '*';
+        search_status = 'loading';
+        search_error = null;
+
+        try {
+            let active_query = (query_override ?? search_query).trim().toLowerCase();
+            if (!active_query && !search_topic) {
+                active_query = '*';
+            }
+
+            const base_url = data.apiBaseUrl || 'https://api.zigistry.dev';
+            const params = new URLSearchParams({
+                q: active_query,
+                page: String(page),
+                per_page: String(MAXIMUM_SEARCH_ALLOWED_PER_PAGE),
+                sort: active_sort_kind_of_filter,
+                dir: sort_ascending_or_descending
+            });
+            if (search_topic) {
+                params.set('topic', search_topic);
+            }
+
+            if (search_type === 'all') {
+                const [packagesResponse, programsResponse] = await Promise.all([
+                    fetch(`${base_url}/search/packages/?${params.toString()}`),
+                    fetch(`${base_url}/search/programs/?${params.toString()}`)
+                ]);
+
+                if (!packagesResponse.ok || !programsResponse.ok) {
+                    throw new Error('Search request failed');
+                }
+
+                const [packagesRes, programsRes] = await Promise.all([
+                    packagesResponse.json(),
+                    programsResponse.json()
+                ]);
+
+                const packagesItems = Array.isArray(packagesRes?.items) ? packagesRes.items : [];
+                const programsItems = Array.isArray(programsRes?.items) ? programsRes.items : [];
+                search_results = [...packagesItems, ...programsItems];
+
+                const packagesTotal =
+                    typeof packagesRes?.total === 'number' ? packagesRes.total : 0;
+                const programsTotal =
+                    typeof programsRes?.total === 'number' ? programsRes.total : 0;
+
+                search_total_results = packagesTotal + programsTotal;
+                search_total_pages =
+                    Math.ceil(search_total_results / MAXIMUM_SEARCH_ALLOWED_PER_PAGE) ||
+                    (search_results.length > 0 ? 1 : 0);
+                current_search_page = page;
+            } else {
+                const endpoint = search_type === 'programs' ? 'programs' : 'packages';
+                const response = await fetch(
+                    `${base_url}/search/${endpoint}/?${params.toString()}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Search request failed');
+                }
+
+                const result = await response.json();
+                const items = Array.isArray(result?.items) ? result.items : [];
+
+                search_results = items;
+                search_total_results =
+                    typeof result?.total === 'number' ? result.total : items.length;
+                search_total_pages =
+                    typeof result?.total_pages === 'number'
+                        ? result.total_pages
+                        : items.length > 0
+                          ? 1
+                          : 0;
+                current_search_page = typeof result?.page === 'number' ? result.page : page;
+            }
+
+            has_loaded = true;
+            search_status = 'success';
+        } catch (cause) {
+            console.error('Failed to load search results:', cause);
+            search_error = 'Could not load search results.';
+            search_status = 'error';
         }
+    }
 
-        const base_url = data.apiBaseUrl || 'https://api.zigistry.dev';
-        const params = new URLSearchParams({
-            q: active_query,
-            page: String(page),
-            per_page: String(MAXIMUM_SEARCH_ALLOWED_PER_PAGE),
-            sort: active_sort_kind_of_filter,
-            dir: sort_ascending_or_descending
-        });
-        if (search_topic) {
-            params.set('topic', search_topic);
-        }
-
-        if (search_type === 'all') {
-            const [packagesRes, programsRes] = await Promise.all([
-                fetch(`${base_url}/search/packages/?${params.toString()}`).then((r) => r.json()),
-                fetch(`${base_url}/search/programs/?${params.toString()}`).then((r) => r.json())
-            ]);
-
-            const packagesItems = Array.isArray(packagesRes?.items) ? packagesRes.items : [];
-            const programsItems = Array.isArray(programsRes?.items) ? programsRes.items : [];
-            search_results = [...packagesItems, ...programsItems];
-
-            const packagesTotal = typeof packagesRes?.total === 'number' ? packagesRes.total : 0;
-            const programsTotal = typeof programsRes?.total === 'number' ? programsRes.total : 0;
-
-            search_total_results = packagesTotal + programsTotal;
-            search_total_pages =
-                Math.ceil(search_total_results / MAXIMUM_SEARCH_ALLOWED_PER_PAGE) ||
-                (search_results.length > 0 ? 1 : 0);
-            current_search_page = page;
-        } else {
-            const endpoint = search_type === 'programs' ? 'programs' : 'packages';
-            const result_data = await fetch(`${base_url}/search/${endpoint}/?${params.toString()}`);
-            const result = await result_data.json();
-            const items = Array.isArray(result?.items) ? result.items : [];
-
-            search_results = items;
-            search_total_results = typeof result?.total === 'number' ? result.total : items.length;
-            search_total_pages =
-                typeof result?.total_pages === 'number'
-                    ? result.total_pages
-                    : items.length > 0
-                      ? 1
-                      : 0;
-            current_search_page = typeof result?.page === 'number' ? result.page : page;
-        }
+    async function retry_search() {
+        await restore_from_hash();
+        keep_everything_in_sync();
     }
 
     async function go_to_search_page(page: number) {
@@ -176,9 +216,7 @@
     }
 
     onMount(() => {
-        restore_from_hash().then(() => {
-            has_loaded = true;
-        });
+        restore_from_hash();
 
         function on_hashchange() {
             if (_programmatic_hash_update) {
@@ -216,8 +254,27 @@
               : 'libraries'}
     />
     <div class="md:pl-64">
-        {#if !has_loaded}
-            <p class="px-4 py-8 text-center text-sm text-gray-600 dark:text-gray-300">Loading...</p>
+        {#if !has_loaded && search_status === 'error'}
+            <div
+                role="alert"
+                class="mx-auto my-10 flex max-w-md flex-col items-center gap-3 rounded-xl border border-zinc-200 px-6 py-8 text-center text-sm text-gray-600 dark:border-zinc-700 dark:text-gray-300"
+            >
+                <p>Could not load search results.</p>
+                <button
+                    type="button"
+                    class="rounded-lg border border-zig-500 px-4 py-2 font-medium text-zig-700 transition-colors hover:bg-zig-50 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zinc-800"
+                    onclick={retry_search}
+                >
+                    Try again
+                </button>
+            </div>
+        {:else if !has_loaded}
+            <div
+                class="flex min-h-64 items-center justify-center gap-2 px-4 py-8 text-sm text-gray-600 dark:text-gray-300"
+            >
+                <LoadingSpinner size={18} label="Loading search results…" />
+                <span aria-hidden="true">Loading search results…</span>
+            </div>
         {:else}
             <div class="flex flex-col items-center">
                 <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
@@ -279,7 +336,14 @@
             </div>
             <LeftMiniTitle icon={Rocket} name="Search results" />
             <p class="px-4 text-sm text-gray-600 dark:text-gray-300">
-                {search_total_results} result{search_total_results === 1 ? '' : 's'}
+                <RemoteValue
+                    status={search_status}
+                    value={`${search_total_results} result${search_total_results === 1 ? '' : 's'}`}
+                    error={search_error}
+                    onRetry={retry_search}
+                    label="search result count"
+                    minWidth="7rem"
+                />
             </p>
             <section
                 class={card_display_mode === 'list'

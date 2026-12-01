@@ -1,12 +1,34 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { Moon, Sun } from '@lucide/svelte';
+    import RemoteValue from '@/components/RemoteValue.svelte';
+    import { createRemoteValue } from '$lib/remote-value.svelte';
     import './layout.css';
     let { children } = $props();
 
     let isDarkTheme = $state(false);
     let isNavbarOpen = $state(false);
-    let stargazerCount = $state('000');
+
+    const stars = createRemoteValue(
+        async (signal) => {
+            const response = await fetch('https://api.github.com/repos/zigistry/zigistry', {
+                signal
+            });
+
+            if (!response.ok) {
+                throw new Error(`GitHub responded with ${response.status}`);
+            }
+
+            const json = await response.json();
+
+            if (typeof json?.stargazers_count !== 'number') {
+                throw new Error('GitHub did not return a stargazer count');
+            }
+
+            return json.stargazers_count as number;
+        },
+        { errorMessage: 'Could not load GitHub stars' }
+    );
 
     function setTheme(theme: 'dark' | 'light') {
         const isDark = theme === 'dark';
@@ -24,18 +46,12 @@
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         setTheme(savedTheme === 'dark' || (!savedTheme && prefersDark) ? 'dark' : 'light');
 
-        const controller = new AbortController();
-        fetch('https://api.github.com/repos/zigistry/zigistry', { signal: controller.signal })
-            .then((res) => res.json())
-            .then((json) => {
-                if (typeof json?.stargazers_count === 'number') {
-                    stargazerCount = String(json.stargazers_count);
-                }
-            })
-            .catch(() => {});
+        // Start after hydration so the server-rendered markup and the first
+        // client render both show the spinner (no mismatch, no fake `000`).
+        stars.load();
 
         return () => {
-            controller.abort();
+            stars.destroy();
         };
     });
 </script>
@@ -161,7 +177,13 @@
                             ></path></svg
                         ><span class="pr-1.5"> Star</span><span
                             class="border-l border-zinc-300 pl-3 tabular-nums dark:border-zinc-600"
-                            >{stargazerCount}</span
+                            ><RemoteValue
+                                status={stars.status}
+                                value={stars.value}
+                                error={stars.error}
+                                label="GitHub stars"
+                                format={(value) => Number(value).toLocaleString('en-US')}
+                            /></span
                         ></a
                     >
                 </li>

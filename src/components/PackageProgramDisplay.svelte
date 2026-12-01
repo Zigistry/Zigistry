@@ -12,6 +12,7 @@
     import textile from 'textile-js';
     import { onMount } from 'svelte';
     import LeftMiniTitle from './LeftMiniTitle.svelte';
+    import LoadingSpinner from './LoadingSpinner.svelte';
     import { Heading4Icon, InfoIcon, Folder, File } from '@lucide/svelte';
     import { parseDate } from '$lib/api';
 
@@ -79,6 +80,10 @@
 
     TimeAgo.addLocale(en);
     let readme_text_html_content = $state('');
+    /** @type {'loading' | 'success' | 'error'} */
+    let readme_status = $state('loading');
+    /** @type {string | null} */
+    let readme_error = $state(null);
 
     const rstCompiler = new RstToHtmlCompiler();
     const orgParser = new OrgParser();
@@ -136,10 +141,15 @@
     }
 
     async function get_readme_contents() {
+        readme_status = 'loading';
+        readme_error = null;
+
         if (!data.readme_url) {
             readme_text_html_content = 'No readme available.';
+            readme_status = 'success';
             return;
         }
+
         try {
             const response = await fetch(data.readme_url);
             if (!response.ok) throw new Error('Network response was not ok');
@@ -147,9 +157,12 @@
             const format = get_the_readme_format(data.readme_url);
             const html = await renderReadme(text, format);
             readme_text_html_content = DOMPurify.sanitize(html);
+            readme_status = 'success';
         } catch (error) {
             console.error('Error fetching/rendering readme:', error);
-            readme_text_html_content = 'No readme available.';
+            readme_text_html_content = '';
+            readme_error = 'Could not load the readme.';
+            readme_status = 'error';
         }
     }
 
@@ -240,9 +253,32 @@
                 >
                     Readme
                 </h2>
-                <div class="readmeDiv">
-                    {@html readme_text_html_content}
-                </div>
+                {#if readme_status === 'loading'}
+                    <div
+                        class="flex min-h-40 items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-300"
+                    >
+                        <LoadingSpinner size={18} label="Loading readme…" />
+                        <span aria-hidden="true">Loading readme…</span>
+                    </div>
+                {:else if readme_status === 'error'}
+                    <div
+                        role="alert"
+                        class="flex flex-col items-start gap-3 py-8 text-sm text-gray-600 dark:text-gray-300"
+                    >
+                        <p>{readme_error}</p>
+                        <button
+                            type="button"
+                            class="rounded-lg border border-zig-500 px-4 py-2 font-medium text-zig-700 transition-colors hover:bg-zig-50 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:text-zig-300 dark:hover:bg-zinc-800"
+                            onclick={get_readme_contents}
+                        >
+                            Try again
+                        </button>
+                    </div>
+                {:else}
+                    <div class="readmeDiv">
+                        {@html readme_text_html_content}
+                    </div>
+                {/if}
             </div>
         </TabItem>
         <TabItem title={'Dependencies: ' + dependencies_list.length} class="w-full">

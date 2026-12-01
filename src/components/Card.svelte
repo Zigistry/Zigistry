@@ -51,7 +51,25 @@
         get_the_actual_avatar_url(props.provider, props.avatar_url || props.avatar_id)
     );
 
-    const forks_count = $derived(props.forks_count ?? props.fork_count ?? props.forks ?? 0);
+    /**
+     * Counts come from the registry response. Treat missing or non-numeric
+     * values as unknown (`—`) rather than inventing a `0`, while still
+     * rendering a legitimate `0` exactly as returned.
+     */
+    /** @param {unknown} value */
+    function to_count(value) {
+        return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    }
+
+    /** @param {number | null} value */
+    function format_count(value) {
+        return value === null ? '—' : value.toLocaleString('en-US');
+    }
+
+    const stars = $derived(to_count(props.stars));
+    const watchers = $derived(to_count(props.watchers));
+    const forks_count = $derived(to_count(props.forks_count ?? props.fork_count ?? props.forks));
+    const issues = $derived(to_count(props.issues));
 
     const formatted_pushed_at = $derived.by(() => {
         const d = parseDate(props.pushed_at);
@@ -207,21 +225,21 @@
                         class="flex items-center gap-1.5 font-bold text-gray-900 dark:text-gray-200"
                     >
                         <Star class="text-zig-500" fill="currentColor" stroke="none" size={14} />
-                        {props.stars.toLocaleString()}
+                        {format_count(stars)}
                     </div>
 
                     <div class="flex items-center gap-3 text-xs font-medium text-gray-400">
                         <span class="flex items-center gap-1" title="Watchers">
                             <Eye size={14} class="text-[skyblue]" />
-                            {props.watchers}
+                            {format_count(watchers)}
                         </span>
                         <span class="flex items-center gap-1" title="Forks">
                             <GitFork size={14} class="text-[lightpink]" />
-                            {forks_count}
+                            {format_count(forks_count)}
                         </span>
                         <span class="flex items-center gap-1" title="Issues">
                             <CircleDotDashed size={14} class="text-[lightgreen]" />
-                            {props.issues}
+                            {format_count(issues)}
                         </span>
                     </div>
                 </div>
@@ -349,7 +367,7 @@
                         fill="currentColor"
                         stroke="none"
                     />
-                    <span class="truncate tabular-nums">{props.stars.toLocaleString()}</span>
+                    <span class="truncate tabular-nums">{format_count(stars)}</span>
                 </div>
 
                 <div
@@ -357,7 +375,7 @@
                     title="Watchers"
                 >
                     <Eye size={13} class="shrink-0 text-sky-500" />
-                    <span class="truncate tabular-nums">{props.watchers}</span>
+                    <span class="truncate tabular-nums">{format_count(watchers)}</span>
                 </div>
 
                 <div
@@ -365,7 +383,7 @@
                     title="Forks"
                 >
                     <GitFork size={13} class="shrink-0 text-pink-500" />
-                    <span class="truncate tabular-nums">{forks_count}</span>
+                    <span class="truncate tabular-nums">{format_count(forks_count)}</span>
                 </div>
 
                 <div
@@ -373,7 +391,7 @@
                     title="Issues"
                 >
                     <CircleDotDashed size={13} class="shrink-0 text-green-500" />
-                    <span class="truncate tabular-nums">{props.issues}</span>
+                    <span class="truncate tabular-nums">{format_count(issues)}</span>
                 </div>
             </div>
             <div class="mt-auto flex items-center justify-between gap-3">
