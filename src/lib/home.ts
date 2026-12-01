@@ -80,6 +80,8 @@ export interface SearchHrefOptions {
     topic?: string;
 }
 
+export type RecordKind = 'packages' | 'programs';
+
 export function normalizeProvider(provider: string | null | undefined): 'github' | 'codeberg' {
     return provider === 'cb' || provider === 'codeberg' ? 'codeberg' : 'github';
 }
@@ -94,7 +96,8 @@ export function ownerFrom(ownerName: string | null | undefined): string {
     return parts.length > 0 ? parts[parts.length - 1] : raw;
 }
 
-export function packageHref(
+export function recordHref(
+    kind: RecordKind,
     provider: string | null | undefined,
     ownerName: string | null | undefined,
     repoName: string | null | undefined
@@ -103,7 +106,15 @@ export function packageHref(
     const owner = ownerFrom(ownerName);
     const repo = (repoName ?? '').trim();
 
-    return `/packages/${normalizedProvider}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+    return `/${kind}/${normalizedProvider}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+}
+
+export function packageHref(
+    provider: string | null | undefined,
+    ownerName: string | null | undefined,
+    repoName: string | null | undefined
+): string {
+    return recordHref('packages', provider, ownerName, repoName);
 }
 
 export function searchHref(query: string, options: SearchHrefOptions = {}): string {
@@ -201,7 +212,8 @@ function packageKey(item: RawPackage): string {
 export function normalizeHomePackage(
     item: RawPackage,
     detail?: PackageDetail | null,
-    now: number = Date.now()
+    now: number = Date.now(),
+    kind: RecordKind = 'packages'
 ): HomePackage {
     const provider = normalizeProvider(item.provider);
     const owner = ownerFrom(item.owner_name ?? item.owner);
@@ -217,7 +229,7 @@ export function normalizeHomePackage(
         name: name || 'Unnamed package',
         owner,
         description: (item.description ?? '').trim() || 'No description provided.',
-        href: packageHref(provider, owner, name),
+        href: recordHref(kind, provider, owner, name),
         avatarUrl: avatarUrl(item.provider, item.avatar_url),
         stars,
         starsLabel: formatCount(stars),
@@ -234,7 +246,10 @@ export function normalizeHomePackage(
     };
 }
 
-export function normalizeSuggestion(item: RawPackage): SearchSuggestion {
+export function normalizeSuggestion(
+    item: RawPackage,
+    kind: RecordKind = 'packages'
+): SearchSuggestion {
     const owner = ownerFrom(item.owner_name ?? item.owner);
 
     return {
@@ -242,7 +257,7 @@ export function normalizeSuggestion(item: RawPackage): SearchSuggestion {
         name: (item.repo_name ?? '').trim() || 'Unnamed package',
         owner,
         description: (item.description ?? '').trim(),
-        href: packageHref(item.provider, owner, item.repo_name),
+        href: recordHref(kind, item.provider, owner, item.repo_name),
         starsLabel: formatCount(Number(item.stargazer_count) || 0)
     };
 }
@@ -255,13 +270,14 @@ export async function fetchSearchSuggestions(
     baseUrl: string,
     query: string,
     signal?: AbortSignal,
-    limit = 6
+    limit = 6,
+    kind: RecordKind = 'packages'
 ): Promise<SearchSuggestion[]> {
     const trimmed = query.trim();
 
     if (trimmed.length < 2) return [];
 
-    const endpoint = new URL('search/packages/', baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
+    const endpoint = new URL(`search/${kind}/`, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
     endpoint.searchParams.set('q', trimmed);
     endpoint.searchParams.set('page', '1');
     endpoint.searchParams.set('per_page', String(limit));
@@ -278,5 +294,5 @@ export async function fetchSearchSuggestions(
     const payload = (await response.json()) as { items?: RawPackage[] };
     const items = Array.isArray(payload.items) ? payload.items : [];
 
-    return items.slice(0, limit).map(normalizeSuggestion);
+    return items.slice(0, limit).map((item) => normalizeSuggestion(item, kind));
 }

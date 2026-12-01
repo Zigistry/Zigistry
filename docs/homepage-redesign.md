@@ -1,6 +1,6 @@
 # Zigistry homepage redesign
 
-This document describes the redesigned homepage only. Navigation, package detail pages, search, programs, profiles, and the graph page are intentionally unchanged.
+This document describes the redesigned homepage. The programs index (`/programs`) now reuses the same design system and data strategy; navigation, package detail pages, search, profiles, and the graph page remain unchanged.
 
 ## 1. Goals and constraints
 

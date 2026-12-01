@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { Moon, Sun } from '@lucide/svelte';
     import './layout.css';
     let { children } = $props();
 
@@ -139,19 +140,19 @@
                 <li class="mt">
                     <a
                         href="https://github.com/zigistry/zigistry"
-                        class="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+                        class="flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zig-800 transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
                         aria-label="Star Zigistry on GitHub"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><svg
-                            class="mr-1 text-gray-800 dark:text-gray-100"
+                            class="mr-1 text-zig-800 dark:text-zig-100"
                             stroke="currentColor"
                             fill="currentColor"
                             stroke-width="0"
                             color="black"
                             viewBox="0 0 24 24"
-                            height="18"
-                            width="18"
+                            height="20"
+                            width="20"
                             xmlns="http://www.w3.org/2000/svg"
                             ><path
                                 fill-rule="evenodd"
@@ -168,33 +169,14 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex cursor-pointer items-center rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none dark:border-zinc-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+                        class="flex size-[34px] cursor-pointer items-center justify-center rounded-lg border border-zinc-300 text-zig-800 transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
                         onclick={toggleTheme}
                     >
-                        <svg
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5"
-                            class:hidden={isDarkTheme}
-                        >
-                            <path
-                                d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
-                            ></path>
-                        </svg>
-                        <svg
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg"
-                            class="h-5 w-5"
-                            class:hidden={!isDarkTheme}
-                        >
-                            <path
-                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-                                fill-rule="evenodd"
-                                clip-rule="evenodd"
-                            ></path>
-                        </svg>
+                        {#if isDarkTheme}
+                            <Sun size={18} />
+                        {:else}
+                            <Moon size={18} />
+                        {/if}
                     </button>
                 </li>
             </ul>

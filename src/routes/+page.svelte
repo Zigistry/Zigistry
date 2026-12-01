@@ -7,7 +7,16 @@
     import EcosystemStats from '@/components/home/EcosystemStats.svelte';
     import CategoryCard from '@/components/home/CategoryCard.svelte';
     import { searchHref } from '$lib/home';
-    import { AppWindow, Clock3, Gamepad2, Globe, Layers3, Rocket, Star } from '@lucide/svelte';
+    import {
+        AppWindow,
+        Clock3,
+        Gamepad2,
+        Globe,
+        Layers3,
+        Package,
+        Rocket,
+        Star
+    } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();
 
@@ -117,9 +126,9 @@
                 aria-labelledby="hero-title"
             >
                 <p
-                    class="inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
+                    class="inline-flex items-center gap-2 rounded-full border pl-1 border-zig-200 bg-zig-50 px-3 py-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
                 >
-                    <span aria-hidden="true" class="size-1.5 rounded-full bg-zig-500"></span>
+                    <span class="bg-zig-500 p-1 rounded-full"><Package class="text-white" stroke-width={1.8} size={18} /></span>
                     The Zig package registry
                 </p>
 
@@ -140,7 +149,7 @@
                 <HeroSearch apiBaseUrl={data.apiBaseUrl} />
 
                 <div
-                    class="mt-8 flex w-full flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between mb-5"
+                    class="mt-8 mb-5 flex w-full flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between"
                 >
                     <nav aria-label="Browse popular categories">
                         <ul

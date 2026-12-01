@@ -1,17 +1,28 @@
 <script lang="ts">
     import { onDestroy, onMount } from 'svelte';
     import { goto } from '$app/navigation';
-    import { ArrowRight, LoaderCircle, Search, Star, X } from '@lucide/svelte';
-    import { fetchSearchSuggestions, searchHref, type SearchSuggestion } from '$lib/home';
+    import { ArrowRight, Search, Star, X } from '@lucide/svelte';
+    import {
+        fetchSearchSuggestions,
+        searchHref,
+        type RecordKind,
+        type SearchSuggestion
+    } from '$lib/home';
     import LoadingRows from './LoadingRows.svelte';
 
     let {
         apiBaseUrl,
-        placeholder = 'Search Zig packages, libraries and programs…'
+        kind = 'packages',
+        placeholder = kind === 'programs'
+            ? 'Search Zig programs and applications…'
+            : 'Search Zig packages, libraries and programs…'
     }: {
         apiBaseUrl: string;
+        kind?: RecordKind;
         placeholder?: string;
     } = $props();
+
+    const noun = $derived(kind === 'programs' ? 'programs' : 'packages');
 
     let inputElement: HTMLInputElement | undefined = $state();
     let query = $state('');
@@ -26,9 +37,7 @@
 
     const trimmedQuery = $derived(query.trim());
     const showPanel = $derived(isOpen && trimmedQuery.length >= 2);
-    const allResultsHref = $derived(
-        searchHref(trimmedQuery, { sort: 'intelligent', type: 'packages' })
-    );
+    const allResultsHref = $derived(searchHref(trimmedQuery, { sort: 'intelligent', type: kind }));
     const activeOptionId = $derived(
         activeIndex >= 0 ? `home-search-option-${activeIndex}` : undefined
     );
@@ -79,7 +88,9 @@
             const results = await fetchSearchSuggestions(
                 apiBaseUrl,
                 value,
-                currentController.signal
+                currentController.signal,
+                6,
+                kind
             );
 
             if (currentController.signal.aborted) return;
@@ -182,8 +193,8 @@
 
         const destination =
             trimmedQuery.length > 0
-                ? searchHref(trimmedQuery, { sort: 'intelligent', type: 'packages' })
-                : searchHref('', { sort: 'stars', type: 'packages' });
+                ? searchHref(trimmedQuery, { sort: 'intelligent', type: kind })
+                : searchHref('', { sort: 'stars', type: kind });
 
         closePanel();
         inputElement?.blur();
@@ -206,7 +217,11 @@
 
 <svelte:window onkeydown={handleWindowKeydown} />
 
-<form role="search" class="relative z-50 mx-auto mt-8 w-full max-w-2xl mb-7 lg:mb-12" onsubmit={handleSubmit}>
+<form
+    role="search"
+    class="relative z-50 mx-auto mt-8 mb-7 w-full max-w-2xl lg:mb-12"
+    onsubmit={handleSubmit}
+>
     <div
         class="flex items-center gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-lg shadow-zinc-200/60 transition-colors focus-within:border-zig-500 focus-within:ring-2 focus-within:ring-zig-500/25 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/30"
     >
@@ -216,7 +231,7 @@
             class="pointer-events-none ml-2 shrink-0 text-zinc-400 dark:text-zinc-500"
         />
 
-        <label for="home-search" class="sr-only">Search Zig packages</label>
+        <label for="home-search" class="sr-only">Search Zig {noun}</label>
         <!-- svelte-ignore a11y_autofocus -->
         <input
             id="home-search"
@@ -281,9 +296,9 @@
             class="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white text-left shadow-xl shadow-zinc-300/40 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/40"
         >
             {#if isLoading}
-                <LoadingRows rows={3} label="Searching packages" />
+                <LoadingRows rows={3} label={`Searching ${noun}`} />
             {:else if suggestions.length > 0}
-                <ul id="home-search-listbox" role="listbox" aria-label="Package suggestions">
+                <ul id="home-search-listbox" role="listbox" aria-label={`${noun} suggestions`}>
                     {#each suggestions as suggestion, index (suggestion.id)}
                         <li role="presentation">
                             <a
@@ -339,7 +354,8 @@
                 </ul>
             {:else}
                 <p class="px-4 py-5 text-sm text-zinc-600 dark:text-zinc-400">
-                    No packages match <span class="font-medium text-zinc-900 dark:text-zinc-100"
+                    No {noun} match
+                    <span class="font-medium text-zinc-900 dark:text-zinc-100"
                         >“{trimmedQuery}”</span
                     >.
                 </p>
@@ -350,7 +366,7 @@
                 class="flex items-center justify-between gap-3 border-t border-zinc-200 bg-zinc-50/70 px-4 py-3 text-sm font-medium text-zig-700 transition-colors hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zig-300 dark:hover:bg-zinc-800"
                 onclick={() => closePanel()}
             >
-                <span class="truncate">Search all packages for “{trimmedQuery}”</span>
+                <span class="truncate">Search all {noun} for “{trimmedQuery}”</span>
                 <ArrowRight size={15} aria-hidden="true" class="shrink-0" />
             </a>
         </div>
@@ -358,11 +374,11 @@
 
     <span class="sr-only" aria-live="polite">
         {#if isLoading}
-            Searching packages…
+            Searching {noun}…
         {:else if suggestions.length > 0}
             {suggestions.length} suggestions available. Use arrow keys to navigate and Enter to open.
         {:else if trimmedQuery.length >= 2}
-            No suggestions. Press Enter to search all packages.
+            No suggestions. Press Enter to search all {noun}.
         {/if}
     </span>
 </form>

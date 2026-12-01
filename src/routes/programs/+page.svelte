@@ -1,164 +1,272 @@
 <script lang="ts">
-    import { goto } from '$app/navigation';
     import type { PageData } from './$types';
-    import LeftMiniTitle from '@/components/LeftMiniTitle.svelte';
-    import Card from '@/components/Card.svelte';
-    import Infinite_Scroll from '@/components/InfiniteScroll.svelte';
-    import ViewMoreBulge from '@/components/ViewMoreBulge.svelte';
-    import Badges from '@/components/Badges.svelte';
-    import { Rocket, CircleFadingArrowUp, Star } from '@lucide/svelte';
+    import HeroSearch from '@/components/home/HeroSearch.svelte';
+    import PackageCard from '@/components/home/PackageCard.svelte';
+    import SectionHeader from '@/components/home/SectionHeader.svelte';
+    import EmptyState from '@/components/home/EmptyState.svelte';
+    import EcosystemStats from '@/components/home/EcosystemStats.svelte';
+    import CategoryCard from '@/components/home/CategoryCard.svelte';
+    import { searchHref } from '$lib/home';
+    import { AppWindow, AppWindowMac, Clock3, Gamepad2, Globe, Layers3, Rocket, Star } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();
-    let search_query = $state('');
-    let show_card_like = $state('grid');
 
-    function handle_search(e: any) {
-        const value = e.target.value.trim();
-        if (e.key === 'Enter' && value !== '') {
-            const hash = `#search=${encodeURIComponent(value)}&sort=intelligent&type=programs`;
-            goto(`/search${hash}`);
+    const sections = $derived([
+        {
+            id: 'recently-released',
+            title: 'Recently Released',
+            description: 'The newest programs added to Zigistry.',
+            href: searchHref('', { sort: 'newly_added', type: 'programs' }),
+            linkLabel: 'View all releases',
+            icon: Rocket,
+            packages: data.sections.recentlyReleased
+        },
+        {
+            id: 'recently-updated',
+            title: 'Recently Updated',
+            description: 'Programs with the most recent activity.',
+            href: searchHref('', { sort: 'recently_updated', type: 'programs' }),
+            linkLabel: 'View recently updated',
+            icon: Clock3,
+            packages: data.sections.recentlyUpdated
+        },
+        {
+            id: 'most-used',
+            title: 'Most Used',
+            description: 'Popular programs the Zig community relies on.',
+            href: searchHref('', { sort: 'stars', type: 'programs' }),
+            linkLabel: 'View most used',
+            icon: Star,
+            packages: data.sections.mostUsed
         }
-    }
+    ]);
+
+    const categories = $derived([
+        {
+            title: 'Web',
+            description: 'HTTP servers, clients, frameworks, and networking.',
+            href: searchHref('', { sort: 'stars', topic: 'web', type: 'programs' }),
+            icon: Globe,
+            tone: 'sky' as const,
+            packages: data.categories.web
+        },
+        {
+            title: 'GUI',
+            description: 'Toolkits and bindings for desktop interfaces.',
+            href: searchHref('', { sort: 'stars', topic: 'gui', type: 'programs' }),
+            icon: AppWindow,
+            tone: 'violet' as const,
+            packages: data.categories.gui
+        },
+        {
+            title: 'Games',
+            description: 'Engines, graphics libraries, and game tooling.',
+            href: searchHref('', { sort: 'stars', topic: 'game', type: 'programs' }),
+            icon: Gamepad2,
+            tone: 'emerald' as const,
+            packages: data.categories.games
+        }
+    ]);
+
+    const stats = $derived([
+        { label: 'programs', value: data.stats.programs },
+        { label: 'packages', value: data.stats.packages },
+        { label: 'curated categories', value: '3' }
+    ]);
 </script>
 
 <svelte:head>
-    <title>Zigistry: Browse Zig programs and applications</title>
+    <title>Zigistry — Zig programs and applications</title>
     <meta
         name="description"
-        content="Discover standalone tools, CLI applications, games, and software built with the Zig programming language."
+        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
     />
     <link rel="canonical" href="https://zigistry.dev/programs" />
-    <meta property="og:title" content="Zigistry: Browse Zig programs and applications" />
+
+    <meta property="og:title" content="Zigistry — Zig programs and applications" />
     <meta
         property="og:description"
-        content="Discover packages, web,  tools, CLI applications, games, and software built with the Zig programming language."
+        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
     />
     <meta property="og:url" content="https://zigistry.dev/programs" />
-    <meta name="twitter:title" content="Zigistry: Browse Zig programs and applications" />
+
+    <meta name="twitter:title" content="Zigistry — Zig programs and applications" />
     <meta
         name="twitter:description"
-        content="Discover standalone tools, CLI applications, games, and software built with the Zig programming language."
+        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
     />
 </svelte:head>
 
-<div class="flex flex-col items-center">
-    <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
-        <h1 class="my-5 text-center text-2xl font-semibold">Search Ziglang Programs</h1>
-        <div class="flex">
-            <div class="w-fit">
-                <div class="ml-4 flex">
-                    <div class="relative w-max max-w-36 min-w-10">
-                        <label for="dropDownID" class="hidden">Display</label><select
-                            class="block w-27 rounded-lg border border-zig-500 bg-zig-50 p-2.5 text-sm text-zig-900 placeholder-zig-700 focus:border-zig-500 focus:ring-zig-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zig-400 dark:bg-zig-100 dark:focus:border-zig-500 dark:focus:ring-zig-500"
-                            id="dropDownID"
-                            onchange={(e) => (show_card_like = e.currentTarget.value)}
-                            ><option value="grid">Grid</option><option value="list">List</option
-                            ></select
+<a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zig-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950 focus:outline-none"
+>
+    Skip to content
+</a>
+
+<main id="main-content" tabindex="-1">
+    <div class="relative z-20 border-b border-zinc-200/80 dark:border-zinc-800">
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.16] dark:opacity-[0.11]"
+        ></div>
+
+        <div class="site-container">
+            <section
+                class="flex flex-col items-center pt-14 text-center sm:pt-20"
+                aria-labelledby="hero-title"
+            >
+
+                <p
+                    class="inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 px-3 py-1 pl-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
+                >
+                    <span class="rounded-full bg-zig-500 p-1"
+                        ><AppWindowMac class="text-white" size={18} /></span
+                    >
+                    Programs built with Zig
+                </p>
+
+                <h1
+                    id="hero-title"
+                    class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white"
+                >
+                    Discover <span class="text-zig-600 dark:text-zig-400">Zig</span> programs
+                </h1>
+
+                <p
+                    class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300"
+                >
+                    Explore standalone tools, CLI apps, games, and software built with Zig. Search
+                    the registry and see what the community is shipping.
+                </p>
+
+                <HeroSearch apiBaseUrl={data.apiBaseUrl} kind="programs" />
+
+                <div
+                    class="mt-8 mb-5 flex w-full flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between"
+                >
+                    <nav aria-label="Browse popular program categories">
+                        <ul
+                            class="flex flex-wrap items-center justify-center gap-2 md:justify-start"
                         >
-                    </div>
+                            <li>
+                                <a
+                                    href={searchHref('', { sort: 'stars', type: 'programs' })}
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                                >
+                                    <Layers3 size={13} aria-hidden="true" />
+                                    All programs
+                                </a>
+                            </li>
+                            {#each categories as category (category.title)}
+                                {@const CategoryIcon = category.icon}
+                                <li>
+                                    <a
+                                        href={category.href}
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                                    >
+                                        <CategoryIcon size={13} aria-hidden="true" />
+                                        {category.title}
+                                    </a>
+                                </li>
+                            {/each}
+                        </ul>
+                    </nav>
+
+                    <EcosystemStats items={stats} />
                 </div>
-            </div>
-            <div class="mx-4 mb-5 flex w-60 max-w-72">
-                <div class="relative w-full">
-                    <input
-                        class="block w-full rounded-lg border border-zinc-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-cyan-500 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-600 dark:bg-[#2e2e2e] dark:text-white dark:placeholder-gray-400 dark:focus:border-cyan-500 dark:focus:ring-cyan-500"
-                        type="text"
-                        placeholder="Search 2000+ Zig programs"
-                        bind:value={search_query}
-                        onkeyup={handle_search}
-                    />
-                </div>
-            </div>
+            </section>
         </div>
     </div>
-    <div class="sm: mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 dark:bg-[#252525]">
-        <Badges type="programs" />
+
+    <div class="site-container pt-10 pb-16">
+        <div class="space-y-14">
+            {#each sections as section (section.id)}
+                <section aria-labelledby={`${section.id}-heading`}>
+                    <SectionHeader
+                        id={`${section.id}-heading`}
+                        title={section.title}
+                        description={section.description}
+                        href={section.href}
+                        linkLabel={section.linkLabel}
+                        icon={section.icon}
+                    />
+
+                    {#if section.packages.length > 0}
+                        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {#each section.packages as pkg (pkg.id)}
+                                <li class="h-full">
+                                    <PackageCard {pkg} />
+                                </li>
+                            {/each}
+                        </ul>
+                    {:else}
+                        <EmptyState
+                            title={`No ${section.title.toLowerCase()} yet`}
+                            message="The registry did not return any programs for this section. Browse the full program index while we catch up."
+                            actionHref={searchHref('', { sort: 'stars', type: 'programs' })}
+                            actionLabel="Browse all programs"
+                        />
+                    {/if}
+                </section>
+            {/each}
+
+            <section aria-labelledby="categories-heading">
+                <SectionHeader
+                    id="categories-heading"
+                    title="Browse by category"
+                    description="Jump into the areas where Zig developers are shipping the most."
+                    icon={Layers3}
+                />
+
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                    {#each categories as category (category.title)}
+                        <CategoryCard
+                            title={category.title}
+                            description={category.description}
+                            href={category.href}
+                            icon={category.icon}
+                            tone={category.tone}
+                            packages={category.packages}
+                        />
+                    {/each}
+                </div>
+            </section>
+
+            <section
+                aria-labelledby="browse-all-heading"
+                class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2
+                            id="browse-all-heading"
+                            class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+                        >
+                            Can’t find the right program?
+                        </h2>
+                        <p class="mt-1 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
+                            Browse the full program index, or explore the packages that power the
+                            Zig ecosystem.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a
+                            href={searchHref('', { sort: 'stars', type: 'programs' })}
+                            class="inline-flex items-center rounded-lg bg-zig-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-[#1e1e1e]"
+                        >
+                            Browse programs
+                        </a>
+                        <a
+                            href={searchHref('', { sort: 'stars', type: 'packages' })}
+                            class="inline-flex items-center rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                        >
+                            Browse packages
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
-</div>
-<div>
-    <LeftMiniTitle icon={Rocket} name="Recently Released" />
-    <section
-        class={show_card_like === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {@html '<!--What!!!! package is a reserved keyword!!!!!!-->'}
-        {#each data.top_10_latest_repos as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="program-display"
-                variant={show_card_like}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge href="/programs" label="View More Recently Released" />
-
-    <LeftMiniTitle icon={CircleFadingArrowUp} name="Recently Updated" />
-    <section
-        class={show_card_like === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.recently_updated as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="program-display"
-                variant={show_card_like}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge href="/programs" label="View More Recently Updated" />
-
-    <LeftMiniTitle icon={Star} name="Most Used" />
-    <section
-        class={show_card_like === 'list'
-            ? 'mx-auto flex max-w-5xl flex-col gap-2 px-4'
-            : 'grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6'}
-    >
-        {#each data.most_used as library}
-            <Card
-                avatar_url={library.avatar_url}
-                owner_name={library.owner_name}
-                repo_name={library.repo_name}
-                stars={library.stargazer_count}
-                description={library.description}
-                watchers={library.watchers_count}
-                forks={library.fork_count}
-                issues={library.issues_count}
-                provider={library.provider}
-                spdx_id={library.license}
-                minimum_zig_version={library.minimum_zig_version}
-                primary_language={library.primary_language}
-                pushed_at={library.pushed_at}
-                type_of_card="program-display"
-                variant={show_card_like}
-            />
-        {/each}
-    </section>
-    <ViewMoreBulge href="/programs" label="View More Most Used" />
-    <Infinite_Scroll thingy="programs" variant={show_card_like} />
-</div>
+</main>
