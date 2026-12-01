@@ -13,9 +13,6 @@
         if (import.meta.env.VITE_API_BASE_URL) {
             return import.meta.env.VITE_API_BASE_URL;
         }
-        if (hostname === 'localhost' || hostname.includes('localhost:')) {
-            return 'http://localhost:7860';
-        }
         return 'https://api.zigistry.dev';
     };
 
