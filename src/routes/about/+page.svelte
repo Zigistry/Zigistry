@@ -1,3 +1,9 @@
+<script lang="ts">
+    import { ArrowRight } from '@lucide/svelte';
+    import Github from '@/components/Github.svelte';
+    import { searchHref } from '$lib/home';
+</script>
+
 <svelte:head>
     <title>About Zigistry - Zig Package & Program Registry</title>
     <meta
@@ -18,28 +24,58 @@
     />
 </svelte:head>
 
-<div class="flex h-[calc(100vh-122px)] items-center justify-center">
-    <div>
-        <span
-            class="flex self-center text-5xl font-extrabold whitespace-nowrap italic dark:text-white"
-            ><span class="flex text-zig-600 dark:text-zig-300"
-                ><svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                    ><path
-                        d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z"
-                    ></path></svg
-                > Zig</span
-            > istry</span
-        >
-        <h2 class="mt-2 text-2xl italic">
-            A place where you can find all the libraries and programs that suit your Zig lang needs.
-        </h2>
-        <h3 class="text-right text-2xl italic">- Rohan Vashisht</h3>
+<main
+    id="main-content"
+    tabindex="-1"
+    class="flex min-h-[calc(100vh-122px)] items-center justify-center py-16"
+>
+    <div class="site-container max-w-2xl text-center">
+        <h1 class="sr-only">About Zigistry</h1>
+        <div class="flex items-center justify-center">
+            <img
+                src="/lightmode-logo.svg"
+                alt="Zigistry"
+                width="339"
+                height="100"
+                class="h-14 w-auto sm:h-16 dark:hidden"
+            />
+            <img
+                src="/darkmode-logo.svg"
+                alt="Zigistry"
+                width="339"
+                height="100"
+                class="hidden h-14 w-auto sm:h-16 dark:block"
+            />
+        </div>
+
+        <p class="mt-8 text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
+            An open-source registry for the libraries and programs built with Zig. Discover
+            projects, compare them, and share your own work with the community.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <a
+                href={searchHref('', { sort: 'stars' })}
+                class="inline-flex items-center gap-2 rounded-xl bg-zig-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 shadow-sm transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-[#1e1e1e]"
+            >
+                Explore packages
+                <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a
+                href="https://github.com/zigistry/zigistry"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+            >
+                <Github size={16} aria-hidden="true" />
+                GitHub
+            </a>
+        </div>
+
+        <p class="mt-12 text-sm text-zinc-500 dark:text-zinc-400">
+            Created by <span class="font-medium text-zinc-700 dark:text-zinc-300"
+                >Rohan Vashisht</span
+            >
+        </p>
     </div>
-</div>
+</main>
