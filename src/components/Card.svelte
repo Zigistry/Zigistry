@@ -68,8 +68,9 @@
         avatar_url ? avatar_url + (provider === 'github' ? '?size=40' : '') : PROFILE_PLACEHOLDER
     );
 
+    /** @param {Event} event */
     function use_profile_placeholder(event) {
-        const img = event.currentTarget;
+        const img = /** @type {HTMLImageElement} */ (event.currentTarget);
 
         if (img.dataset.fallbackApplied) return;
 
