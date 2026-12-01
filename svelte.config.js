@@ -40,8 +40,9 @@ const config = {
             directives
         },
         prerender: {
-            entries: ['/', '/programs', '/graph', '/about', '/help'],
+            entries: ['/', '/programs', '/search', '/graph', '/about', '/help'],
             handleHttpError: 'warn',
+            handleMissingId: 'ignore',
             handleUnseenRoutes: 'warn'
         },
 
