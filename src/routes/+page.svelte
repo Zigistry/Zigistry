@@ -105,7 +105,7 @@
 </a>
 
 <main id="main-content" tabindex="-1">
-    <div class="relative overflow-hidden border-b border-zinc-200/80 dark:border-zinc-800">
+    <div class="relative z-20 border-b border-zinc-200/80 dark:border-zinc-800">
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.16] dark:opacity-[0.11]"
@@ -113,7 +113,7 @@
 
         <div class="site-container">
             <section
-                class="mx-auto flex max-w-4xl flex-col items-center pt-14 pb-12 text-center sm:pt-20 sm:pb-16"
+                class="flex flex-col items-center pt-14 text-center sm:pt-20"
                 aria-labelledby="hero-title"
             >
                 <p
@@ -139,33 +139,39 @@
 
                 <HeroSearch apiBaseUrl={data.apiBaseUrl} />
 
-                <nav aria-label="Browse popular categories" class="mt-5">
-                    <ul class="flex flex-wrap items-center justify-center gap-2">
-                        <li>
-                            <a
-                                href={searchHref('', { sort: 'stars' })}
-                                class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
-                            >
-                                <Layers3 size={13} aria-hidden="true" />
-                                All packages
-                            </a>
-                        </li>
-                        {#each categories as category (category.title)}
-                            {@const CategoryIcon = category.icon}
+                <div
+                    class="mt-8 flex w-full flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between mb-5"
+                >
+                    <nav aria-label="Browse popular categories">
+                        <ul
+                            class="flex flex-wrap items-center justify-center gap-2 md:justify-start"
+                        >
                             <li>
                                 <a
-                                    href={category.href}
+                                    href={searchHref('', { sort: 'stars' })}
                                     class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
                                 >
-                                    <CategoryIcon size={13} aria-hidden="true" />
-                                    {category.title}
+                                    <Layers3 size={13} aria-hidden="true" />
+                                    All packages
                                 </a>
                             </li>
-                        {/each}
-                    </ul>
-                </nav>
+                            {#each categories as category (category.title)}
+                                {@const CategoryIcon = category.icon}
+                                <li>
+                                    <a
+                                        href={category.href}
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-300 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
+                                    >
+                                        <CategoryIcon size={13} aria-hidden="true" />
+                                        {category.title}
+                                    </a>
+                                </li>
+                            {/each}
+                        </ul>
+                    </nav>
 
-                <EcosystemStats items={stats} />
+                    <EcosystemStats items={stats} />
+                </div>
             </section>
         </div>
     </div>

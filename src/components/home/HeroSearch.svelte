@@ -206,7 +206,7 @@
 
 <svelte:window onkeydown={handleWindowKeydown} />
 
-<form role="search" class="relative mx-auto mt-8 w-full max-w-2xl" onsubmit={handleSubmit}>
+<form role="search" class="relative z-50 mx-auto mt-8 w-full max-w-2xl mb-7 lg:mb-12" onsubmit={handleSubmit}>
     <div
         class="flex items-center gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-lg shadow-zinc-200/60 transition-colors focus-within:border-zig-500 focus-within:ring-2 focus-within:ring-zig-500/25 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/30"
     >
@@ -278,7 +278,7 @@
 
     {#if showPanel}
         <div
-            class="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-zinc-200 bg-white text-left shadow-xl shadow-zinc-300/40 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/40"
+            class="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white text-left shadow-xl shadow-zinc-300/40 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/40"
         >
             {#if isLoading}
                 <LoadingRows rows={3} label="Searching packages" />

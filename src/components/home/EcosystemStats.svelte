@@ -7,7 +7,7 @@
 </script>
 
 <dl
-    class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm sm:gap-x-8"
+    class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm sm:gap-x-8 md:ml-auto md:justify-end"
     aria-label="Registry statistics"
 >
     {#each items as item (item.label)}
