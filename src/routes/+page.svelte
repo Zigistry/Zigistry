@@ -120,6 +120,11 @@
             class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,var(--color-zig-400),transparent_70%)] opacity-[0.16] dark:opacity-[0.11]"
         ></div>
 
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] text-zinc-300 opacity-[0.22] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)] [mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)] [background-size:2.75rem_2.75rem] dark:text-zinc-700 dark:opacity-[0.18]"
+        ></div>
+
         <div class="site-container">
             <section
                 class="flex flex-col items-center pt-14 text-center sm:pt-20"
