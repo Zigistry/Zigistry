@@ -248,7 +248,7 @@
                 class="flex w-fit max-w-full items-stretch rounded-2xl bg-amber-100 text-amber-900 dark:bg-slate-700 dark:text-amber-100"
             >
                 <span
-                    class="flex max-w-[140px] min-w-0 items-center rounded-l-2xl bg-amber-200 p-2 text-amber-900 dark:bg-slate-800 dark:text-amber-100"
+                    class="flex max-w-35 min-w-0 items-center rounded-l-2xl bg-amber-200 p-2 text-amber-900 dark:bg-slate-800 dark:text-amber-100"
                 >
                     <User size={22} width={22} class="min-h-5.5 min-w-5.5 shrink-0" />&nbsp;<a
                         class="truncate hover:text-amber-700 hover:underline dark:hover:text-amber-300"

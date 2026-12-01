@@ -22,7 +22,7 @@
 {/if}
 
 <aside
-    class="fixed top-[66px] left-0 z-50 h-[calc(100vh-66px)] w-64 transform transition-transform md:top-0 md:z-40 md:translate-x-0 {isOpen
+    class="fixed top-16.5 left-0 z-50 h-[calc(100vh-66px)] w-64 transform transition-transform md:top-0 md:z-40 md:translate-x-0 {isOpen
         ? 'translate-x-0'
         : '-translate-x-full'}"
 >

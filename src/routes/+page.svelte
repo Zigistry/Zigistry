@@ -46,7 +46,7 @@
         content="A packages and programs registry for the Zig programming language. Browse packages and programs."
     />
 </svelte:head>
-<div class="flex h-[534px] flex-col items-center">
+<div class="flex h-133.5 flex-col items-center">
     <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
         <h1 class="my-5 ml-5 text-center text-2xl font-semibold">Search Ziglang Packages</h1>
         <div class="flex">
