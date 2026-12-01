@@ -43,7 +43,7 @@
 </script>
 
 <span
-    class="inline-flex min-h-6 items-center justify-center align-middle tabular-nums {className}"
+    class="inline-flex min-h-6 items-center justify-start tabular-nums {className}"
     style:min-width={minWidth}
     data-status={status}
 >

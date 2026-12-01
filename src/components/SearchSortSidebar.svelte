@@ -66,7 +66,7 @@
 
 {#if !isOpen}
     <button
-        class="fixed top-20 left-4 z-40 inline-flex items-center gap-2 rounded-xl bg-zig-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none md:hidden dark:focus-visible:ring-offset-[#1e1e1e]"
+        class="fixed right-4 bottom-5 z-40 inline-flex items-center gap-2 rounded-xl bg-zig-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-zinc-950/20 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none md:hidden dark:focus-visible:ring-offset-[#1e1e1e]"
         onclick={() => (isOpen = true)}
         aria-label="Open filters"
     >
