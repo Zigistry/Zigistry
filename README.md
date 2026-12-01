@@ -16,6 +16,9 @@ topic to it, if it is a Zig application/program.
 
 ## Contribution
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide (setup, project
+structure, conventions, and review process).
+
 - Feel free to create a Pull request, mention an issue or suggest any features
   that you want Zigistry should have or improve.
 - Keep pull requests focused: one logical change per PR makes review easier.
