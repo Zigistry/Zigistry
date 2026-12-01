@@ -6,7 +6,15 @@
     import Infinite_Scroll from '@/components/InfiniteScroll.svelte';
     import ViewMoreBulge from '@/components/ViewMoreBulge.svelte';
     import Badges from '@/components/Badges.svelte';
-    import { Rocket, CircleFadingArrowUp, Gamepad2, Star, Globe, AppWindow } from '@lucide/svelte';
+    import {
+        Rocket,
+        CircleFadingArrowUp,
+        Gamepad2,
+        Star,
+        Globe,
+        AppWindow,
+        Search
+    } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();
     let search_query = $state('');
@@ -46,38 +54,106 @@
         content="A packages and programs registry for the Zig programming language. Browse packages and programs."
     />
 </svelte:head>
-<div class="flex h-133.5 flex-col items-center">
-    <div class="searchArea sm: sm: rounded-lg sm:m-5 sm:p-5">
-        <h1 class="my-5 ml-5 text-center text-2xl font-semibold">Search Ziglang Packages</h1>
-        <div class="flex">
-            <div class="w-fit">
-                <div class="ml-4 flex">
-                    <div class="relative w-max max-w-36 min-w-10">
-                        <label for="dropDownID" class="hidden">Display</label><select
-                            class="block w-27 rounded-lg border border-yellow-500 bg-yellow-50 p-2.5 text-sm text-yellow-900 placeholder-yellow-700 focus:border-yellow-500 focus:ring-yellow-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-yellow-400 dark:bg-yellow-100 dark:focus:border-yellow-500 dark:focus:ring-yellow-500"
-                            id="dropDownID"
-                            onchange={(e) => (card_display_mode = e.currentTarget.value)}
-                            ><option value="grid">Grid</option><option value="list">List</option
-                            ></select
-                        >
-                    </div>
-                </div>
-            </div>
-            <div class="mx-4 mb-5 flex w-60 max-w-72">
-                <div class="relative w-full">
+<div class="relative overflow-hidden px-4 pt-16 pb-14 sm:px-6 sm:pt-20 sm:pb-16">
+    <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(250,204,21,0.18),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(250,204,21,0.12),transparent_70%)]"
+    ></div>
+    <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-white to-transparent dark:from-[#1a1a1a]"
+    ></div>
+
+    <div class="searchArea mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+        <div
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-medium tracking-wide text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300"
+        >
+            <span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>
+            The Zig package registry
+        </div>
+
+        <h1
+            class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+        >
+            Discover <span class="text-yellow-500 dark:text-yellow-400">Zig</span> packages
+        </h1>
+        <p
+            class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300"
+        >
+            Search, explore, and evaluate libraries from across the Zig ecosystem — all in one
+            place.
+        </p>
+
+        <div class="mt-8 w-full max-w-2xl">
+            <div
+                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-2 shadow-lg shadow-slate-200/60 backdrop-blur-sm sm:flex-row sm:items-center dark:border-slate-700 dark:bg-[#242424]/90 dark:shadow-black/20"
+            >
+                <div class="relative flex-1">
+                    <Search
+                        size={18}
+                        class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                    />
+                    <label for="hero-search" class="sr-only">Search Zig packages</label>
                     <input
-                        class="block w-full rounded-lg border border-slate-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-cyan-500 focus:ring-cyan-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-[#2e2e2e] dark:text-white dark:placeholder-gray-400 dark:focus:border-cyan-500 dark:focus:ring-cyan-500"
+                        id="hero-search"
+                        class="block w-full rounded-xl border-0 bg-transparent py-3 pr-4 pl-10 text-sm text-slate-900 placeholder-slate-400 ring-0 outline-none focus:ring-0 dark:text-white dark:placeholder-slate-500"
                         type="text"
-                        placeholder="Search 500+ Zig libraries"
+                        placeholder="Search 500+ Zig libraries..."
                         bind:value={search_query}
                         onkeyup={handle_search}
                     />
                 </div>
+
+                <div class="flex items-center gap-2 px-1 pb-1 sm:px-0 sm:pr-1 sm:pb-0">
+                    <label for="dropDownID" class="sr-only">Display mode</label>
+                    <div
+                        class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-[#1d1d1d]"
+                    >
+                        <button
+                            type="button"
+                            aria-pressed={card_display_mode === 'grid'}
+                            onclick={() => (card_display_mode = 'grid')}
+                            class="rounded-lg px-3 py-2 text-sm font-medium transition-colors {card_display_mode ===
+                            'grid'
+                                ? 'bg-white text-slate-900 shadow-sm dark:bg-[#2e2e2e] dark:text-white'
+                                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}"
+                        >
+                            Grid
+                        </button>
+                        <button
+                            type="button"
+                            aria-pressed={card_display_mode === 'list'}
+                            onclick={() => (card_display_mode = 'list')}
+                            class="rounded-lg px-3 py-2 text-sm font-medium transition-colors {card_display_mode ===
+                            'list'
+                                ? 'bg-white text-slate-900 shadow-sm dark:bg-[#2e2e2e] dark:text-white'
+                                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}"
+                        >
+                            List
+                        </button>
+                    </div>
+                    <select
+                        id="dropDownID"
+                        class="sr-only"
+                        value={card_display_mode}
+                        onchange={(e) => (card_display_mode = e.currentTarget.value)}
+                    >
+                        <option value="grid">Grid</option>
+                        <option value="list">List</option>
+                    </select>
+                </div>
             </div>
+            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                Press <kbd
+                    class="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] dark:border-slate-600 dark:bg-slate-800"
+                    >Enter</kbd
+                > to search
+            </p>
         </div>
-    </div>
-    <div class="sm: mx-5 mt-1 mb-5 rounded-lg bg-gray-50 sm:mx-5 dark:bg-[#252525]">
-        <Badges type="packages" />
+
+        <div class="mt-6">
+            <Badges type="packages" />
+        </div>
     </div>
 </div>
 <div>
