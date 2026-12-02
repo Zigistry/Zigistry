@@ -243,8 +243,16 @@
             const text = await response.text();
             const format = get_the_readme_format(data.readme_url);
             const html = await renderReadme(text, format);
-            // Sanitize once and give every generated table its overflow wrapper.
-            readme_text_html_content = prepareReadmeHtml(html);
+            // Sanitize once, resolve repository-relative links, and give every
+            // generated table its overflow wrapper.
+            readme_text_html_content = prepareReadmeHtml(html, {
+                readmeUrl: data.readme_url,
+                provider: provider_id,
+                owner: clean_owner_name,
+                repo: data.repo_name,
+                branch: data.current_version_tag || data.default_branch_name,
+                defaultBranch: data.default_branch_name
+            });
             readme_status = 'success';
         } catch (error) {
             console.error('Error fetching/rendering readme:', error);

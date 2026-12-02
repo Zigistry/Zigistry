@@ -85,3 +85,163 @@ describe('prepareReadmeHtml', () => {
         expect(container.querySelector(`.${README_TABLE_WRAPPER_CLASS} table`)).not.toBeNull();
     });
 });
+
+describe('prepareReadmeHtml repository links', () => {
+    const rootReadme = {
+        readmeUrl: 'https://raw.githubusercontent.com/davidxifeng/openjtalk-zig/main/README.md',
+        provider: 'gh',
+        owner: 'davidxifeng',
+        repo: 'openjtalk-zig',
+        branch: 'main'
+    };
+
+    function readmeHrefs(html: string, context = rootReadme): Array<string | null> {
+        const container = parse(prepareReadmeHtml(html, context));
+        return [...container.querySelectorAll('a')].map((anchor) => anchor.getAttribute('href'));
+    }
+
+    it('resolves relative files against the repository root', () => {
+        const hrefs = readmeHrefs(`
+            <a href="AGENTS.md">AGENTS.md</a>
+            <a href="docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>
+            <a href="./docs/ARCHITECTURE.md">./docs/ARCHITECTURE.md</a>
+        `);
+
+        expect(hrefs).toEqual([
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/AGENTS.md',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md'
+        ]);
+    });
+
+    it('resolves links relative to a nested README directory', () => {
+        const hrefs = readmeHrefs(
+            `
+                <a href="AGENTS.md">AGENTS.md</a>
+                <a href="../README.md">../README.md</a>
+                <a href="../CONTRIBUTING.md#setup">../CONTRIBUTING.md#setup</a>
+            `,
+            {
+                ...rootReadme,
+                readmeUrl:
+                    'https://raw.githubusercontent.com/davidxifeng/openjtalk-zig/main/docs/README.md'
+            }
+        );
+
+        expect(hrefs).toEqual([
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/AGENTS.md',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/README.md',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/CONTRIBUTING.md#setup'
+        ]);
+    });
+
+    it('preserves external, mail, telephone, and anchor URLs', () => {
+        const hrefs = readmeHrefs(`
+            <a href="https://example.com/path?q=1#top">https</a>
+            <a href="http://example.com">http</a>
+            <a href="mailto:test@example.com">mail</a>
+            <a href="tel:+123456789">tel</a>
+            <a href="#installation">anchor</a>
+            <a href="//cdn.example.com/file">protocol-relative</a>
+        `);
+
+        expect(hrefs).toEqual([
+            'https://example.com/path?q=1#top',
+            'http://example.com',
+            'mailto:test@example.com',
+            'tel:+123456789',
+            '#installation',
+            '//cdn.example.com/file'
+        ]);
+    });
+
+    it('normalizes GitHub-generated repository paths without duplicating segments', () => {
+        const hrefs = readmeHrefs(`
+            <a href="/davidxifeng/openjtalk-zig/blob/main/AGENTS.md">AGENTS.md</a>
+            <a href="/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md#overview">Architecture</a>
+        `);
+
+        expect(hrefs).toEqual([
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/AGENTS.md',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md#overview'
+        ]);
+    });
+
+    it('uses the ref and branch names from the fetched README', () => {
+        expect(
+            readmeHrefs('<a href="AGENTS.md">AGENTS.md</a>', {
+                ...rootReadme,
+                readmeUrl:
+                    'https://raw.githubusercontent.com/davidxifeng/openjtalk-zig/master/README.md',
+                branch: 'master'
+            })
+        ).toEqual(['https://github.com/davidxifeng/openjtalk-zig/blob/master/AGENTS.md']);
+
+        // The raw URL can point at a tag while the repository default is main.
+        expect(
+            readmeHrefs('<a href="AGENTS.md">AGENTS.md</a>', {
+                ...rootReadme,
+                readmeUrl:
+                    'https://raw.githubusercontent.com/davidxifeng/openjtalk-zig/v0.1.0/README.md'
+            })
+        ).toEqual(['https://github.com/davidxifeng/openjtalk-zig/blob/v0.1.0/AGENTS.md']);
+    });
+
+    it('preserves query strings, fragments, and URL-encoded paths', () => {
+        const hrefs = readmeHrefs(`
+            <a href="docs/ARCHITECTURE.md#overview">fragment</a>
+            <a href="docs/My%20File.md?raw=1#L10">encoded</a>
+        `);
+
+        expect(hrefs).toEqual([
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md#overview',
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/My%20File.md?raw=1#L10'
+        ]);
+    });
+
+    it('does not rewrite image sources or other URL attributes', () => {
+        const container = parse(
+            prepareReadmeHtml(
+                '<img src="images/logo.png" alt="logo"><a href="AGENTS.md">file</a>',
+                rootReadme
+            )
+        );
+
+        expect(container.querySelector('img')?.getAttribute('src')).toBe('images/logo.png');
+        expect(container.querySelector('a')?.getAttribute('href')).toBe(
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/AGENTS.md'
+        );
+    });
+
+    it('treats other root-relative paths as repository-root relative', () => {
+        expect(readmeHrefs('<a href="/docs/ARCHITECTURE.md">Architecture</a>')).toEqual([
+            'https://github.com/davidxifeng/openjtalk-zig/blob/main/docs/ARCHITECTURE.md'
+        ]);
+    });
+
+    it('resolves Codeberg raw URLs and keeps their ref kind', () => {
+        const context = {
+            readmeUrl: 'https://codeberg.org/libforma/config/raw/branch/master/README.md',
+            provider: 'cb',
+            owner: 'libforma',
+            repo: 'config',
+            branch: 'master',
+            defaultBranch: 'master'
+        };
+
+        expect(readmeHrefs('<a href="docs/USAGE.md">Usage</a>', context)).toEqual([
+            'https://codeberg.org/libforma/config/src/branch/master/docs/USAGE.md'
+        ]);
+
+        expect(
+            readmeHrefs('<a href="docs/USAGE.md">Usage</a>', {
+                ...context,
+                readmeUrl: 'https://codeberg.org/libforma/config/raw/tag/v1.2.3/README.md'
+            })
+        ).toEqual(['https://codeberg.org/libforma/config/src/tag/v1.2.3/docs/USAGE.md']);
+    });
+
+    it('leaves relative links alone when no repository context is available', () => {
+        expect(readmeHrefs('<a href="AGENTS.md">AGENTS.md</a>', {})).toEqual(['AGENTS.md']);
+    });
+});
