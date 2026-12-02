@@ -100,7 +100,7 @@
 </div>
 
 <div
-    class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:py-16"
+    class="mx-auto grid max-w-[var(--site-container-max-width)] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:py-16"
 >
     <div class="min-w-0 space-y-14">
         <section id="get-started" class="scroll-mt-24">

@@ -45,6 +45,17 @@
     min-height: 100vh !important;
 }
 
+/*
+ * xl screens (≥1280px, Tailwind's `xl`): 30% wider grid — 80rem × 1.125 =
+ * 90rem. Every page, the header, and the footer grow together because they
+ * all read this variable.
+ */
+@media (min-width: 80rem) {
+    :root {
+        --site-container-max-width: 90rem;
+    }
+}
+
 html,
 body {
     min-height: 100vh !important;

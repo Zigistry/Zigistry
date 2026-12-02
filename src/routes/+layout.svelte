@@ -202,7 +202,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex size-[34px] cursor-pointer items-center justify-center rounded-lg border border-zinc-300 text-black transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
+                        class="flex size-8.5 cursor-pointer items-center justify-center rounded-lg border border-zinc-300 text-black transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
                         onclick={toggleTheme}
                     >
                         {#if isDarkTheme}
