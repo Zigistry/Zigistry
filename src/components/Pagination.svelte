@@ -52,7 +52,7 @@
 <nav aria-label={ariaLabel} class="flex flex-wrap items-center justify-center gap-1.5">
     <button
         type="button"
-        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800 dark:hover:text-zig-300"
         aria-label="Previous page"
         disabled={currentPage <= 1}
         onclick={() => onPageChange(Math.max(1, currentPage - 1))}
@@ -82,7 +82,7 @@
         {:else}
             <button
                 type="button"
-                class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+                class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800 dark:hover:text-zig-300"
                 aria-label={`Page ${item}`}
                 onclick={() => onPageChange(item)}
             >
@@ -93,7 +93,7 @@
 
     <button
         type="button"
-        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800 dark:hover:text-zig-300"
         aria-label="Next page"
         disabled={currentPage >= totalPages}
         onclick={() => onPageChange(Math.min(totalPages, currentPage + 1))}

@@ -165,7 +165,7 @@
                 <li class="mt">
                     <a
                         href="https://github.com/zigistry/zigistry"
-                        class="flex items-center divide-x divide-zinc-300 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm font-medium text-black transition-colors hover:border-zig-100 hover:bg-zig-100 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:divide-zinc-600 dark:border-zinc-600 dark:text-zig-100"
+                        class="flex items-center divide-x divide-zinc-300 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm font-medium text-black transition-colors hover:border-zig-100 hover:bg-zig-100 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:divide-zinc-600 dark:border-zinc-600 dark:text-zig-100 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800"
                         aria-label="Star Zigistry on GitHub"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -202,7 +202,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex size-8.5 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-black transition-colors hover:border-zig-100 hover:bg-zig-100 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
+                        class="flex size-8.5 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-black transition-colors hover:border-zig-100 hover:bg-zig-50 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800"
                         onclick={toggleTheme}
                     >
                         {#if isDarkTheme}

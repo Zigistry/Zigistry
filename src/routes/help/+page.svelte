@@ -82,7 +82,7 @@
             </a>
             <a
                 href="#faq"
-                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-zig-100 hover:bg-zig-100 dark:border-zinc-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-zig-100 hover:bg-zig-100 dark:border-zinc-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:border-zig-500/50 dark:hover:bg-slate-800"
             >
                 Browse the FAQ
             </a>
