@@ -1,23 +1,21 @@
 <script lang="ts">
     let {
-        title,
         src,
-        providerIcon: ProviderIcon,
-        providerLabel,
-        description
+        title,
+        label,
+        icon: Icon
     }: {
-        title: string;
         src: string;
-        providerIcon: import('svelte').Component;
-        providerLabel: string;
-        description: string;
+        title: string;
+        label: string;
+        icon: import('svelte').Component;
     } = $props();
 </script>
 
-<figure
-    class="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#242424]"
->
-    <div class="aspect-video w-full bg-black">
+<figure>
+    <div
+        class="aspect-video overflow-hidden rounded-lg border border-zinc-200 bg-black dark:border-zinc-800"
+    >
         <iframe
             class="h-full w-full"
             {src}
@@ -28,11 +26,8 @@
             allowfullscreen
         ></iframe>
     </div>
-    <figcaption class="p-5">
-        <div class="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
-            <ProviderIcon size={17} />
-            {providerLabel}
-        </div>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{description}</p>
+    <figcaption class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+        <Icon size={14} />
+        {label}
     </figcaption>
 </figure>
