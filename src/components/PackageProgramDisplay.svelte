@@ -41,9 +41,7 @@
     const dependencies_list = $derived(Array.isArray(data.dependencies) ? data.dependencies : []);
     const dependents_list = $derived(Array.isArray(data.dependents) ? data.dependents : []);
 
-    const parsed_publish_date = $derived(
-        parseDate(data.publish_date || data.published_date)
-    );
+    const parsed_publish_date = $derived(parseDate(data.publish_date || data.published_date));
     const formatted_publish_date = $derived(
         parsed_publish_date ? timeAgo.format(parsed_publish_date) : 'recently'
     );
@@ -290,7 +288,7 @@
             <span class="text-zinc-700 dark:text-zinc-300">{data.repo_name}</span>
         </nav>
 
-        <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col gap-6 md:items-start md:justify-between lg:flex-row">
             <div class="flex min-w-0 items-start gap-4">
                 <img
                     src={avatar_src}
@@ -321,7 +319,9 @@
                         >
                     </p>
 
-                    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+                    <p
+                        class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300"
+                    >
                         {data.description || 'No description provided.'}
                     </p>
 
@@ -343,12 +343,18 @@
                             </span>
                         {/if}
                         {#if data.minimum_zig_version}
-                            <span class="inline-flex items-center gap-1.5" title="Minimum Zig version">
+                            <span
+                                class="inline-flex items-center gap-1.5"
+                                title="Minimum Zig version"
+                            >
                                 <Package size={14} aria-hidden="true" />
                                 Zig {data.minimum_zig_version}
                             </span>
                         {/if}
-                        <span class="inline-flex items-center gap-1.5" title={absolute_publish_date}>
+                        <span
+                            class="inline-flex items-center gap-1.5"
+                            title={absolute_publish_date}
+                        >
                             <Clock size={14} aria-hidden="true" />
                             Updated {formatted_publish_date}
                         </span>
@@ -356,7 +362,7 @@
                 </div>
             </div>
 
-            <div class="flex shrink-0 flex-wrap items-center gap-2">
+            <div class="flex shrink-0 flex-wrap items-center justify-end gap-2">
                 <a
                     href={repository_web_url}
                     target="_blank"
@@ -388,21 +394,29 @@
 </section>
 
 <!-- Install / clone strip -->
-<section class="border-b border-zinc-800 bg-[#1e1e1e] text-zinc-100">
-    <div class="site-container grid gap-5 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+<section
+    class="border-b border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-[#1e1e1e] dark:text-zinc-100"
+>
+    <div
+        class="site-container grid gap-5 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10"
+    >
         <div class="min-w-0">
-            <div class="mb-2 flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+            <div class="mb-2.5 flex flex-wrap items-center gap-2">
+                <span
+                    class="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+                >
                     {is_package ? 'Install' : 'Clone'}
                 </span>
                 {#if is_package && versions_to_show.length > 0}
-                    <label class="sr-only" for="version-selection-dropdown">Repository version</label>
+                    <label class="sr-only" for="version-selection-dropdown"
+                        >Repository version</label
+                    >
                     <select
                         id="version-selection-dropdown"
                         bind:value={selected_release}
-                        class="rounded-md border border-zinc-700 bg-[#2a2a2a] px-2 py-1 font-mono text-xs text-zinc-200 outline-none focus:border-zig-400"
+                        class="rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-xs text-zinc-700 transition-colors hover:border-zig-100 focus:border-zig-400 focus:ring-2 focus:ring-zig-400/30 focus:outline-none dark:border-zinc-700 dark:bg-[#2a2a2a] dark:text-zinc-200 dark:hover:border-zig-500/50"
                     >
-                        {#each versions_to_show as release_name}
+                        {#each versions_to_show as release_name (release_name)}
                             <option value={release_name}>{release_name}</option>
                         {/each}
                         <option value={LATEST_UNSTABLE_OPTION}>latest (unstable)</option>
@@ -410,14 +424,15 @@
                 {/if}
             </div>
             <div
-                class="flex min-w-0 items-center gap-2 rounded-lg border border-zinc-700 bg-[#2a2a2a] px-3 py-2"
+                class="flex min-w-0 items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 dark:border-zinc-700 dark:bg-[#2a2a2a]"
             >
-                <code class="min-w-0 flex-1 overflow-x-auto font-mono text-xs text-zig-200 sm:text-sm"
+                <code
+                    class="min-w-0 flex-1 overflow-x-auto font-mono text-xs text-nowrap text-zig-700 sm:text-sm dark:text-zig-200"
                     >{command_to_copy}</code
                 >
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-zinc-600 bg-[#333] px-2.5 py-1.5 text-xs font-medium text-zinc-100 transition-colors hover:border-zig-500 hover:text-zig-300 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:border-zinc-600 dark:bg-[#333] dark:text-zinc-100 dark:hover:border-zig-500/50 dark:hover:bg-zinc-700 dark:hover:text-zig-300"
                     onclick={copy_command}
                 >
                     {#if copied}
@@ -432,25 +447,27 @@
         </div>
 
         <dl
-            class="grid grid-cols-2 gap-x-8 gap-y-3 text-xs sm:grid-cols-4 md:border-l md:border-zinc-700 md:pl-8"
+            class="mb-3 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-zinc-200 pt-4 text-xs sm:grid-cols-4 md:border-t-0 md:border-l md:pt-0 md:pl-8 dark:border-zinc-800"
         >
             <div>
-                <dt class="text-zinc-400">Version</dt>
-                <dd class="mt-0.5 font-mono text-zinc-100">{current_version_label}</dd>
+                <dt class="text-zinc-500 dark:text-zinc-400">Version</dt>
+                <dd class="mt-0.5 font-mono text-zinc-900 dark:text-zinc-100">
+                    {current_version_label}
+                </dd>
             </div>
             <div>
-                <dt class="text-zinc-400">License</dt>
-                <dd class="mt-0.5 text-zinc-100">{data.license || '—'}</dd>
+                <dt class="text-zinc-500 dark:text-zinc-400">License</dt>
+                <dd class="mt-0.5 text-zinc-900 dark:text-zinc-100">{data.license || '—'}</dd>
             </div>
             <div>
-                <dt class="text-zinc-400">Zig</dt>
-                <dd class="mt-0.5 text-zinc-100">
+                <dt class="text-zinc-500 dark:text-zinc-400">Zig</dt>
+                <dd class="mt-0.5 text-zinc-900 dark:text-zinc-100">
                     {data.minimum_zig_version ? data.minimum_zig_version : '—'}
                 </dd>
             </div>
             <div>
-                <dt class="text-zinc-400">Updated</dt>
-                <dd class="mt-0.5 text-zinc-100" title={absolute_publish_date}>
+                <dt class="text-zinc-500 dark:text-zinc-400">Updated</dt>
+                <dd class="mt-0.5 text-zinc-900 dark:text-zinc-100" title={absolute_publish_date}>
                     {formatted_publish_date}
                 </dd>
             </div>
@@ -479,7 +496,9 @@
             </div>
 
             {#if active_tab === 'readme'}
-                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <section
+                    class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+                >
                     {#if readme_status === 'loading'}
                         <div
                             class="flex min-h-40 items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"
@@ -505,19 +524,23 @@
                         <div
                             class="readmeDiv prose prose-zinc max-w-none dark:prose-invert"
                         >
-                            {@html readme_text_html_content}
+                            {@html DOMPurify.sanitize(readme_text_html_content, {
+                                USE_PROFILES: { html: true }
+                            })}
                         </div>
                     {/if}
                 </section>
             {:else if active_tab === 'dependencies'}
-                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <section
+                    class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+                >
                     {#if dependencies_list.length === 0}
                         <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             This package has no dependencies.
                         </p>
                     {:else}
                         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-                            {#each dependencies_list as dependency}
+                            {#each dependencies_list as dependency (dependency.url)}
                                 <DependencyCard
                                     name={dependency.name}
                                     url={dependency.url}
@@ -528,14 +551,16 @@
                     {/if}
                 </section>
             {:else if active_tab === 'dependents'}
-                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <section
+                    class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+                >
                     {#if dependents_list.length === 0}
                         <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             This package has no dependents.
                         </p>
                     {:else}
                         <ul class="divide-y divide-zinc-100 dark:divide-zinc-800">
-                            {#each dependents_list as dependent}
+                            {#each dependents_list as dependent (dependent)}
                                 {@const dependent_iter = dependent.split('/')}
                                 {@const url = `/packages/${dependent_iter[0] === 'gh' ? 'github' : 'codeberg'}/${dependent_iter[1]}/${dependent_iter[2]}`}
                                 <li>
@@ -548,7 +573,9 @@
                                             aria-hidden="true"
                                             class="shrink-0 text-zinc-400"
                                         />
-                                        <span class="truncate">{dependent_iter[1]}/{dependent_iter[2]}</span>
+                                        <span class="truncate"
+                                            >{dependent_iter[1]}/{dependent_iter[2]}</span
+                                        >
                                     </a>
                                 </li>
                             {/each}
@@ -556,12 +583,18 @@
                     {/if}
                 </section>
             {:else if active_tab === 'structure'}
-                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <section
+                    class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+                >
                     <ul class="space-y-0.5 font-mono text-sm">
                         {#if project_structure.directories.length > 0}
-                            {#each project_structure.directories as dir}
+                            {#each project_structure.directories as dir (dir)}
                                 <li class="flex items-center gap-2">
-                                    <Folder size={15} aria-hidden="true" class="shrink-0 text-blue-500" />
+                                    <Folder
+                                        size={15}
+                                        aria-hidden="true"
+                                        class="shrink-0 text-blue-500"
+                                    />
                                     <a
                                         href="{dir_url_prefix}/{dir}"
                                         target="_blank"
@@ -573,9 +606,13 @@
                             {/each}
                         {/if}
                         {#if project_structure.files.length > 0}
-                            {#each project_structure.files as file}
+                            {#each project_structure.files as file (file)}
                                 <li class="flex items-center gap-2">
-                                    <File size={15} aria-hidden="true" class="shrink-0 text-zig-500" />
+                                    <File
+                                        size={15}
+                                        aria-hidden="true"
+                                        class="shrink-0 text-zig-500"
+                                    />
                                     <a
                                         href="{file_url_prefix}/{file}"
                                         target="_blank"
@@ -589,7 +626,9 @@
                     </ul>
                 </section>
             {:else if active_tab === 'versions'}
-                <section class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]">
+                <section
+                    class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+                >
                     {#if library_r.length === 0}
                         <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             This package has no versions.
@@ -620,7 +659,7 @@
                                             default branch
                                         </td>
                                     </tr>
-                                    {#each versions_to_show as release_name}
+                                    {#each versions_to_show as release_name (release_name)}
                                         <tr>
                                             <td class="py-2.5 pr-4">
                                                 <a
@@ -631,7 +670,9 @@
                                                     >{release_name}</a
                                                 >
                                             </td>
-                                            <td class="py-2.5 text-zinc-500 dark:text-zinc-400">tag</td>
+                                            <td class="py-2.5 text-zinc-500 dark:text-zinc-400"
+                                                >tag</td
+                                            >
                                         </tr>
                                     {/each}
                                 </tbody>
@@ -643,17 +684,29 @@
         </main>
 
         <aside class="space-y-5">
-            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
-                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <section
+                class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+            >
+                <h2
+                    class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+                >
                     Stats
                 </h2>
                 <div class="grid grid-cols-2 gap-3">
                     <div class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900/60">
                         <div class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
-                            <Star size={14} aria-hidden="true" class="text-zig-500" fill="currentColor" stroke="none" />
+                            <Star
+                                size={14}
+                                aria-hidden="true"
+                                class="text-zig-500"
+                                fill="currentColor"
+                                stroke="none"
+                            />
                             <span class="text-xs">Stars</span>
                         </div>
-                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                        <div
+                            class="mt-1 text-lg font-semibold text-zinc-900 tabular-nums dark:text-zinc-100"
+                        >
                             {format_count(stars)}
                         </div>
                     </div>
@@ -662,7 +715,9 @@
                             <Eye size={14} aria-hidden="true" />
                             <span class="text-xs">Watchers</span>
                         </div>
-                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                        <div
+                            class="mt-1 text-lg font-semibold text-zinc-900 tabular-nums dark:text-zinc-100"
+                        >
                             {format_count(watchers)}
                         </div>
                     </div>
@@ -671,7 +726,9 @@
                             <GitFork size={14} aria-hidden="true" />
                             <span class="text-xs">Forks</span>
                         </div>
-                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                        <div
+                            class="mt-1 text-lg font-semibold text-zinc-900 tabular-nums dark:text-zinc-100"
+                        >
                             {format_count(forks)}
                         </div>
                     </div>
@@ -680,21 +737,29 @@
                             <CircleDotDashed size={14} aria-hidden="true" />
                             <span class="text-xs">Issues</span>
                         </div>
-                        <div class="mt-1 text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                        <div
+                            class="mt-1 text-lg font-semibold text-zinc-900 tabular-nums dark:text-zinc-100"
+                        >
                             {format_count(issues)}
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
-                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <section
+                class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+            >
+                <h2
+                    class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+                >
                     Details
                 </h2>
                 <dl class="space-y-2.5 text-sm">
                     <div class="flex items-baseline justify-between gap-3">
                         <dt class="text-zinc-500 dark:text-zinc-400">Version</dt>
-                        <dd class="font-mono text-zinc-800 dark:text-zinc-200">{current_version_label}</dd>
+                        <dd class="font-mono text-zinc-800 dark:text-zinc-200">
+                            {current_version_label}
+                        </dd>
                     </div>
                     <div class="flex items-baseline justify-between gap-3">
                         <dt class="text-zinc-500 dark:text-zinc-400">License</dt>
@@ -707,11 +772,16 @@
                         </dd>
                     </div>
                     <div class="flex items-baseline justify-between gap-3">
-                        <dt class="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                        <dt
+                            class="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400"
+                        >
                             <CalendarDays size={14} aria-hidden="true" />
                             Updated
                         </dt>
-                        <dd class="text-right text-zinc-800 dark:text-zinc-200" title={absolute_publish_date}>
+                        <dd
+                            class="text-right text-zinc-800 dark:text-zinc-200"
+                            title={absolute_publish_date}
+                        >
                             {formatted_publish_date}
                         </dd>
                     </div>
@@ -722,8 +792,12 @@
                 </dl>
             </section>
 
-            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
-                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <section
+                class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+            >
+                <h2
+                    class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+                >
                     Ecosystem
                 </h2>
                 <ul class="space-y-1 text-sm">
@@ -737,7 +811,7 @@
                                 <Package size={14} aria-hidden="true" class="text-zinc-400" />
                                 Dependencies
                             </span>
-                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                            <span class="text-zinc-500 tabular-nums dark:text-zinc-400">
                                 {dependencies_list.length}
                             </span>
                         </button>
@@ -753,7 +827,7 @@
                                     <Layers size={14} aria-hidden="true" class="text-zinc-400" />
                                     Dependents
                                 </span>
-                                <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                <span class="text-zinc-500 tabular-nums dark:text-zinc-400">
                                     {dependents_list.length}
                                 </span>
                             </button>
@@ -770,7 +844,7 @@
                                     <Folder size={14} aria-hidden="true" class="text-zinc-400" />
                                     Project files
                                 </span>
-                                <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                                <span class="text-zinc-500 tabular-nums dark:text-zinc-400">
                                     {project_entry_count}
                                 </span>
                             </button>
@@ -786,7 +860,7 @@
                                 <Clock size={14} aria-hidden="true" class="text-zinc-400" />
                                 Versions
                             </span>
-                            <span class="tabular-nums text-zinc-500 dark:text-zinc-400">
+                            <span class="text-zinc-500 tabular-nums dark:text-zinc-400">
                                 {versions_to_show.length}
                             </span>
                         </button>
@@ -794,8 +868,12 @@
                 </ul>
             </section>
 
-            <section class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]">
-                <h2 class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <section
+                class="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#1e1e1e]"
+            >
+                <h2
+                    class="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+                >
                     Links
                 </h2>
                 <ul class="space-y-1 text-sm">

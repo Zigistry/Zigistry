@@ -42,6 +42,9 @@
 :root {
     --site-container-max-width: 80rem;
     --site-gutter: clamp(1rem, 4vw, 2rem);
+    --scrollbar-thumb: #e7e5e4;
+    --scrollbar-thumb-hover: #d6d3d1;
+    --scrollbar-track: transparent;
     min-height: 100vh !important;
 }
 
@@ -169,38 +172,34 @@ textarea:focus {
 }
 html {
     scrollbar-gutter: stable;
-    scrollbar-width: thin;
-    scrollbar-color: #d6d3d1 transparent;
 }
 
 html.dark {
-    scrollbar-color: #44403c transparent;
+    --scrollbar-thumb: #3f3f46;
+    --scrollbar-thumb-hover: #52525b;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 3px;
+    height: 3px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #d6d3d1;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #a8a29e;
-}
-
-html.dark ::-webkit-scrollbar-thumb {
-    background: #44403c;
-}
-
-html.dark ::-webkit-scrollbar-thumb:hover {
-    background: #57534e;
+    background: var(--scrollbar-thumb-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
