@@ -3,15 +3,7 @@
     import CatalogHero from '@/components/catalog/CatalogHero.svelte';
     import CatalogSections from '@/components/catalog/CatalogSections.svelte';
     import { searchHref } from '$lib/home';
-    import {
-        AppWindow,
-        AppWindowMac,
-        Clock3,
-        Gamepad2,
-        Globe,
-        Rocket,
-        Star
-    } from '@lucide/svelte';
+    import { AppWindow, AppWindowMac, Clock3, Gamepad2, Globe, Rocket, Star } from '@lucide/svelte';
 
     let { data }: { data: PageData } = $props();
 
@@ -80,24 +72,24 @@
 </script>
 
 <svelte:head>
-    <title>Zigistry — Zig programs and applications</title>
+    <title>Zig Programs & Apps – Discover Zig Software | Zigistry</title>
     <meta
         name="description"
-        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
+        content="Discover standalone tools, CLI applications, games, and GUI or web software built with Zig. Browse programs and releases across the Zigistry ecosystem."
     />
     <link rel="canonical" href="https://zigistry.dev/programs" />
 
-    <meta property="og:title" content="Zigistry — Zig programs and applications" />
+    <meta property="og:title" content="Zig Programs & Apps – Discover Zig Software | Zigistry" />
     <meta
         property="og:description"
-        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
+        content="Discover standalone tools, CLI applications, games, and GUI or web software built with Zig. Browse programs and releases across the Zigistry ecosystem."
     />
     <meta property="og:url" content="https://zigistry.dev/programs" />
 
-    <meta name="twitter:title" content="Zigistry — Zig programs and applications" />
+    <meta name="twitter:title" content="Zig Programs & Apps – Discover Zig Software | Zigistry" />
     <meta
         name="twitter:description"
-        content="Discover standalone tools, CLI applications, games, and software built with Zig. Search and browse programs from across the Zig ecosystem."
+        content="Discover standalone tools, CLI applications, games, and GUI or web software built with Zig. Browse programs and releases across the Zigistry ecosystem."
     />
 </svelte:head>
 

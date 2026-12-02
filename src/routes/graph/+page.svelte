@@ -1,16 +1,27 @@
 <svelte:head>
-    <title>Dependency Graph - Zigistry</title>
+    <title>Zig Dependency Graph – Explore Zig Package Links | Zigistry</title>
     <meta
         name="description"
-        content="Interactive dependency graph of packages and libraries in the Zig programming language ecosystem."
+        content="Explore an interactive dependency graph of Zig packages and libraries. Visualize how Zig projects connect across the Zig ecosystem on Zigistry."
     />
-    <link rel="canonical" href="https://zigistry.dev/graph" />
-    <meta property="og:title" content="Dependency Graph - Zigistry" />
+    <link rel="canonical" href="https://zigistry.dev/graph/" />
+    <meta
+        property="og:title"
+        content="Zig Dependency Graph – Explore Zig Package Links | Zigistry"
+    />
     <meta
         property="og:description"
-        content="Interactive dependency graph of packages and libraries in the Zig programming language ecosystem."
+        content="Explore an interactive dependency graph of Zig packages and libraries. Visualize how Zig projects connect across the Zig ecosystem on Zigistry."
     />
-    <meta property="og:url" content="https://zigistry.dev/graph" />
+    <meta property="og:url" content="https://zigistry.dev/graph/" />
+    <meta
+        name="twitter:title"
+        content="Zig Dependency Graph – Explore Zig Package Links | Zigistry"
+    />
+    <meta
+        name="twitter:description"
+        content="Explore an interactive dependency graph of Zig packages and libraries. Visualize how Zig projects connect across the Zig ecosystem on Zigistry."
+    />
 </svelte:head>
 
 <div class="graph-frame">

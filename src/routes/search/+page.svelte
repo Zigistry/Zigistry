@@ -327,9 +327,26 @@
 </script>
 
 <svelte:head>
-    <title>Search results - Zigistry</title>
-    <meta name="description" content="Search results for Zig packages and programs on Zigistry." />
+    <title>Search Zig Packages, Libraries & Programs | Zigistry</title>
+    <meta
+        name="description"
+        content="Search and filter Zig packages, libraries, and programs by popularity, recent activity, topic, and Zig version. Find your next Zig dependency on Zigistry."
+    />
+    <link rel="canonical" href="https://zigistry.dev/search" />
     <meta name="robots" content="noindex, follow" />
+
+    <meta property="og:title" content="Search Zig Packages, Libraries & Programs | Zigistry" />
+    <meta
+        property="og:description"
+        content="Search and filter Zig packages, libraries, and programs by popularity, recent activity, topic, and Zig version. Find your next Zig dependency on Zigistry."
+    />
+    <meta property="og:url" content="https://zigistry.dev/search" />
+
+    <meta name="twitter:title" content="Search Zig Packages, Libraries & Programs | Zigistry" />
+    <meta
+        name="twitter:description"
+        content="Search and filter Zig packages, libraries, and programs by popularity, recent activity, topic, and Zig version. Find your next Zig dependency on Zigistry."
+    />
 </svelte:head>
 
 <a
@@ -394,7 +411,6 @@
 
                 <form role="search" class="mt-7 w-full max-w-2xl" onsubmit={handle_search_submit}>
                     <div class="flex w-full flex-col items-stretch gap-2 sm:flex-row">
-
                         <div
                             class="flex flex-1 items-center gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-lg shadow-zinc-200/60 transition-colors focus-within:border-zig-500 focus-within:ring-2 focus-within:ring-zig-500/25 dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-black/30"
                         >

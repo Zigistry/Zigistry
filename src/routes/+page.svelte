@@ -72,24 +72,24 @@
 </script>
 
 <svelte:head>
-    <title>Zigistry — Zig packages, libraries and programs</title>
+    <title>Zigistry – Zig Package Registry: Libraries & Programs</title>
     <meta
         name="description"
-        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
+        content="Search and discover Zig packages, libraries, and programs on Zigistry. Compare releases, recent activity, and popularity before adding a dependency."
     />
     <link rel="canonical" href="https://zigistry.dev/" />
 
-    <meta property="og:title" content="Zigistry — Zig packages, libraries and programs" />
+    <meta property="og:title" content="Zigistry – Zig Package Registry: Libraries & Programs" />
     <meta
         property="og:description"
-        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
+        content="Search and discover Zig packages, libraries, and programs on Zigistry. Compare releases, recent activity, and popularity before adding a dependency."
     />
     <meta property="og:url" content="https://zigistry.dev/" />
 
-    <meta name="twitter:title" content="Zigistry — Zig packages, libraries and programs" />
+    <meta name="twitter:title" content="Zigistry – Zig Package Registry: Libraries & Programs" />
     <meta
         name="twitter:description"
-        content="Search and discover Zig packages, libraries, and programs. Compare releases, recent activity, and popularity before adding a dependency."
+        content="Search and discover Zig packages, libraries, and programs on Zigistry. Compare releases, recent activity, and popularity before adding a dependency."
     />
 </svelte:head>
 

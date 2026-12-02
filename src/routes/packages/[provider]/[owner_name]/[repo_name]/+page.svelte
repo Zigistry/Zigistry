@@ -1,29 +1,36 @@
 <script lang="ts">
     import type { PageData } from './$types';
     import PackageProgramPage from '@/components/package/PackageProgramPage.svelte';
+    import { buildProjectSeo } from '$lib/seo';
 
     let { data: data_from_api_csr_thingy }: { data: PageData } = $props();
 
-    let title = $derived(
+    const seo = $derived(
         data_from_api_csr_thingy.library
-            ? `Zig package: ${data_from_api_csr_thingy.library.owner_name}/${data_from_api_csr_thingy.library.repo_name} from ${data_from_api_csr_thingy.provider} | Branch: ${data_from_api_csr_thingy.library.default_branch_name}`
-            : 'Zig package | Zigistry'
-    );
-
-    let meta_description = $derived(
-        data_from_api_csr_thingy.library
-            ? 'Zig package: ' + data_from_api_csr_thingy.library.description
-            : 'Zig package details on Zigistry.'
+            ? buildProjectSeo({
+                  kind: 'package',
+                  owner: data_from_api_csr_thingy.library.owner_name,
+                  repo: data_from_api_csr_thingy.library.repo_name,
+                  provider: data_from_api_csr_thingy.provider,
+                  description: data_from_api_csr_thingy.library.description
+              })
+            : {
+                  title: 'Zig Package Not Found | Zigistry',
+                  description:
+                      'The Zig package you are looking for could not be found on Zigistry. Browse the registry to discover Zig libraries, tools, and programs.'
+              }
     );
 </script>
 
 <svelte:head>
-    <title>{title}</title>
-    <meta name="description" content={meta_description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={meta_description} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={meta_description} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={data_from_api_csr_thingy.canonical_url} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={data_from_api_csr_thingy.canonical_url} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
     {#if data_from_api_csr_thingy.library}
         {@html `<script type="application/ld+json">${JSON.stringify({
             '@context': 'https://schema.org',
@@ -31,6 +38,7 @@
             name: `${data_from_api_csr_thingy.library.owner_name}/${data_from_api_csr_thingy.library.repo_name}`,
             programmingLanguage: 'Zig',
             description: data_from_api_csr_thingy.library.description,
+            url: data_from_api_csr_thingy.canonical_url,
             codeRepository: `https://${data_from_api_csr_thingy.provider_id === 'gh' ? 'github.com' : 'codeberg.org'}/${data_from_api_csr_thingy.library.owner_name}/${data_from_api_csr_thingy.library.repo_name}`,
             license: data_from_api_csr_thingy.library.license || undefined
         })}</script>`}

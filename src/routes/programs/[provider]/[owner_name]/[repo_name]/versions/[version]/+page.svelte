@@ -1,24 +1,37 @@
 <script lang="ts">
     import type { PageData } from './$types';
     import PackageProgramPage from '@/components/package/PackageProgramPage.svelte';
+    import { buildProjectSeo } from '$lib/seo';
 
     let { data }: { data: PageData } = $props();
 
-    let title = $derived(
+    const seo = $derived(
         data.library
-            ? `Zig program: ${data.library.owner_name}/${data.library.repo_name} from ${data.provider} | Version: ${data.version}`
-            : 'Zig program version | Zigistry'
-    );
-    let meta_description = $derived(
-        data.library
-            ? 'Zig program: ' + data.library.description
-            : 'Zig program version details on Zigistry.'
+            ? buildProjectSeo({
+                  kind: 'program',
+                  owner: data.library.owner_name,
+                  repo: data.library.repo_name,
+                  provider: data.provider,
+                  description: data.library.description,
+                  version: data.version
+              })
+            : {
+                  title: 'Zig Program Version Not Found | Zigistry',
+                  description:
+                      'The Zig program version you are looking for could not be found on Zigistry. Browse the program registry to find releases and documentation.'
+              }
     );
 </script>
 
 <svelte:head>
-    <title>{title}</title>
-    <meta name="description" content={meta_description} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={data.canonical_url} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={data.canonical_url} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
 </svelte:head>
 
 {#if data.library}

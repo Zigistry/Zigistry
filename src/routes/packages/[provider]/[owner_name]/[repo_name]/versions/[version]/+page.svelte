@@ -1,25 +1,37 @@
 <script lang="ts">
     import type { PageData } from './$types';
     import PackageProgramPage from '@/components/package/PackageProgramPage.svelte';
+    import { buildProjectSeo } from '$lib/seo';
 
     let { data: data_from_api }: { data: PageData } = $props();
 
-    let title = $derived(
+    const seo = $derived(
         data_from_api.library
-            ? `Zig package: ${data_from_api.library.owner_name}/${data_from_api.library.repo_name} from ${data_from_api.provider} | Version: ${data_from_api.version}`
-            : 'Zig package version | Zigistry'
-    );
-
-    let meta_description = $derived(
-        data_from_api.library
-            ? 'Zig package: ' + data_from_api.library.description
-            : 'Zig package version details on Zigistry.'
+            ? buildProjectSeo({
+                  kind: 'package',
+                  owner: data_from_api.library.owner_name,
+                  repo: data_from_api.library.repo_name,
+                  provider: data_from_api.provider,
+                  description: data_from_api.library.description,
+                  version: data_from_api.version
+              })
+            : {
+                  title: 'Zig Package Version Not Found | Zigistry',
+                  description:
+                      'The Zig package version you are looking for could not be found on Zigistry. Browse the package registry to find releases and documentation.'
+              }
     );
 </script>
 
 <svelte:head>
-    <title>{title}</title>
-    <meta name="description" content={meta_description} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={data_from_api.canonical_url} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={data_from_api.canonical_url} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
 </svelte:head>
 
 {#if data_from_api.library}

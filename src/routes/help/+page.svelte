@@ -8,22 +8,22 @@
 </script>
 
 <svelte:head>
-    <title>How to Add Your Package or Program | Zigistry | Help</title>
+    <title>Add Your Zig Package or Program – Zigistry Help Guide</title>
     <meta
         name="description"
-        content="Step by step instructions about how to add your Zig libraries and programs to Zigistry using GitHub and Codeberg repository topics."
+        content="Learn how to add your Zig package or program to Zigistry using GitHub or Codeberg repository topics, with step-by-step guides, videos, and FAQs."
     />
-    <link rel="canonical" href="https://zigistry.dev/help" />
-    <meta property="og:title" content="How to Add Your Package or Program | Zigistry | Help" />
+    <link rel="canonical" href="https://zigistry.dev/help/" />
+    <meta property="og:title" content="Add Your Zig Package or Program – Zigistry Help Guide" />
     <meta
         property="og:description"
-        content="Step by step instructions about how to add your Zig libraries and programs to Zigistry using GitHub and Codeberg repository topics."
+        content="Learn how to add your Zig package or program to Zigistry using GitHub or Codeberg repository topics, with step-by-step guides, videos, and FAQs."
     />
-    <meta property="og:url" content="https://zigistry.dev/help" />
-    <meta name="twitter:title" content="How to Add Your Package or Program | Zigistry | Help" />
+    <meta property="og:url" content="https://zigistry.dev/help/" />
+    <meta name="twitter:title" content="Add Your Zig Package or Program – Zigistry Help Guide" />
     <meta
         name="twitter:description"
-        content="Step by step instructions about how to add your Zig libraries and programs to Zigistry using GitHub and Codeberg repository topics."
+        content="Learn how to add your Zig package or program to Zigistry using GitHub or Codeberg repository topics, with step-by-step guides, videos, and FAQs."
     />
 </svelte:head>
 

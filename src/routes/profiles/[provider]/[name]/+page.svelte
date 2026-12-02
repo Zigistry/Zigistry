@@ -6,6 +6,7 @@
     import EmptyState from '@/components/ui/EmptyState.svelte';
     import GitHubIcon from '@/components/ui/GitHubIcon.svelte';
     import { formatCount, formatRelativeDate, searchHref } from '$lib/home';
+    import { SITE_URL, truncate } from '$lib/seo';
     import {
         AppWindow,
         ArrowDown,
@@ -87,14 +88,28 @@
         }
     ]);
 
+    const package_count_label = $derived(
+        `${formatCount(data.stats.packages)} Zig package${data.stats.packages === 1 ? '' : 's'}`
+    );
+    const program_count_label = $derived(
+        `${formatCount(data.stats.programs)} program${data.stats.programs === 1 ? '' : 's'}`
+    );
+
+    const page_title = $derived(
+        `${truncate(`${data.owner_name} – Zig Packages & Programs`, 49)} | Zigistry`
+    );
+
     const meta_description = $derived(
-        bio
-            ? `${data.owner_name} on ${provider_label}: ${bio}`
-            : `Zig packages and programs published by ${data.owner_name} on ${provider_label}.`
+        truncate(
+            `Explore ${package_count_label} and ${program_count_label} by ${data.owner_name} on ${provider_label}, indexed by Zigistry.${
+                bio ? ` ${bio}` : ''
+            } View stars, forks, dependents, and recent activity for each project.`,
+            158
+        )
     );
 
     const canonical_url = $derived(
-        `https://zigistry.dev/profiles/${data.provider_slug}/${encodeURIComponent(data.owner_handle)}`
+        `${SITE_URL}/profiles/${data.provider_slug}/${encodeURIComponent(data.owner_handle)}`
     );
 
     const social_image = $derived(
@@ -153,18 +168,19 @@
 {/snippet}
 
 <svelte:head>
-    <title>{data.owner_name} — Zig packages and programs | Zigistry</title>
+    <title>{page_title}</title>
     <meta name="description" content={meta_description} />
     <link rel="canonical" href={canonical_url} />
 
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content={`${data.owner_name} — Zig projects on Zigistry`} />
+    <meta property="og:title" content={page_title} />
     <meta property="og:description" content={meta_description} />
     <meta property="og:url" content={canonical_url} />
     <meta property="og:image" content={social_image} />
 
-    <meta name="twitter:title" content={`${data.owner_name} — Zig projects on Zigistry`} />
+    <meta name="twitter:title" content={page_title} />
     <meta name="twitter:description" content={meta_description} />
+    <meta name="twitter:image" content={social_image} />
 </svelte:head>
 
 <a

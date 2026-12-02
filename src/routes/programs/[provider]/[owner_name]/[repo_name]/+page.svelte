@@ -1,28 +1,36 @@
 <script lang="ts">
     import type { PageData } from './$types';
     import PackageProgramPage from '@/components/package/PackageProgramPage.svelte';
+    import { buildProjectSeo } from '$lib/seo';
 
     let { data }: { data: PageData } = $props();
 
-    let title = $derived(
+    const seo = $derived(
         data.library
-            ? `Zig program: ${data.library.owner_name}/${data.library.repo_name} from ${data.provider} | Branch: ${data.library.default_branch_name}`
-            : 'Zig program | Zigistry'
-    );
-    let meta_description = $derived(
-        data.library
-            ? 'Zig program: ' + data.library.description
-            : 'Zig program details on Zigistry.'
+            ? buildProjectSeo({
+                  kind: 'program',
+                  owner: data.library.owner_name,
+                  repo: data.library.repo_name,
+                  provider: data.provider,
+                  description: data.library.description
+              })
+            : {
+                  title: 'Zig Program Not Found | Zigistry',
+                  description:
+                      'The Zig program you are looking for could not be found on Zigistry. Browse the registry to discover Zig applications, tools, and games.'
+              }
     );
 </script>
 
 <svelte:head>
-    <title>{title}</title>
-    <meta name="description" content={meta_description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={meta_description} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={meta_description} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={data.canonical_url} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={data.canonical_url} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
     {#if data.library}
         {@html `<script type="application/ld+json">${JSON.stringify({
             '@context': 'https://schema.org',
@@ -30,6 +38,7 @@
             name: `${data.library.owner_name}/${data.library.repo_name}`,
             applicationCategory: 'DeveloperApplication',
             description: data.library.description,
+            url: data.canonical_url,
             codeRepository: `https://${data.provider_id === 'gh' ? 'github.com' : 'codeberg.org'}/${data.library.owner_name}/${data.library.repo_name}`,
             license: data.library.license || undefined
         })}</script>`}
