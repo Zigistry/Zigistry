@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { Moon, Sun } from '@lucide/svelte';
-    import RemoteValue from '@/components/RemoteValue.svelte';
+    import RemoteValue from '@/components/ui/RemoteValue.svelte';
     import { createRemoteValue } from '$lib/remote-value.svelte';
     import './layout.css';
     let { children } = $props();

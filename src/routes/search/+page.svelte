@@ -3,13 +3,13 @@
     import { SvelteURLSearchParams } from 'svelte/reactivity';
     import { goto } from '$app/navigation';
     import type { PageData } from './$types';
-    import Card from '@/components/Card.svelte';
-    import EmptyState from '@/components/home/EmptyState.svelte';
-    import SectionHeader from '@/components/home/SectionHeader.svelte';
-    import LoadingSpinner from '@/components/LoadingSpinner.svelte';
-    import Pagination from '@/components/Pagination.svelte';
-    import RemoteValue from '@/components/RemoteValue.svelte';
-    import SearchSortSidebar from '@/components/SearchSortSidebar.svelte';
+    import ProjectCard from '@/components/project/ProjectCard.svelte';
+    import EmptyState from '@/components/ui/EmptyState.svelte';
+    import SectionHeader from '@/components/ui/SectionHeader.svelte';
+    import LoadingSpinner from '@/components/ui/LoadingSpinner.svelte';
+    import Pagination from '@/components/ui/Pagination.svelte';
+    import RemoteValue from '@/components/ui/RemoteValue.svelte';
+    import SearchFilterSidebar from '@/components/search/SearchFilterSidebar.svelte';
     import { formatCount, searchHref } from '$lib/home';
     import { ChevronDown, CircleAlert, Rocket, Search, X } from '@lucide/svelte';
 
@@ -339,7 +339,7 @@
     Skip to content
 </a>
 
-<SearchSortSidebar
+<SearchFilterSidebar
     onSort={sort_data}
     onType={filter_by_type}
     onDirection={sort_direction_data}
@@ -620,7 +620,7 @@
                     class:opacity-60={search_status === 'loading'}
                 >
                     {#each search_results as library, index (`${library.provider}/${library.owner_name}/${library.repo_name}/${index}`)}
-                        <Card
+                        <ProjectCard
                             avatar_url={library.avatar_url}
                             owner_name={library.owner_name}
                             repo_name={library.repo_name}

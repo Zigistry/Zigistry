@@ -1,10 +1,10 @@
 <script lang="ts">
     import type { PageData } from './$types';
     import { invalidateAll } from '$app/navigation';
-    import Card from '@/components/Card.svelte';
-    import SectionHeader from '@/components/home/SectionHeader.svelte';
-    import EmptyState from '@/components/home/EmptyState.svelte';
-    import Github from '@/components/Github.svelte';
+    import ProjectCard from '@/components/project/ProjectCard.svelte';
+    import SectionHeader from '@/components/ui/SectionHeader.svelte';
+    import EmptyState from '@/components/ui/EmptyState.svelte';
+    import GitHubIcon from '@/components/ui/GitHubIcon.svelte';
     import { formatCount, formatRelativeDate, searchHref } from '$lib/home';
     import {
         AppWindow,
@@ -131,7 +131,7 @@
     <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {#each records as record, index (record.id ?? `${record.owner_name}/${record.repo_name}/${index}`)}
             <li class="h-full">
-                <Card
+                <ProjectCard
                     avatar_url={record.avatar_url}
                     owner_name={record.owner_name}
                     repo_name={record.repo_name}
@@ -229,7 +229,7 @@
                         {#if is_codeberg}
                             <MountainSnow size={18} />
                         {:else}
-                            <Github size={18} />
+                            <GitHubIcon size={18} />
                         {/if}
                     </span>
                 </div>
@@ -248,7 +248,7 @@
                             {#if is_codeberg}
                                 <MountainSnow size={12} aria-hidden="true" />
                             {:else}
-                                <Github size={12} aria-hidden="true" />
+                                <GitHubIcon size={12} aria-hidden="true" />
                             {/if}
                             {provider_label}
                         </span>
@@ -275,7 +275,7 @@
                             {#if is_codeberg}
                                 <MountainSnow size={16} aria-hidden="true" />
                             {:else}
-                                <Github size={16} aria-hidden="true" />
+                                <GitHubIcon size={16} aria-hidden="true" />
                             {/if}
                             View on {provider_label}
                             <ArrowUpRight size={15} aria-hidden="true" />

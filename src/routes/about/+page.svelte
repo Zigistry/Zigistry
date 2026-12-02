@@ -1,6 +1,6 @@
 <script lang="ts">
     import { ArrowRight } from '@lucide/svelte';
-    import Github from '@/components/Github.svelte';
+    import GitHubIcon from '@/components/ui/GitHubIcon.svelte';
     import { searchHref } from '$lib/home';
 </script>
 
@@ -67,7 +67,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/50 dark:hover:bg-zinc-800 dark:hover:text-zig-300 dark:focus-visible:ring-offset-[#1e1e1e]"
             >
-                <Github size={16} aria-hidden="true" />
+                <GitHubIcon size={16} aria-hidden="true" />
                 GitHub
             </a>
         </div>
