@@ -928,3 +928,60 @@ const LANGUAGE_ALIASES = {
 function getLanguageConfig(language) {
     return LANGUAGES[language] ?? null;
 }
+
+/** @type {WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>} */
+const copy_button_timeouts = new WeakMap();
+
+/**
+ * Handle a click anywhere in the document for README copy buttons. The README
+ * markup is injected after mount, so the package page delegates clicks here.
+ *
+ * @param {MouseEvent} event
+ */
+export async function copyReadmeCodeFromEvent(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest(`[${README_COPY_BUTTON_ATTR}]`);
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    const block = button.closest(`.${README_CODE_BLOCK_CLASS}`);
+    const code = block?.querySelector('pre code, pre');
+    if (!code) return;
+
+    try {
+        // `textContent` is the original source even after highlighting: token
+        // spans contain the same characters and nothing else.
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        setCopyButtonState(button, 'Copied', true);
+    } catch (error) {
+        console.error('Could not copy code:', error);
+        setCopyButtonState(button, 'Copy failed', false);
+    }
+}
+
+/**
+ * @param {HTMLButtonElement} button
+ * @param {string} message
+ * @param {boolean} success
+ */
+function setCopyButtonState(button, message, success) {
+    const status = button.querySelector('.readme-copy-status');
+
+    button.classList.toggle('is-copied', success);
+    button.classList.toggle('is-copy-error', !success);
+    button.setAttribute('aria-label', success ? 'Copied' : 'Copy code');
+    button.setAttribute('title', success ? 'Copied' : message);
+    if (status) status.textContent = message;
+
+    clearTimeout(copy_button_timeouts.get(button));
+    copy_button_timeouts.set(
+        button,
+        setTimeout(() => {
+            button.classList.remove('is-copied', 'is-copy-error');
+            button.setAttribute('aria-label', 'Copy code');
+            button.setAttribute('title', 'Copy code');
+            if (status) status.textContent = '';
+        }, 2000)
+    );
+}

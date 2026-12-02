@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageData } from './$types';
-    import PackageProgramDisplay from '@/components/PackageProgramDisplay.svelte';
+    import PackageProgramPage from '@/components/package/PackageProgramPage.svelte';
 
     let { data: data_from_api }: { data: PageData } = $props();
 
@@ -23,7 +23,7 @@
 </svelte:head>
 
 {#if data_from_api.library}
-    <PackageProgramDisplay
+    <PackageProgramPage
         route_thingy="packages"
         show_dependents={true}
         provider_id={data_from_api.provider_id}

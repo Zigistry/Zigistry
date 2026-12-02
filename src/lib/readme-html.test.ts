@@ -95,7 +95,10 @@ describe('prepareReadmeHtml repository links', () => {
         branch: 'main'
     };
 
-    function readmeHrefs(html: string, context = rootReadme): Array<string | null> {
+    function readmeHrefs(
+        html: string,
+        context: Parameters<typeof prepareReadmeHtml>[1] = rootReadme
+    ): Array<string | null> {
         const container = parse(prepareReadmeHtml(html, context));
         return [...container.querySelectorAll('a')].map((anchor) => anchor.getAttribute('href'));
     }
