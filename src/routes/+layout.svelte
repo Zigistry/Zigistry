@@ -65,7 +65,7 @@
     });
 </script>
 
-<nav class="sticky top-0 z-60 border-b-2 border-b-zig-400 bg-white dark:bg-[#1e1e1e]">
+<nav class="sticky top-0 z-60 border-b border-b-zig-400 bg-white dark:bg-[#1e1e1e]">
     <div class="site-container flex flex-wrap items-center justify-between py-3">
         <a href="/" class="flex items-center">
             <img src="/lightmode-logo.svg" alt="Zigistry" class="h-9 w-auto dark:hidden" />
