@@ -10,8 +10,9 @@
     import Pagination from '@/components/ui/Pagination.svelte';
     import RemoteValue from '@/components/ui/RemoteValue.svelte';
     import SearchFilterSidebar from '@/components/search/SearchFilterSidebar.svelte';
+    import { fetchJsonWithRetry } from '$lib/fetch-retry';
     import { formatCount, searchHref } from '$lib/home';
-    import { ChevronDown, CircleAlert, Rocket, Search, X } from '@lucide/svelte';
+    import { CircleAlert, Rocket, Search, X } from '@lucide/svelte';
 
     interface SearchResult {
         avatar_url?: string;
@@ -47,6 +48,8 @@
     let search_status = $state<'loading' | 'success' | 'error'>('loading');
     let search_error = $state<string | null>(null);
     let _programmatic_hash_update = false;
+    let search_request_id = 0;
+    let search_controller: AbortController | null = null;
 
     const search_heading = $derived(
         search_type === 'all'
@@ -120,6 +123,11 @@
     }
 
     async function load_search_results(page: number, query_override?: string) {
+        const requestId = ++search_request_id;
+        search_controller?.abort();
+        const controller = new AbortController();
+        search_controller = controller;
+
         search_status = 'loading';
         search_error = null;
 
@@ -141,29 +149,34 @@
                 params.set('topic', search_topic);
             }
 
+            const fetchSearch = async (endpoint: 'packages' | 'programs') => {
+                const url = `${base_url}/search/${endpoint}/?${params.toString()}`;
+                return fetchJsonWithRetry<{ items?: SearchResult[]; total?: number; total_pages?: number; page?: number }>(url, {
+                    timeoutMs: 10_000,
+                    attempts: 3,
+                    provider: 'Zigistry API',
+                    init: { signal: controller.signal }
+                });
+            };
+
             if (search_type === 'all') {
-                const [packagesResponse, programsResponse] = await Promise.all([
-                    fetch(`${base_url}/search/packages/?${params.toString()}`),
-                    fetch(`${base_url}/search/programs/?${params.toString()}`)
+                const [packagesRes, programsRes] = await Promise.all([
+                    fetchSearch('packages'),
+                    fetchSearch('programs')
                 ]);
 
-                if (!packagesResponse.ok || !programsResponse.ok) {
-                    throw new Error('Search request failed');
+                if (requestId !== search_request_id) return;
+
+                if (!packagesRes.ok || !programsRes.ok) {
+                    throw new Error(packagesRes.error || programsRes.error || 'Search request failed');
                 }
 
-                const [packagesRes, programsRes] = await Promise.all([
-                    packagesResponse.json(),
-                    programsResponse.json()
-                ]);
-
-                const packagesItems = Array.isArray(packagesRes?.items) ? packagesRes.items : [];
-                const programsItems = Array.isArray(programsRes?.items) ? programsRes.items : [];
+                const packagesItems = Array.isArray(packagesRes.data?.items) ? packagesRes.data.items : [];
+                const programsItems = Array.isArray(programsRes.data?.items) ? programsRes.data.items : [];
                 search_results = [...packagesItems, ...programsItems];
 
-                const packagesTotal =
-                    typeof packagesRes?.total === 'number' ? packagesRes.total : 0;
-                const programsTotal =
-                    typeof programsRes?.total === 'number' ? programsRes.total : 0;
+                const packagesTotal = typeof packagesRes.data?.total === 'number' ? packagesRes.data.total : 0;
+                const programsTotal = typeof programsRes.data?.total === 'number' ? programsRes.data.total : 0;
 
                 search_total_results = packagesTotal + programsTotal;
                 search_total_pages =
@@ -172,41 +185,44 @@
                 current_search_page = page;
             } else {
                 const endpoint = search_type === 'programs' ? 'programs' : 'packages';
-                const response = await fetch(
-                    `${base_url}/search/${endpoint}/?${params.toString()}`
-                );
+                const result = await fetchSearch(endpoint);
 
-                if (!response.ok) {
-                    throw new Error('Search request failed');
+                if (requestId !== search_request_id) return;
+
+                if (!result.ok) {
+                    throw new Error(result.error || 'Search request failed');
                 }
 
-                const result = await response.json();
-                const items = Array.isArray(result?.items) ? result.items : [];
+                const items = Array.isArray(result.data?.items) ? result.data.items : [];
 
                 search_results = items;
-                search_total_results =
-                    typeof result?.total === 'number' ? result.total : items.length;
+                search_total_results = typeof result.data?.total === 'number' ? result.data.total : items.length;
                 search_total_pages =
-                    typeof result?.total_pages === 'number'
-                        ? result.total_pages
+                    typeof result.data?.total_pages === 'number'
+                        ? result.data.total_pages
                         : items.length > 0
                           ? 1
                           : 0;
-                current_search_page = typeof result?.page === 'number' ? result.page : page;
+                current_search_page = typeof result.data?.page === 'number' ? result.data.page : page;
             }
 
             has_loaded = true;
             search_status = 'success';
         } catch (cause) {
-            console.error('Failed to load search results:', cause);
-            search_error = 'Could not load search results.';
+            if (controller.signal.aborted || requestId !== search_request_id) return;
+            console.warn('[search] provider=Zigistry API endpoint=/search reason=' + (cause instanceof Error ? cause.message : String(cause)));
+            search_error = 'Could not load search results. Please try again.';
             search_status = 'error';
+            // Preserve previously loaded results to avoid flashing empty state on transient failures.
+        } finally {
+            if (search_controller === controller) {
+                search_controller = null;
+            }
         }
     }
 
     async function retry_search() {
-        await restore_from_hash();
-        keep_everything_in_sync();
+        await load_search_results(current_search_page);
     }
 
     async function go_to_search_page(page: number) {

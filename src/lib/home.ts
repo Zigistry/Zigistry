@@ -284,15 +284,17 @@ export async function fetchSearchSuggestions(
     endpoint.searchParams.set('sort', 'intelligent');
     endpoint.searchParams.set('dir', 'desc');
 
-    const response = await fetch(endpoint, {
-        signal,
-        headers: { accept: 'application/json' }
+    const { fetchJsonWithRetry } = await import('./fetch-retry');
+    const result = await fetchJsonWithRetry<{ items?: RawPackage[] }>(endpoint.toString(), {
+        timeoutMs: 5000,
+        attempts: 2,
+        provider: 'Zigistry API',
+        init: { signal }
     });
 
-    if (!response.ok) return [];
+    if (signal?.aborted) return [];
+    if (!result.ok) return [];
 
-    const payload = (await response.json()) as { items?: RawPackage[] };
-    const items = Array.isArray(payload.items) ? payload.items : [];
-
+    const items = Array.isArray(result.data?.items) ? result.data.items : [];
     return items.slice(0, limit).map((item) => normalizeSuggestion(item, kind));
 }

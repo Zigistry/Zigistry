@@ -3,6 +3,7 @@
     import { Moon, Sun } from '@lucide/svelte';
     import RemoteValue from '@/components/ui/RemoteValue.svelte';
     import { createRemoteValue } from '$lib/remote-value.svelte';
+    import { fetchJsonWithRetry } from '$lib/fetch-retry';
     import './layout.css';
     let { children } = $props();
 
@@ -17,16 +18,22 @@
      */
     const stars = createRemoteValue(
         async (signal) => {
-            const response = await fetch('https://api.github.com/repos/zigistry/zigistry', {
-                signal
-            });
+            const result = await fetchJsonWithRetry<{ stargazers_count?: unknown }>(
+                'https://api.github.com/repos/zigistry/zigistry',
+                {
+                    timeoutMs: 8000,
+                    attempts: 3,
+                    provider: 'GitHub',
+                    endpoint: '/repos/zigistry/zigistry',
+                    init: { signal, headers: { accept: 'application/vnd.github+json' } }
+                }
+            );
 
-            if (!response.ok) {
-                throw new Error(`GitHub responded with ${response.status}`);
+            if (!result.ok) {
+                throw new Error(result.error || 'Could not load GitHub stars');
             }
 
-            const json = await response.json();
-            const count = json?.stargazers_count;
+            const count = result.data?.stargazers_count;
 
             // Only a real, finite number may replace the spinner — anything
             // else (missing, string, NaN, Infinity) is treated as a failure.

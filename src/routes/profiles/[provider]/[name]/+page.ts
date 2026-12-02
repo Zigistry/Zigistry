@@ -1,9 +1,11 @@
 import type { PageLoad } from './$types';
 import { getApiBaseUrl, get_the_actual_avatar_url } from '$lib/api';
+import { fetchJsonWithRetry } from '$lib/fetch-retry';
 import { toTimestamp } from '$lib/home';
 
 const PROFILE_PLACEHOLDER = '/profile-placeholder.png';
 const PROFILE_TIMEOUT_MS = 10_000;
+const PROFILE_ATTEMPTS = 3;
 
 interface OwnerRecord {
     id?: string | null;
@@ -77,21 +79,17 @@ export const load: PageLoad = async ({ fetch, url, params }) => {
     let owner_data: OwnerPayload | null = null;
     let load_error: string | null = null;
 
-    try {
-        const response = await fetch(
-            `${getApiBaseUrl(url.hostname)}/users/?q=${provider_id}/${encodeURIComponent(handle)}`,
-            {
-                headers: { accept: 'application/json' },
-                signal: AbortSignal.timeout(PROFILE_TIMEOUT_MS)
-            }
-        );
+    const profileUrl = `${getApiBaseUrl(url.hostname)}/users/?q=${provider_id}/${encodeURIComponent(handle)}`;
+    const result = await fetchJsonWithRetry<OwnerPayload>(profileUrl, {
+        fetchFn: fetch,
+        timeoutMs: PROFILE_TIMEOUT_MS,
+        attempts: PROFILE_ATTEMPTS,
+        provider: 'Zigistry API'
+    });
 
-        if (!response.ok) {
-            throw new Error(`The registry responded with ${response.status}`);
-        }
-
-        owner_data = (await response.json()) as OwnerPayload;
-    } catch {
+    if (result.ok && result.data && typeof result.data === 'object') {
+        owner_data = result.data;
+    } else {
         load_error =
             'The registry could not load this profile right now. The developer may not be indexed yet, or the API may be temporarily unavailable.';
     }

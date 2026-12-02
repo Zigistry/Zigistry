@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { getApiBaseUrl } from '$lib/api';
+import { fetchJsonWithRetry } from '$lib/fetch-retry';
 import {
     formatCount,
     normalizeHomePackage,
@@ -21,6 +22,9 @@ const CATEGORY_SIZE = 3;
 const DETAIL_CONCURRENCY = 6;
 const DETAIL_TIMEOUT_MS = 2500;
 const INDEX_TIMEOUT_MS = 8000;
+const INDEX_ATTEMPTS = 3;
+const DETAIL_ATTEMPTS = 2;
+const TOTAL_TIMEOUT_MS = 5000;
 
 interface PackageIndexPayload {
     latest?: RawPackage[];
@@ -43,7 +47,9 @@ export const load: PageServerLoad = async ({ fetch, url }) => {
         fetchJson<PackageIndexPayload>(
             fetch,
             `${apiBaseUrl}/packageIndexDetails/`,
-            INDEX_TIMEOUT_MS
+            INDEX_TIMEOUT_MS,
+            INDEX_ATTEMPTS,
+            'Zigistry API'
         ),
         fetchSearchTotal(fetch, apiBaseUrl, 'packages'),
         fetchSearchTotal(fetch, apiBaseUrl, 'programs')
@@ -93,20 +99,19 @@ export const load: PageServerLoad = async ({ fetch, url }) => {
 async function fetchJson<T>(
     fetchFn: typeof fetch,
     url: string,
-    timeoutMs: number
+    timeoutMs: number,
+    attempts = 2,
+    provider = 'Zigistry API'
 ): Promise<T | null> {
-    try {
-        const response = await fetchFn(url, {
-            headers: { accept: 'application/json' },
-            signal: AbortSignal.timeout(timeoutMs)
-        });
+    const result = await fetchJsonWithRetry<T>(url, {
+        fetchFn,
+        timeoutMs,
+        attempts,
+        provider
+    });
 
-        if (!response.ok) return null;
-
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
+    if (!result.ok) return null;
+    return result.data;
 }
 
 async function fetchSearchTotal(
@@ -117,7 +122,9 @@ async function fetchSearchTotal(
     const payload = await fetchJson<SearchTotalPayload>(
         fetchFn,
         `${apiBaseUrl}/search/${type}/?q=*&page=1&per_page=1&sort=stars&dir=desc`,
-        5000
+        TOTAL_TIMEOUT_MS,
+        2,
+        'Zigistry API'
     );
 
     return typeof payload?.total === 'number' ? payload.total : 0;
@@ -159,7 +166,9 @@ async function fetchPackageDetails(
             const payload = await fetchJson<PackageDetail>(
                 fetchFn,
                 `${apiBaseUrl}/packages/?q=${encodeURIComponent(item.id ?? key)}`,
-                DETAIL_TIMEOUT_MS
+                DETAIL_TIMEOUT_MS,
+                DETAIL_ATTEMPTS,
+                'Zigistry API'
             );
 
             if (payload && typeof payload === 'object') {

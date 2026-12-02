@@ -4,6 +4,7 @@
     import ProjectCard from '@/components/project/ProjectCard.svelte';
     import LoadingSpinner from '@/components/ui/LoadingSpinner.svelte';
     import { getApiBaseUrl } from '$lib/api';
+    import { fetchJsonWithRetry } from '$lib/fetch-retry';
     import { GalleryVertical } from '@lucide/svelte';
 
     let all_props = $props();
@@ -21,30 +22,22 @@
         is_loading = true;
         error_message = null;
 
-        try {
-            const baseUrl = getApiBaseUrl(window.location.hostname);
-            const response = await fetch(
-                `${baseUrl}/${all_props.thingy}/scroll/?` + encodeURI('per_page=10&page=' + page)
-            );
+        const baseUrl = getApiBaseUrl(window.location.hostname);
+        const endpoint = `${baseUrl}/${all_props.thingy}/scroll/?per_page=10&page=${page}`;
+        const result = await fetchJsonWithRetry<Array<Record<string, unknown>>>(endpoint, {
+            timeoutMs: 10_000,
+            attempts: 3,
+            provider: 'Zigistry API'
+        });
 
-            if (!response.ok) {
-                throw new Error(`Request failed with status ${response.status}`);
-            }
-
-            const data_res = await response.json();
-
-            if (!Array.isArray(data_res)) {
-                throw new Error('Unexpected response shape');
-            }
-
-            items = [...items, ...data_res];
+        if (result.ok && Array.isArray(result.data)) {
+            items = [...items, ...result.data];
             page = page + 1;
-        } catch (error) {
-            console.error('Failed to load more items:', error);
-            error_message = 'Could not load more items.';
-        } finally {
-            is_loading = false;
+        } else {
+            error_message = 'Could not load more items. Please try again.';
         }
+
+        is_loading = false;
     }
 
     onMount(() => {

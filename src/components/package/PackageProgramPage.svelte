@@ -7,6 +7,7 @@
     import { toCount } from '$lib/numbers';
     import { prepareReadmeHtml } from '$lib/readme-html.js';
     import { copyReadmeCodeFromEvent } from '$lib/readme-code.js';
+    import { fetchWithRetry } from '$lib/fetch-retry';
     import { getReadmeFormat, renderReadme } from '$lib/readme-render.js';
 
     import PackageHeader from '@/components/package/PackageHeader.svelte';
@@ -141,9 +142,15 @@
             return;
         }
 
+        const hadContent = readme_text_html_content.length > 0 && readme_status === 'success';
+
         try {
-            const response = await fetch(data.readme_url);
-            if (!response.ok) throw new Error('Network response was not ok');
+            const response = await fetchWithRetry(data.readme_url, {
+                timeoutMs: 10_000,
+                attempts: 3,
+                provider: provider_id === 'gh' ? 'GitHub' : 'Codeberg'
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const text = await response.text();
             const format = getReadmeFormat(data.readme_url);
             const html = await renderReadme(text, format);
@@ -159,9 +166,11 @@
             });
             readme_status = 'success';
         } catch (error) {
-            console.error('Error fetching/rendering readme:', error);
-            readme_text_html_content = '';
-            readme_error = 'Could not load the readme.';
+            console.warn('[readme] provider=' + (provider_id === 'gh' ? 'GitHub' : 'Codeberg') + ' endpoint=' + data.readme_url + ' reason=' + (error instanceof Error ? error.message : String(error)));
+            if (!hadContent) {
+                readme_text_html_content = '';
+            }
+            readme_error = 'Could not load the readme. Please try again.';
             readme_status = 'error';
         }
     }
