@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify';
+import { enhanceReadmeCodeBlocks } from './readme-code.js';
 
 /**
  * Wrapper class used by the README table overflow container. Keep this in sync
@@ -42,6 +43,7 @@ export function prepareReadmeHtml(html, context = {}) {
 
     resolveReadmeLinks(template.content, context);
     wrapReadmeTables(template.content);
+    enhanceReadmeCodeBlocks(template.content);
 
     return template.innerHTML;
 }

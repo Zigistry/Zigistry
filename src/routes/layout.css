@@ -80,11 +80,33 @@ body {
     --readme-row-border: #f4f4f5;
     --readme-header-bg: #fafafa;
     --readme-header-text: #52525b;
-    --readme-inline-code-bg: #f4f4f5;
-    --readme-pre-bg: #282828;
-    --readme-pre-border: #3f3f46;
-    --readme-pre-text: #e4e4e7;
+    --readme-inline-code-bg: #f0f1f3;
+    --readme-pre-bg: #f6f8fa;
+    --readme-pre-border: #d0d7de;
+    --readme-pre-text: #1f2328;
     --readme-blockquote-border: #d4d4d8;
+
+    /* GitHub-inspired syntax palette (light). */
+    --readme-code-toolbar-bg: #eef1f5;
+    --readme-code-muted: #57606a;
+    --readme-code-comment: #6e7781;
+    --readme-code-keyword: #cf222e;
+    --readme-code-string: #0a3069;
+    --readme-code-number: #0550ae;
+    --readme-code-function: #8250df;
+    --readme-code-type: #953800;
+    --readme-code-builtin: #0550ae;
+    --readme-code-constant: #0550ae;
+    --readme-code-variable: #953800;
+    --readme-code-property: #0550ae;
+    --readme-code-operator: #cf222e;
+    --readme-code-tag: #116329;
+    --readme-code-attr: #0550ae;
+    --readme-code-button-bg: rgb(255 255 255 / 88%);
+    --readme-code-button-border: #d0d7de;
+    --readme-code-button-text: #57606a;
+    --readme-code-button-hover-bg: #ffffff;
+    --readme-code-copied: #1a7f37;
 }
 
 html.dark {
@@ -92,11 +114,33 @@ html.dark {
     --readme-row-border: #27272a;
     --readme-header-bg: #27272a;
     --readme-header-text: #d4d4d8;
-    --readme-inline-code-bg: #27272a;
-    --readme-pre-bg: #181818;
-    --readme-pre-border: #3f3f46;
-    --readme-pre-text: #e4e4e7;
+    --readme-inline-code-bg: #262c36;
+    --readme-pre-bg: #161b22;
+    --readme-pre-border: #30363d;
+    --readme-pre-text: #e6edf3;
     --readme-blockquote-border: #52525b;
+
+    /* GitHub-inspired syntax palette (dark). */
+    --readme-code-toolbar-bg: #1b2129;
+    --readme-code-muted: #8b949e;
+    --readme-code-comment: #8b949e;
+    --readme-code-keyword: #ff7b72;
+    --readme-code-string: #a5d6ff;
+    --readme-code-number: #79c0ff;
+    --readme-code-function: #d2a8ff;
+    --readme-code-type: #ffa657;
+    --readme-code-builtin: #79c0ff;
+    --readme-code-constant: #79c0ff;
+    --readme-code-variable: #ffa657;
+    --readme-code-property: #79c0ff;
+    --readme-code-operator: #ff7b72;
+    --readme-code-tag: #7ee787;
+    --readme-code-attr: #79c0ff;
+    --readme-code-button-bg: rgb(22 27 34 / 88%);
+    --readme-code-button-border: #30363d;
+    --readme-code-button-text: #8b949e;
+    --readme-code-button-hover-bg: #21262d;
+    --readme-code-copied: #3fb950;
 }
 
 .readmeDiv {
@@ -219,12 +263,15 @@ html.dark .readmeDiv a:hover {
     padding: 1rem 1.25rem;
     max-width: 100%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     border: 1px solid var(--readme-pre-border);
     border-radius: 0.75rem;
     background-color: var(--readme-pre-bg);
     color: var(--readme-pre-text);
     font-size: 0.8125rem;
     line-height: 1.7;
+    scrollbar-width: thin;
+    tab-size: 4;
 }
 
 .readmeDiv pre code {
@@ -235,6 +282,169 @@ html.dark .readmeDiv a:hover {
     font-size: inherit;
     font-weight: inherit;
     white-space: pre;
+}
+
+/*
+ * Code blocks are wrapped by `enhanceReadmeCodeBlocks()` so every block gets
+ * the same toolbar and copy control, regardless of which README converter
+ * produced the original `<pre>`.
+ */
+.readmeDiv .readme-code-block {
+    position: relative;
+    margin-block: 1.25rem;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--readme-pre-border);
+    border-radius: 0.75rem;
+    background-color: var(--readme-pre-bg);
+}
+
+.readmeDiv .readme-code-block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.readme-code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+    border-bottom: 1px solid var(--readme-pre-border);
+    background-color: var(--readme-code-toolbar-bg);
+}
+
+.readme-code-language {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--readme-code-muted);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.readme-copy-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid var(--readme-code-button-border);
+    border-radius: 0.5rem;
+    background-color: var(--readme-code-button-bg);
+    color: var(--readme-code-button-text);
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.readme-copy-button:hover {
+    background-color: var(--readme-code-button-hover-bg);
+    color: var(--readme-code-operator);
+}
+
+.readme-copy-button:focus-visible {
+    outline: 2px solid var(--color-zig-500);
+    outline-offset: 2px;
+}
+
+.readme-copy-button svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+}
+
+.readme-copy-button .readme-check-icon {
+    display: none;
+}
+
+.readme-copy-button.is-copied {
+    color: var(--readme-code-copied);
+}
+
+.readme-copy-button.is-copied .readme-copy-icon {
+    display: none;
+}
+
+.readme-copy-button.is-copied .readme-check-icon {
+    display: block;
+}
+
+.readme-copy-button.is-copy-error {
+    color: var(--readme-code-keyword);
+}
+
+.readme-copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.readmeDiv .tok-comment {
+    color: var(--readme-code-comment);
+}
+
+.readmeDiv .tok-keyword {
+    color: var(--readme-code-keyword);
+}
+
+.readmeDiv .tok-string {
+    color: var(--readme-code-string);
+}
+
+.readmeDiv .tok-number {
+    color: var(--readme-code-number);
+}
+
+.readmeDiv .tok-function {
+    color: var(--readme-code-function);
+}
+
+.readmeDiv .tok-type {
+    color: var(--readme-code-type);
+}
+
+.readmeDiv .tok-builtin {
+    color: var(--readme-code-builtin);
+}
+
+.readmeDiv .tok-constant {
+    color: var(--readme-code-constant);
+}
+
+.readmeDiv .tok-variable {
+    color: var(--readme-code-variable);
+}
+
+.readmeDiv .tok-property {
+    color: var(--readme-code-property);
+}
+
+.readmeDiv .tok-operator {
+    color: var(--readme-code-operator);
+}
+
+.readmeDiv .tok-tag {
+    color: var(--readme-code-tag);
+}
+
+.readmeDiv .tok-attr {
+    color: var(--readme-code-attr);
 }
 
 /*
