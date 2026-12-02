@@ -52,7 +52,7 @@
 <nav aria-label={ariaLabel} class="flex flex-wrap items-center justify-center gap-1.5">
     <button
         type="button"
-        class="{buttonBase} border-zinc-300 bg-white text-zinc-700 hover:border-zig-300 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
         aria-label="Previous page"
         disabled={currentPage <= 1}
         onclick={() => onPageChange(Math.max(1, currentPage - 1))}
@@ -72,7 +72,7 @@
         {:else if item === currentPage}
             <button
                 type="button"
-                class="{buttonBase} border-zig-400 bg-zig-500 text-zinc-950 hover:bg-zig-400 dark:border-zig-500 dark:bg-zig-500 dark:text-zinc-950"
+                class="{buttonBase} border-zig-400 bg-zig-400 text-zinc-950 hover:bg-zig-500 dark:border-zig-500 dark:bg-zig-400 dark:text-zinc-950"
                 aria-current="page"
                 aria-label={`Page ${item}`}
                 onclick={() => onPageChange(item)}
@@ -82,7 +82,7 @@
         {:else}
             <button
                 type="button"
-                class="{buttonBase} border-zinc-300 bg-white text-zinc-700 hover:border-zig-300 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+                class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
                 aria-label={`Page ${item}`}
                 onclick={() => onPageChange(item)}
             >
@@ -93,7 +93,7 @@
 
     <button
         type="button"
-        class="{buttonBase} border-zinc-300 bg-white text-zinc-700 hover:border-zig-300 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
+        class="{buttonBase} border-zinc-200 bg-white text-zinc-700 hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zig-500/50 dark:hover:text-zig-300"
         aria-label="Next page"
         disabled={currentPage >= totalPages}
         onclick={() => onPageChange(Math.min(totalPages, currentPage + 1))}

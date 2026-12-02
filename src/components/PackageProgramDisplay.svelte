@@ -361,7 +361,7 @@
                     href={repository_web_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-400 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/60 dark:hover:text-zig-300"
+                    class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 transition-colors hover:border-zig-100 hover:bg-zig-100 hover:text-zig-700 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zig-500/60 dark:hover:text-zig-300"
                 >
                     {#if provider_id === 'gh'}
                         <Github size={16} />
@@ -375,7 +375,7 @@
                         href={documentation_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 rounded-lg bg-zig-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-zig-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-500 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:outline-none"
                     >
                         <BookOpen size={16} aria-hidden="true" />
                         Documentation

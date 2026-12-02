@@ -103,21 +103,21 @@
                 <li>
                     <a
                         href="/"
-                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-600 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
+                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-400 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
                         >Packages</a
                     >
                 </li>
                 <li>
                     <a
                         href="/programs"
-                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-600 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
+                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-400 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
                         >Programs</a
                     >
                 </li>
                 <li>
                     <a
                         href="/graph"
-                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-600 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
+                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-400 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
                         >Graph</a
                     >
                 </li>
@@ -148,14 +148,14 @@
                 <li>
                     <a
                         href="/about"
-                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-600 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
+                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-400 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
                         >About</a
                     >
                 </li>
                 <li>
                     <a
                         href="/help"
-                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-600 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
+                        class="block rounded-md px-2 py-1.5 text-sm text-gray-700 transition-colors hover:text-zig-400 md:p-0 dark:text-gray-200 dark:hover:text-zig-400"
                         >Help</a
                     >
                 </li>
@@ -165,7 +165,7 @@
                 <li class="mt">
                     <a
                         href="https://github.com/zigistry/zigistry"
-                        class="flex items-center divide-x divide-zinc-300 rounded-lg border border-zinc-300 px-2.5 py-1.5 text-sm font-medium text-black transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:divide-zinc-600 dark:border-zinc-600 dark:text-zig-100"
+                        class="flex items-center divide-x divide-zinc-300 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-sm font-medium text-black transition-colors hover:border-zig-100 hover:bg-zig-100 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:divide-zinc-600 dark:border-zinc-600 dark:text-zig-100"
                         aria-label="Star Zigistry on GitHub"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -202,7 +202,7 @@
                     <button
                         aria-label="theme toggle"
                         type="button"
-                        class="flex size-8.5 cursor-pointer items-center justify-center rounded-lg border border-zinc-300 text-black transition-colors focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
+                        class="flex size-8.5 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 text-black transition-colors hover:border-zig-100 hover:bg-zig-100 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:border-zinc-600 dark:text-zig-100"
                         onclick={toggleTheme}
                     >
                         {#if isDarkTheme}

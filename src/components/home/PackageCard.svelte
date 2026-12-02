@@ -74,7 +74,7 @@
             <PackageCheck
                 size={12}
                 aria-hidden="true"
-                class="shrink-0 text-zig-600 dark:text-zig-400"
+                class="shrink-0 text-zig-400 dark:text-zig-400"
             />
             <dt class="sr-only">Latest release</dt>
             <dd class="font-medium text-zinc-700 dark:text-zinc-300">{pkg.versionLabel}</dd>

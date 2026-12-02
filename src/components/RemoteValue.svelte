@@ -72,7 +72,7 @@
             {#if onRetry}
                 <button
                     type="button"
-                    class="inline-flex size-4 cursor-pointer items-center justify-center rounded text-zinc-400 transition-colors hover:text-zig-600 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:hover:text-zig-400"
+                    class="inline-flex size-4 cursor-pointer items-center justify-center rounded text-zinc-400 transition-colors hover:text-zig-400 focus-visible:ring-2 focus-visible:ring-zig-400 focus-visible:outline-none dark:hover:text-zig-400"
                     aria-label={`Retry loading ${label}`}
                     title={`Retry loading ${label}`}
                     onclick={onRetry}

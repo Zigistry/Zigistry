@@ -28,7 +28,7 @@
     {#if actionHref}
         <a
             href={actionHref}
-            class="mt-4 inline-flex items-center rounded-lg bg-zig-500 px-3.5 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-[#1e1e1e]"
+            class="mt-4 inline-flex cursor-pointer items-center rounded-lg bg-zig-400 px-3.5 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-500 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-[#1e1e1e]"
         >
             {actionLabel}
         </a>

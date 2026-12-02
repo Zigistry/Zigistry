@@ -58,13 +58,13 @@
         <div
             class="mb-5 inline-flex items-center gap-2 rounded-full border border-zig-200 bg-zig-50 py-1 pr-3 pl-1 text-xs font-medium tracking-wide text-zig-800 dark:border-zig-500/30 dark:bg-zig-500/10 dark:text-zig-300"
         >
-            <span class="rounded-full bg-zig-500 p-1">
+            <span class="rounded-full bg-zig-400 p-1">
                 <LifeBuoy class="text-white" stroke-width={1.8} size={18} />
             </span>
             Help center
         </div>
         <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-            Get your Zig project on <span class="text-zig-600 dark:text-zig-300">Zigistry</span>
+            Get your Zig project on <span class="text-zig-400 dark:text-zig-300">Zigistry</span>
         </h1>
         <p
             class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300"
@@ -75,14 +75,14 @@
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
                 href="#get-started"
-                class="inline-flex items-center gap-2 rounded-xl bg-zig-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1e1e1e]"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-zig-400 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:bg-zig-500 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1e1e1e]"
             >
                 Get started
                 <ArrowRight size={16} />
             </a>
             <a
                 href="#faq"
-                class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-zig-100 hover:bg-zig-100 dark:border-zinc-700 dark:bg-[#242424] dark:text-slate-200 dark:hover:bg-slate-800"
             >
                 Browse the FAQ
             </a>
@@ -279,7 +279,7 @@
             <div
                 class="mt-8 flex gap-3 rounded-xl border border-zig-200 bg-zig-50 p-4 text-sm text-zig-900 dark:border-zig-500/20 dark:bg-zig-500/5 dark:text-zig-100"
             >
-                <Lightbulb size={18} class="mt-0.5 shrink-0 text-zig-600 dark:text-zig-400" />
+                <Lightbulb size={18} class="mt-0.5 shrink-0 text-zig-400 dark:text-zig-400" />
                 <p>
                     <strong>Tip:</strong> after saving the topic, create any commit and push it so the
                     change is picked up by the indexer.
@@ -440,7 +440,7 @@
         <section id="faq" class="scroll-mt-24">
             <div class="mb-5 flex items-center gap-3">
                 <span
-                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-zig-50 text-zig-600 dark:bg-zig-500/10 dark:text-zig-300"
+                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-zig-50 text-zig-400 dark:bg-zig-500/10 dark:text-zig-300"
                 >
                     <CircleQuestionMark size={21} />
                 </span>
@@ -552,7 +552,7 @@
                     href="https://github.com/zigistry/zigistry/issues"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-zig-400 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-zig-300"
+                    class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-zig-400 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-zig-500"
                 >
                     <MessageSquare size={16} />
                     Open an issue

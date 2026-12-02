@@ -270,7 +270,7 @@
 
         <button
             type="submit"
-            class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-zig-500 px-3.5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-400 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-4 dark:focus-visible:ring-offset-[#1e1e1e]"
+            class="inline-flex w-32 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-zig-400 py-3.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zig-500 focus-visible:ring-2 focus-visible:ring-zig-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-4 dark:focus-visible:ring-offset-[#1e1e1e]"
         >
             <Search size={16} aria-hidden="true" class="hidden sm:block" />
             Search
