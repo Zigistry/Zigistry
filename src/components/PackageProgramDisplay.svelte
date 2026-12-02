@@ -2,12 +2,12 @@
     import TimeAgo from 'javascript-time-ago';
     import en from 'javascript-time-ago/locale/en';
     import DependencyCard from './DependencyCard.svelte';
-    import DOMPurify from 'dompurify';
     import { marked } from 'marked';
     import { onMount } from 'svelte';
     import LoadingSpinner from './LoadingSpinner.svelte';
     import Github from './Github.svelte';
     import { get_the_actual_avatar_url, parseDate } from '$lib/api';
+    import { prepareReadmeHtml } from '$lib/readme-html.js';
     import {
         BookOpen,
         CalendarDays,
@@ -243,7 +243,8 @@
             const text = await response.text();
             const format = get_the_readme_format(data.readme_url);
             const html = await renderReadme(text, format);
-            readme_text_html_content = DOMPurify.sanitize(html);
+            // Sanitize once and give every generated table its overflow wrapper.
+            readme_text_html_content = prepareReadmeHtml(html);
             readme_status = 'success';
         } catch (error) {
             console.error('Error fetching/rendering readme:', error);
@@ -521,12 +522,9 @@
                             </button>
                         </div>
                     {:else}
-                        <div
-                            class="readmeDiv prose prose-zinc max-w-none dark:prose-invert"
-                        >
-                            {@html DOMPurify.sanitize(readme_text_html_content, {
-                                USE_PROFILES: { html: true }
-                            })}
+                        <div class="readmeDiv prose max-w-none prose-zinc dark:prose-invert">
+                            <!-- Already sanitized by prepareReadmeHtml() when the README loads. -->
+                            {@html readme_text_html_content}
                         </div>
                     {/if}
                 </section>
