@@ -99,7 +99,7 @@
 
 <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zig-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950 focus:outline-none"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-zig-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950 focus:outline-none"
 >
     Skip to content
 </a>
@@ -113,7 +113,7 @@
 
         <div
             aria-hidden="true"
-            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] text-zinc-300 opacity-[0.22] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)] [mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)] [background-size:2.75rem_2.75rem] dark:text-zinc-700 dark:opacity-[0.18]"
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] text-zinc-300 opacity-[0.22] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,transparent_85%)] mask-[linear-gradient(to_bottom,black_0%,transparent_85%)] bg-size-[2.75rem_2.75rem] dark:text-zinc-700 dark:opacity-[0.18]"
         ></div>
 
         <div class="site-container">
