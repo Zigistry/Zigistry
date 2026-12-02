@@ -103,7 +103,7 @@
                 : versions_to_show[0] || LATEST_UNSTABLE_OPTION
             : LATEST_UNSTABLE_OPTION
     );
-    let selected_release = $state(LATEST_UNSTABLE_OPTION);
+    let selected_release = $derived(default_selected_release);
 
     const current_version_label = $derived(
         is_package
@@ -121,10 +121,6 @@
     const watchers = $derived(toCount(data.watchers_count));
     const forks = $derived(toCount(data.forks_count));
     const issues = $derived(toCount(data.issues_count));
-
-    $effect(() => {
-        selected_release = default_selected_release;
-    });
 
     let readme_text_html_content = $state('');
     /** @type {'loading' | 'success' | 'error'} */
@@ -182,25 +178,25 @@
 
 <PackageHeader
     routeThingy={route_thingy}
-    {is_package}
+    isPackage={is_package}
     repoName={data.repo_name}
     ownerName={clean_owner_name}
-    {avatar_src}
+    avatarSrc={avatar_src}
     versionLabel={current_version_label}
     description={data.description}
-    {provider_id}
-    {provider_label}
+    providerId={provider_id}
+    providerLabel={provider_label}
     license={data.license}
     minimumZigVersion={data.minimum_zig_version}
     formattedPublishDate={formatted_publish_date}
     absolutePublishDate={absolute_publish_date}
-    {profile_href}
+    profileHref={profile_href}
     repositoryWebUrl={repository_web_url}
-    {documentation_url}
+    documentationUrl={documentation_url}
 />
 
 <PackageInstall
-    {is_package}
+    isPackage={is_package}
     versions={versions_to_show}
     repositoryGitUrl={repository_git_url}
     bind:selectedRelease={selected_release}
@@ -240,15 +236,15 @@
                 <CodeStructurePanel
                     directories={project_structure.directories}
                     files={project_structure.files}
-                    {dir_url_prefix}
-                    {file_url_prefix}
+                    dirUrlPrefix={dir_url_prefix}
+                    fileUrlPrefix={file_url_prefix}
                 />
             {:else if active_tab === 'versions'}
                 <VersionsPanel
                     allVersions={library_r}
                     versions={versions_to_show}
                     routeThingy={route_thingy}
-                    {provider_id}
+                    providerId={provider_id}
                     ownerName={data.owner_name}
                     repoName={data.repo_name}
                     defaultBranchName={data.default_branch_name}
@@ -267,7 +263,7 @@
             minimumZigVersion={data.minimum_zig_version}
             formattedPublishDate={formatted_publish_date}
             absolutePublishDate={absolute_publish_date}
-            {provider_label}
+            providerLabel={provider_label}
             dependencyCount={dependencies_list.length}
             dependentCount={dependents_list.length}
             showDependents={Boolean(data.show_dependents)}
@@ -275,8 +271,8 @@
             showStructure={Boolean(data.directory_files)}
             versionCount={versions_to_show.length}
             repositoryWebUrl={repository_web_url}
-            {documentation_url}
-            {is_package}
+            documentationUrl={documentation_url}
+            isPackage={is_package}
         />
     </div>
 </div>
