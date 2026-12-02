@@ -9,6 +9,12 @@
     let isDarkTheme = $state(false);
     let isNavbarOpen = $state(false);
 
+    /**
+     * GitHub star count for the header button. It starts `loading` and is only
+     * ever replaced by a real, finite number from the GitHub API — the button
+     * renders `keepSpinnerOnError`, so a failed, timed-out or invalid request
+     * keeps the spinner instead of falling back to an em dash or placeholder.
+     */
     const stars = createRemoteValue(
         async (signal) => {
             const response = await fetch('https://api.github.com/repos/zigistry/zigistry', {
@@ -20,12 +26,15 @@
             }
 
             const json = await response.json();
+            const count = json?.stargazers_count;
 
-            if (typeof json?.stargazers_count !== 'number') {
+            // Only a real, finite number may replace the spinner — anything
+            // else (missing, string, NaN, Infinity) is treated as a failure.
+            if (typeof count !== 'number' || !Number.isFinite(count)) {
                 throw new Error('GitHub did not return a stargazer count');
             }
 
-            return json.stargazers_count as number;
+            return count;
         },
         { errorMessage: 'Could not load GitHub stars' }
     );
@@ -184,6 +193,7 @@
                                 label="GitHub stars"
                                 minWidth="0"
                                 format={(value) => Number(value).toLocaleString('en-US')}
+                                keepSpinnerOnError
                             /></span
                         ></a
                     >

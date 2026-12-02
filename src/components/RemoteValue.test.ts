@@ -53,4 +53,44 @@ describe('RemoteValue', () => {
 
         expect(onRetry).toHaveBeenCalledOnce();
     });
+
+    it('keeps the spinner instead of the fallback when keepSpinnerOnError is set', () => {
+        render(RemoteValue, {
+            status: 'error',
+            error: 'Network unavailable',
+            label: 'GitHub stars',
+            keepSpinnerOnError: true
+        });
+
+        expect(screen.getByRole('status')).toBeTruthy();
+        expect(screen.getByText('Loading GitHub stars…')).toBeTruthy();
+        expect(screen.queryByText('—')).toBeNull();
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('keeps the spinner for a success state without a value when keepSpinnerOnError is set', () => {
+        render(RemoteValue, {
+            status: 'success',
+            value: null,
+            label: 'GitHub stars',
+            keepSpinnerOnError: true
+        });
+
+        expect(screen.getByRole('status')).toBeTruthy();
+        expect(screen.queryByText('—')).toBeNull();
+    });
+
+    it('renders the real value and drops the spinner once keepSpinnerOnError succeeded', () => {
+        render(RemoteValue, {
+            status: 'success',
+            value: 12_345,
+            label: 'GitHub stars',
+            format: (value) => Number(value).toLocaleString('en-US'),
+            keepSpinnerOnError: true
+        });
+
+        expect(screen.getByText('12,345')).toBeTruthy();
+        expect(screen.queryByRole('status')).toBeNull();
+        expect(screen.queryByText('—')).toBeNull();
+    });
 });

@@ -13,7 +13,8 @@
         minWidth = '3rem',
         format,
         class: className = '',
-        valueClass = ''
+        valueClass = '',
+        keepSpinnerOnError = false
     }: {
         /** Current state of the remote value. */
         status: RemoteStatus;
@@ -33,6 +34,13 @@
         format?: (value: string | number) => string;
         class?: string;
         valueClass?: string;
+        /**
+         * Keep the spinner visible until a real value arrived: a failed
+         * request, an invalid response, or a success without a value renders
+         * the spinner instead of `fallback`. Use for values that must never be
+         * shown as a placeholder (e.g. the GitHub star count).
+         */
+        keepSpinnerOnError?: boolean;
     } = $props();
 
     const display = $derived.by(() => {
@@ -40,6 +48,10 @@
 
         return format ? format(value) : String(value);
     });
+
+    // `loading` always shows the spinner; with `keepSpinnerOnError` any state
+    // that has no real value (error, or success without a value) does too.
+    const showSpinner = $derived(status === 'loading' || (keepSpinnerOnError && display === null));
 </script>
 
 <span
@@ -47,7 +59,7 @@
     style:min-width={minWidth}
     data-status={status}
 >
-    {#if status === 'loading'}
+    {#if showSpinner}
         <LoadingSpinner size={14} label={`Loading ${label}…`} />
     {:else if status === 'error'}
         <span
