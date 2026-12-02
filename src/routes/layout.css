@@ -68,26 +68,233 @@ body {
     overflow-x: clip !important;
 }
 
+/*
+ * Rendered README / Markdown content.
+ *
+ * Everything below is scoped to `.readmeDiv` on purpose: the README comes from
+ * external repositories, so its styling must never leak into the application's
+ * own tables, cards, or typography.
+ */
+:root {
+    --readme-border: #e4e4e7;
+    --readme-row-border: #f4f4f5;
+    --readme-header-bg: #fafafa;
+    --readme-header-text: #52525b;
+    --readme-inline-code-bg: #f4f4f5;
+    --readme-pre-bg: #282828;
+    --readme-pre-border: #3f3f46;
+    --readme-pre-text: #e4e4e7;
+    --readme-blockquote-border: #d4d4d8;
+}
+
+html.dark {
+    --readme-border: #3f3f46;
+    --readme-row-border: #27272a;
+    --readme-header-bg: #27272a;
+    --readme-header-text: #d4d4d8;
+    --readme-inline-code-bg: #27272a;
+    --readme-pre-bg: #181818;
+    --readme-pre-border: #3f3f46;
+    --readme-pre-text: #e4e4e7;
+    --readme-blockquote-border: #52525b;
+}
+
+.readmeDiv {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.readmeDiv > :first-child {
+    margin-top: 0;
+}
+
+.readmeDiv > :last-child {
+    margin-bottom: 0;
+}
+
+.readmeDiv :where(h1, h2, h3, h4) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 5rem;
+}
+
+.readmeDiv h1 {
+    margin: 0 0 1rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+}
+
+.readmeDiv h2 {
+    margin: 2.25rem 0 0.875rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.readmeDiv h3 {
+    margin: 1.75rem 0 0.625rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.readmeDiv h4 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.readmeDiv :where(p, ul, ol, dl, blockquote, figure, details) {
+    margin-block: 1rem;
+}
+
+.readmeDiv :where(ul, ol) {
+    padding-inline-start: 1.5rem;
+}
+
+.readmeDiv :where(li) {
+    margin-block: 0.3rem;
+}
+
+.readmeDiv :where(li > p) {
+    margin-block: 0.375rem;
+}
+
+.readmeDiv hr {
+    margin-block: 2rem;
+    border: 0;
+    border-top: 1px solid var(--readme-border);
+}
+
+.readmeDiv blockquote {
+    margin-block: 1.25rem;
+    padding: 0.125rem 0 0.125rem 1rem;
+    border-inline-start: 2px solid var(--readme-blockquote-border);
+    font-style: normal;
+    font-weight: 400;
+}
+
+.readmeDiv img,
+.readmeDiv video,
+.readmeDiv iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+.readmeDiv a {
+    color: var(--color-zig-700);
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.readmeDiv a:hover {
+    color: var(--color-zig-800);
+}
+
 html.dark .readmeDiv a {
-    color: lightblue !important;
-    text-decoration: underline !important;
-    height: fit-content !important;
+    color: var(--color-zig-300);
 }
 
-html .readmeDiv table,
-th,
-td {
-    padding: 5px !important;
-    border: 2px solid black;
-    width: fit-content;
+html.dark .readmeDiv a:hover {
+    color: var(--color-zig-200);
 }
 
-html.dark .readmeDiv table,
-th,
-td {
-    padding: 5px !important;
-    border: 2px solid rgb(151, 187, 203);
-    width: fit-content;
+.readmeDiv :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 0.375rem;
+    background-color: var(--readme-inline-code-bg);
+    color: inherit;
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+.readmeDiv code::before,
+.readmeDiv code::after {
+    content: none;
+}
+
+.readmeDiv pre {
+    margin-block: 1.25rem;
+    padding: 1rem 1.25rem;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--readme-pre-border);
+    border-radius: 0.75rem;
+    background-color: var(--readme-pre-bg);
+    color: var(--readme-pre-text);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+.readmeDiv pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    white-space: pre;
+}
+
+/*
+ * Markdown tables are wrapped in `.readme-table-wrapper` by
+ * prepareReadmeHtml(). The wrapper owns horizontal scrolling; the table keeps
+ * its natural column widths so wide tables scroll instead of being squeezed.
+ */
+.readmeDiv .readme-table-wrapper {
+    max-width: 100%;
+    margin-block: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.readmeDiv .readme-table-wrapper:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid var(--color-zig-500);
+    outline-offset: 2px;
+}
+
+.readmeDiv .readme-table-wrapper > table {
+    width: 100%;
+    min-width: max-content;
+    margin-block: 0;
+    border: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.readmeDiv .readme-table-wrapper th,
+.readmeDiv .readme-table-wrapper td {
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    border-bottom: 1px solid var(--readme-row-border);
+    vertical-align: top;
+    white-space: normal;
+}
+
+.readmeDiv .readme-table-wrapper thead th {
+    border-bottom: 1px solid var(--readme-border);
+    background-color: var(--readme-header-bg);
+    color: var(--readme-header-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.readmeDiv .readme-table-wrapper tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.readmeDiv .readme-table-wrapper th code,
+.readmeDiv .readme-table-wrapper td code {
+    white-space: nowrap;
 }
 
 textarea {
@@ -116,54 +323,6 @@ textarea:focus {
 
 .swup-progress-bar {
     background-color: rgb(125, 178, 230);
-}
-
-.readmeDiv table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-    /* Prevents the table from wrapping */
-}
-
-.readmeDiv {
-    all: unset !important;
-    font-weight: 700;
-}
-
-.readmeDiv h1 {
-    font-size: 40px;
-}
-
-.readmeDiv h2 {
-    font-size: 35px;
-}
-
-.readmeDiv h3 {
-    font-size: 30px;
-}
-
-.readmeDiv pre {
-    padding: 20px !important;
-    overflow-x: scroll;
-    color: var(--color-zig-300);
-    border-radius: 10px !important;
-    border: solid rgb(40, 40, 40) 2px;
-    background-color: rgb(40, 40, 40) !important;
-}
-
-.readmeDiv p {
-    padding: 5px 5px 5px 0 !important;
-}
-
-.readmeDiv a {
-    color: rgb(45, 57, 61) !important;
-    text-decoration: underline !important;
-    height: fit-content !important;
-}
-
-.readmeDiv > .my_special {
-    font-weight: 600;
-    padding-bottom: 20px !important;
 }
 
 #tab-panel-s1 {
