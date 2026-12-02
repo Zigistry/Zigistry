@@ -10,26 +10,14 @@
  * README, so none of this markup can be influenced by the README source.
  */
 
+import { mount } from 'svelte';
+import { Check, Copy } from '@lucide/svelte';
+
 /** Wrapper around a README `<pre>` block. Keep in sync with `layout.css`. */
 export const README_CODE_BLOCK_CLASS = 'readme-code-block';
 
 /** Marks the copy button so the component can use event delegation. */
 export const README_COPY_BUTTON_ATTR = 'data-readme-copy';
-
-const COPY_ICON = `
-    <svg class="readme-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <rect width="8" height="8" x="14" y="14" rx="2" ry="2"></rect>
-        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-    </svg>
-`;
-
-const CHECK_ICON = `
-    <svg class="readme-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M20 6 9 17l-5-5"></path>
-    </svg>
-`;
 
 /**
  * @param {DocumentFragment | Element} root
@@ -74,8 +62,37 @@ function createCopyButton() {
     button.setAttribute(README_COPY_BUTTON_ATTR, '');
     button.setAttribute('aria-label', 'Copy code');
     button.setAttribute('title', 'Copy code');
-    button.innerHTML = `${COPY_ICON}${CHECK_ICON}<span class="readme-copy-status" aria-live="polite"></span>`;
+
+    mountIcon(Copy, button, 'readme-copy-icon');
+    mountIcon(Check, button, 'readme-check-icon');
+
+    const status = document.createElement('span');
+    status.className = 'readme-copy-status';
+    status.setAttribute('aria-live', 'polite');
+    button.append(status);
+
     return button;
+}
+
+/**
+ * Mount a Lucide icon component into `target`.
+ *
+ * The enhanced README is serialized back to HTML before Svelte injects it with
+ * `{@html}`, so the mounted SVG is intentionally used as static markup.
+ *
+ * @param {import('svelte').Component} icon
+ * @param {HTMLElement} target
+ * @param {string} className
+ */
+function mountIcon(icon, target, className) {
+    mount(icon, {
+        target,
+        props: {
+            class: className,
+            'aria-hidden': 'true',
+            focusable: 'false'
+        }
+    });
 }
 
 /** @param {Element} pre @param {Element} code */

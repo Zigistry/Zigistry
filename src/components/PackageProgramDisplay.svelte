@@ -547,7 +547,7 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <main class="min-w-0">
             <div
-                class="mb-6 flex gap-6 overflow-x-auto border-b border-zinc-200 text-sm dark:border-zinc-800"
+                class="mb-6 flex flex-wrap gap-6 border-b border-zinc-200 text-sm dark:border-zinc-800"
                 role="tablist"
                 aria-label="Package sections"
             >
